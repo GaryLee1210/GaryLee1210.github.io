@@ -1,5 +1,5 @@
 {
-  "checked_week": "2026-11-23",
+  "checked_week": "2026-11-30",
   "files": {
     "Gemfile": "42ee374695083219c797d381bfd5676658bdb924",
     "Gemfile.lock": "9112b138c00f01ff82716f125e7342d280097452",
@@ -65,7 +65,7 @@
     "_posts/blog/2026-09-25-Jev-Embodied-Navigation.md": "402c919291a6a3c2c5346580c6fc90b209469e65",
     "_posts/blog/2026-10-24-Building-This-Blog-with-Skills.md": "68a675e7d2e5831fb513cd2810ab6119e8099e10",
     "_posts/research/2026-01-04-VLN-Survey.md": "e01d16d916813cf1e4924e45d9796a626783e345",
-    "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md": "89a9288747548eba1542b57a2cd5519a8e06f2c1",
+    "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md": "b4daf244bb3a839e4fa0609c457bdb1058f5a874",
     "_posts/research/2026-01-06-VLN-Papers-ObjectNav.md": "272daef65c96257d351950ac0d8a0851c37cf65c",
     "_posts/research/2026-01-06-VLN-Papers-Outdoor.md": "1aa618b8b7ed1ddaf855048fb17c641520909b57",
     "_posts/research/2026-01-24-VLA-Survey.md": "e4c1b17b89b37d71644b3a7d647695a95c6e6b38",
@@ -154,7 +154,7 @@
     "_translations/en/research/VLM-Survey.md": "84b81941e620f7840ccfe1e576303a0e441e7155",
     "_translations/en/research/VLN-Papers-Extended.md": "091f70bf6d284ae3d31dee0bd17b5b18a0be341f",
     "_translations/en/research/VLN-Papers-Outdoor.md": "25eb4d57373e82cc2c7c014965f92c972d0528be",
-    "_translations/en/research/VLN-Papers.md": "13e558ed29a6b9c5ff03c2a4e01b506402f21c8f",
+    "_translations/en/research/VLN-Papers.md": "35660af06271ce78b04433cf9a1a07fc92437aa3",
     "_translations/en/research/VLN-Survey.md": "9c85f5dfcda6951a4903795fd95122631eaf41d9",
     "_translations/en/research/World-Models-Survey.md": "e691f2c417f63e95e148ec022b8fa720aa7e599c",
     "assets/css/style.scss": "f5cce75eb4d9ce4d997875a26ed95b7ab6661eeb",
@@ -1397,6 +1397,6 @@
     "scripts/tests/test_translation_features.py": "3ec53be4ea3c52e6346c69584041d4d0b29239b0",
     "scripts/tests/test_translation_sync.py": "0b29538b5396cc67c2191312dbecec7ddc305054"
   },
-  "revision": "3985b77613d0356c2bc05f79fd336c801352ea50",
+  "revision": "b179b20027b81eb60276b7faa10cd25561457c16",
   "upstream": "TingdeLiu/tingdeliu.github.io"
 }
