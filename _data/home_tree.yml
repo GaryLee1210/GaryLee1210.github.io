@@ -4,6 +4,7 @@
     - zh: 具身导航
       en: Embodied navigation
       readings:
+        - {slug: VLN-Leaderboard, zh: 查看各基准排行榜, en: Compare benchmark results}
         - {slug: VLN-Survey, zh: 按指令走, en: Follow instructions}
         - {slug: VLN-Papers}
         - {slug: VLN-Papers-Extended, zh: 寻找目标, en: Find a target}

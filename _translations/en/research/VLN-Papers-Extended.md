@@ -5,10 +5,10 @@ translation_id: vln-papers-extended
 permalink: /en/VLN-Papers-Extended/
 source_path: _posts/research/2026-01-06-VLN-Papers-ObjectNav.md
 source_url: /VLN-Papers-Extended/
-source_revision_date: 2026-11-26
-translation_updated: 2026-11-26
+source_revision_date: 2026-12-01
+translation_updated: 2026-12-01
 title: "VLN Papers: Goal Navigation"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -31,7 +31,9 @@ excerpt: "26 readings on goal navigation and supporting policies, with ObjectNav
 # Goal-navigation leaderboards
 {: id="goal-nav-leaderboard"}
 
-> ⚠️ **Do not compare scores across different benchmarks.** Goal navigation specifies an object category, an image, or coordinates, rather than route instructions. Instruction-following VLN is a separate task; see its [leaderboards](/en/VLN-Papers/). The five tables continue the main collection’s numbering: ④ closed-set object goals, ⑤ open-vocabulary object goals, ⑥ image goals, ⑦ point goals, and ⑧ multimodal goals and custom benchmarks. Rows are grouped by benchmark, with thick separators. Scenes, categories, and success criteria differ across groups, including HM3D v1 and v2; compare SR only within a group. ObjectNav benchmarks do not define NE / OSR.
+> 📊 **Only here for the numbers?** All leaderboards from this collection and the [instruction-following collection](/en/VLN-Papers/#性能排行榜) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
+
+> ⚠️ **Do not compare scores across different benchmarks.** Goal navigation specifies an object category, an image, or coordinates, rather than route instructions. Instruction-following VLN is a separate task; see its [leaderboards](/en/VLN-Papers/). The tables continue the main collection’s numbering: ④ closed-set object goals, ⑤ open-vocabulary object goals, ⑥ image goals, ⑦ point goals, and ⑧ multimodal goals and custom benchmarks, plus ⑪ embodied visual tracking of a moving person and ⑬ social navigation among pedestrians (⑨⑩⑫ are in the main collection). Rows are grouped by benchmark, with thick separators. Scenes, categories, and success criteria differ across groups, including HM3D v1 and v2; compare SR only within a group. ObjectNav benchmarks do not define NE / OSR.
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as SuperNav-Learned does, while using a large model only to build training data or for offline preprocessing does not count, as with AECNav's offline DeepSeek distractor lists. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark; groups with only one row are not bolded. Filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
 
@@ -41,6 +43,8 @@ excerpt: "26 readings on goal navigation and supporting policies, with ObjectNav
 
 ## ④ Closed-set object goals · ObjectNav (HM3D · MP3D · Gibson)
 {: id="-封闭类别物体目标--objectnavhm3d--mp3d--gibson"}
+
+<!-- leaderboard:objectnav generated from _data/leaderboards/objectnav.json by scripts/leaderboards.py; do not edit -->
 
 Closed-set object navigation: given an object category, find any instance in an unseen scene and stop near it
 
@@ -67,7 +71,7 @@ Closed-set object navigation: given an object category, find any instance in an 
 | [SysNav (monocular)](/en/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | HM3D-v1 | Training-free | Gemini-2.5-Flash | 63.7 | 30.5 | [Yes](https://github.com/zwandering/SysNav) |
 | [EvoMemNav (monocular)](/en/Agentic-Navigation-Papers/#evomemnav) | 2026 | HM3D-v1 | Training-free | Qwen-8B | 59.2 | 33.6 | No |
 | [VLFM (monocular)](#vlfm) | 2023 | HM3D-v1 | Training-free | – | 52.5 | 30.4 | [Yes](https://github.com/rai-opensource/vlfm) |
-| [PanoNav (panoramic)](/en/Agentic-Navigation-Papers/#panonav) <span class="lb-flag">200-episode subset</span> | 2025 | HM3D（version unspecified） | Training-free | Qwen2.5-VL + DeepSeek-V3 | 43.5 | 23.7 | No |
+| [PanoNav (panoramic)](/en/Agentic-Navigation-Papers/#panonav) <span class="lb-flag">200-episode subset</span> | 2025 | HM3D (version unspecified) | Training-free | Qwen2.5-VL + DeepSeek-V3 | 43.5 | 23.7 | No |
 | [Hydra-Nav (monocular)](#hydra-nav) | 2026 | MP3D | Trained | Qwen2.5-VL-7B | **64.0** | **29.6** | No |
 | [NavGPT-3 (four views · Opus 5)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">500-episode subset, stop facing the goal</span> | 2026 | MP3D | Trained | Claude Opus 5 + Qwen3-VL-8B | 59.2 | 25.2 | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [VLingNav (monocular)](#vlingnav) | 2026 | MP3D | Trained | LLaVA-Video-7B | 58.9 | 26.5 | No |
@@ -85,8 +89,12 @@ Additional note: SuperNav-Geo executes movement using depth and navigation geome
 
 Additional note: NavGPT-3 uses a Claude Opus 5 Planner + 8B VLA and evaluates 500-episode validation subsets of MP3D and HM3D-v2, where success also requires facing the goal when stopping, so its rows are gray and excluded from bolding. Appendix Table 16 re-evaluates Qwen-RobotNav 8B on exactly the same subsets and protocol, giving SR/SPL of 47.8/17.5 on MP3D and 72.4/33.1 on HM3D-v2; the Qwen-RobotNav rows in this table remain the original paper's full-set results and cannot be read as that matched comparison. The full system has no corresponding full-set ObjectNav result yet.
 
+<!-- /leaderboard:objectnav -->
+
 ## ⑤ Open-vocabulary object goals · HM3D-OVON
 {: id="-开放词汇物体目标--hm3d-ovon"}
+
+<!-- leaderboard:hm3d-ovon generated from _data/leaderboards/hm3d-ovon.json by scripts/leaderboards.py; do not edit -->
 
 Open-vocabulary object navigation; val-unseen unless otherwise noted, lines marked † are unspecified in the original text
 
@@ -122,8 +130,12 @@ Additional note: SuperNav uses a 120-episode val-unseen subset, reporting 0.25 m
 
 SuperNav-1.5 reports the 120-episode val-unseen subset with a strict threshold below 1 m and an explicit STOP. The paper counts three episodes whose goals are unreachable on the navigation mesh as successful with SPL 1. The 3600-second and 500-step rows are shown separately in gray and excluded from the best-score highlighting.
 
+<!-- /leaderboard:hm3d-ovon -->
+
 ## ⑥ Image goals · HM3D-IIN / Image-Goal
 {: id="-图像目标--hm3d-iin--image-goal"}
+
+<!-- leaderboard:image-goal generated from _data/leaderboards/image-goal.json by scripts/leaderboards.py; do not edit -->
 
 The target is given in an image: HM3D-IIN is an instance image navigation (given a photo of the target object, find the same instance), Image-Goal is given an image taken at the target location
 
@@ -136,8 +148,12 @@ The target is given in an image: HM3D-IIN is an instance image navigation (given
 
 Note: Clutter/Intern is the average of the four groups of ClutterScenes (Easy/Hard) and InternScenes (Home/Commercial); WAM-Nav and NavDP are both end-to-end diffusion/world model strategies and high-frequency output trajectories. The lines of NavDP are taken from the baseline reproduction of Table 3 of the WAM-Nav original text (arXiv v2). The original NavDP text does not report this benchmark.
 
+<!-- /leaderboard:image-goal -->
+
 ## ⑦ Point goals · Point-Goal
 {: id="-点目标--point-goal"}
+
+<!-- leaderboard:point-goal generated from _data/leaderboards/point-goal.json by scripts/leaderboards.py; do not edit -->
 
 The target is given in coordinates relative to the starting point, and does not involve semantic recognition. It mainly examines obstacle avoidance and local path planning.
 
@@ -148,8 +164,12 @@ The target is given in coordinates relative to the starting point, and does not 
 
 Note: The scene composition of Clutter/Intern is the same as the source of NavDP line in table ⑥. Only one paper reported point-goal benchmark (IsaacLab 40-Scenes, ABotN-PointBench) listed in Table ⑧.
 
+<!-- /leaderboard:point-goal -->
+
 ## ⑧ Multimodal goals and custom benchmarks
 {: id="-多模态目标与自建基准"}
+
+<!-- leaderboard:multimodal-goal generated from _data/leaderboards/multimodal-goal.json by scripts/leaderboards.py; do not edit -->
 
 Multimodal long-range goals (GOAT-Bench), interactive instance and continuous multi-stage tasks, and custom benchmarks currently reported by only one paper
 
@@ -159,7 +179,7 @@ Multimodal long-range goals (GOAT-Bench), interactive instance and continuous mu
 | [HSGNav (monocular)](/en/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | GOAT-Bench | Training-free | GPT-4o | **71.2** | **50.3** | No |
 | [GSMem (monocular)](/en/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2025 | GOAT-Bench | Training-free | GPT-4o | 67.2 | 46.9 | No |
 | [EvoMemNav (monocular)](/en/Agentic-Navigation-Papers/#evomemnav) | 2026 | GOAT-Bench | Training-free | Qwen-8B | 59.6 | 38.9 | No |
-| [X-NavDP (monocular)](/en/VLN-Papers-Extended/#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | Trained | – | 84.28 | 77.19 | [Yes](https://github.com/InternRobotics/NavDP) |
+| [X-NavDP (monocular)](#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | Trained | – | 84.28 | 77.19 | [Yes](https://github.com/InternRobotics/NavDP) |
 | [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Indoor) | Trained | Qwen-3.5-4B + 2B | 95.4 | 93.7 | No |
 | [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Outdoor) | Trained | Qwen-3.5-4B + 2B | 92.9 | 91.4 | No |
 | [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | 2026 | Short-Horizon OVON | Trained | Qwen-3.5-4B + 2B | 84.9 | 51.8 | No |
@@ -184,6 +204,94 @@ Note: GOAT-Bench is val-unseen. Multiple goals in the form of categories, text d
 SuperNav's InteriorGS (Single-Object) and InteriorGS (Ordered Multi-Object) are custom Habitat-GS instance-navigation benchmarks with 150 tasks each. Multi-object tasks contain 2–5 goals and require ordered arrivals within a 1 m navigable distance of approved viewpoints and explicit STOP. Demand-Bench (Ordered Navigation) adapts 200 demand-driven tasks to ordered arrivals within 2 m of objects' horizontal bounding boxes, without reusing objects and with explicit STOP, but without additional visibility checks. These scores cannot be directly compared to DemandAgent's original protocol and do not show completion of moving or organizing objects. Each group compares SuperNav's geometric and learned backends, whose low-level geometric resources differ.
 
 For AgenticJevNav, SR covers 60 trials across six simulated task families, and SPL covers the 40 trials in the four static families T1–T4.
+
+<!-- /leaderboard:multimodal-goal -->
+
+## ⑪ Embodied visual tracking · EVT-Bench
+{: id="lb-evt-bench"}
+
+<!-- leaderboard:evt-bench generated from _data/leaderboards/evt-bench.json by scripts/leaderboards.py; do not edit -->
+
+Follow a moving person described in language in Habitat 3.0; STT has the target alone, DT adds look-alike distractors, and AT uses ambiguous instructions. TR is the tracking rate (share of steps with the target within following range) and CR the collision rate
+
+| Model | Year | Evaluation setting | Paradigm | Base model | SR ↑ | TR ↑ | CR ↓ | Open source |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CoMaTrack (multi-view)](https://arxiv.org/abs/2603.22846) | 2026 | Single-target STT | Trained | – | **92.1** | 90.3 | **0.9** | – |
+| [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | 2026 | Single-target STT | Trained | Qwen3-VL-4B | 91.7 | 87.7 | 1.87 | [Yes](https://github.com/lightorigins/LightNav-0) |
+| [TrackVLA++ (four views)](https://arxiv.org/abs/2510.07134) | 2025 | Single-target STT | Trained | – | 90.9 | 82.7 | 1.50 | – |
+| [ABot-N1 (three views)](/en/VLN-Papers/#abot-n1) | 2026 | Single-target STT | Trained | Qwen-3.5-4B + 2B | 90.1 | 89.8 | 4.27 | No |
+| [ReferTrack (monocular)](https://arxiv.org/abs/2607.20061) | 2026 | Single-target STT | Trained | – | 89.4 | **92.5** | 1.6 | [Yes](https://github.com/MedlarTea/referTrack) |
+| [NavFoM (four views)](/en/VLN-Papers/#navfom) | 2025 | Single-target STT | Trained | Qwen2-7B | 88.4 | 80.7 | – | No |
+| [VLingNav (monocular)](#vlingnav) | 2026 | Single-target STT | Trained | LLaVA-Video-7B | 88.4 | 81.2 | 2.07 | No |
+| [ABot-N0 (multi-view)](https://arxiv.org/abs/2602.11598) | 2026 | Single-target STT | Trained | – | 86.9 | 87.6 | 8.54 | – |
+| [TrackVLA++ (monocular)](https://arxiv.org/abs/2510.07134) | 2025 | Single-target STT | Trained | – | 86.0 | 81.0 | 2.10 | – |
+| [TrackVLA (monocular)](https://arxiv.org/abs/2505.23189) | 2025 | Single-target STT | Trained | – | 85.1 | 78.6 | 1.65 | – |
+| [NavFoM (monocular)](/en/VLN-Papers/#navfom) | 2025 | Single-target STT | Trained | Qwen2-7B | 85.0 | 80.5 | – | No |
+| [Qwen-RobotNav-8B (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | Single-target STT | Trained | Qwen3-VL-8B | 78.6 | 89.7 | 5.70 | No |
+| [Qwen-RobotNav-4B (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | Single-target STT | Trained | – | 77.4 | 90.0 | 6.40 | No |
+| [IBVS + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | – | Single-target STT | Training-free | – | 42.9 | 56.2 | 3.75 | – |
+| [EVT + GPT-4o (monocular)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2024 | Single-target STT | Trained | – | 32.5 | 49.9 | 40.5 | – |
+| [Uni-NaVid (monocular)](https://arxiv.org/abs/2412.06224) | 2024 | Single-target STT | Trained | – | 25.7 | 39.5 | 41.9 | – |
+| [EVT (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Single-target STT | Trained | – | 24.4 | 39.1 | 42.5 | – |
+| [PoliFormer + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Single-target STT | Trained | – | 4.67 | 15.5 | 40.1 | – |
+| [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | 2026 | Distracted DT | Trained | Qwen3-VL-4B | **82.6** | 80.1 | 4.62 | [Yes](https://github.com/lightorigins/LightNav-0) |
+| [CoMaTrack (multi-view)](https://arxiv.org/abs/2603.22846) | 2026 | Distracted DT | Trained | – | 74.2 | 80.5 | **2.1** | – |
+| [TrackVLA++ (four views)](https://arxiv.org/abs/2510.07134) | 2025 | Distracted DT | Trained | – | 74.0 | 73.7 | 3.51 | – |
+| [ReferTrack (monocular)](https://arxiv.org/abs/2607.20061) | 2026 | Distracted DT | Trained | – | 73.3 | 81.8 | 7.6 | [Yes](https://github.com/MedlarTea/referTrack) |
+| [VLingNav (monocular)](#vlingnav) | 2026 | Distracted DT | Trained | LLaVA-Video-7B | 67.6 | 73.5 | 5.51 | No |
+| [ABot-N1 (three views)](/en/VLN-Papers/#abot-n1) | 2026 | Distracted DT | Trained | Qwen-3.5-4B + 2B | 67.4 | **84.4** | 17.9 | No |
+| [ABot-N0 (multi-view)](https://arxiv.org/abs/2602.11598) | 2026 | Distracted DT | Trained | – | 66.7 | 75.4 | 11.6 | – |
+| [TrackVLA++ (monocular)](https://arxiv.org/abs/2510.07134) | 2025 | Distracted DT | Trained | – | 66.5 | 68.8 | 4.71 | – |
+| [NavFoM (four views)](/en/VLN-Papers/#navfom) | 2025 | Distracted DT | Trained | Qwen2-7B | 62.0 | 67.9 | – | No |
+| [NavFoM (monocular)](/en/VLN-Papers/#navfom) | 2025 | Distracted DT | Trained | Qwen2-7B | 61.4 | 68.2 | – | No |
+| [TrackVLA (monocular)](https://arxiv.org/abs/2505.23189) | 2025 | Distracted DT | Trained | – | 57.6 | 63.2 | 5.80 | – |
+| [EVT + GPT-4o (monocular)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2024 | Distracted DT | Trained | – | 15.7 | 35.7 | 53.3 | – |
+| [Uni-NaVid (monocular)](https://arxiv.org/abs/2412.06224) | 2024 | Distracted DT | Trained | – | 11.3 | 27.4 | 43.5 | – |
+| [IBVS + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | – | Distracted DT | Training-free | – | 10.6 | 28.4 | 6.14 | – |
+| [EVT (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Distracted DT | Trained | – | 3.23 | 11.2 | 47.9 | – |
+| [PoliFormer + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Distracted DT | Trained | – | 2.62 | 13.2 | 44.5 | – |
+| [ReferTrack (monocular)](https://arxiv.org/abs/2607.20061) | 2026 | Ambiguity AT | Trained | – | **74.1** | 85.7 | 7.7 | [Yes](https://github.com/MedlarTea/referTrack) |
+| [ABot-N1 (three views)](/en/VLN-Papers/#abot-n1) | 2026 | Ambiguity AT | Trained | Qwen-3.5-4B + 2B | 70.0 | **87.8** | 17.9 | No |
+| [ABot-N0 (multi-view)](https://arxiv.org/abs/2602.11598) | 2026 | Ambiguity AT | Trained | – | 67.3 | 79.5 | 7.05 | – |
+| [CoMaTrack (multi-view)](https://arxiv.org/abs/2603.22846) | 2026 | Ambiguity AT | Trained | – | 57.5 | 73.4 | 12.0 | – |
+| [TrackVLA++ (four views)](https://arxiv.org/abs/2510.07134) | 2025 | Ambiguity AT | Trained | – | 55.9 | 63.8 | 15.1 | – |
+| [TrackVLA++ (monocular)](https://arxiv.org/abs/2510.07134) | 2025 | Ambiguity AT | Trained | – | 51.2 | 63.4 | 15.9 | – |
+| [TrackVLA (monocular)](https://arxiv.org/abs/2505.23189) | 2025 | Ambiguity AT | Trained | – | 50.2 | 63.7 | 17.1 | – |
+| [EVT + GPT-4o (monocular)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2024 | Ambiguity AT | Trained | – | 18.3 | 21.0 | 44.9 | – |
+| [EVT (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Ambiguity AT | Trained | – | 17.4 | 21.1 | 45.6 | – |
+| [IBVS + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | – | Ambiguity AT | Training-free | – | 15.2 | 39.5 | **4.90** | – |
+| [Uni-NaVid (monocular)](https://arxiv.org/abs/2412.06224) | 2024 | Ambiguity AT | Trained | – | 8.26 | 28.6 | 43.7 | – |
+| [PoliFormer + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Ambiguity AT | Trained | – | 3.04 | 15.4 | 41.5 | – |
+
+Note: each row uses the numbers reported in its own paper; the IBVS, PoliFormer, EVT and Uni-NaVid baselines come from the EVT-Bench paper (TrackVLA). IBVS and PoliFormer use GroundingDINO for detection, and EVT + GPT-4o identifies the target with SoM + GPT-4o. The comparison tables in VLingNav, ReferTrack and LightNav-0 list Uni-NaVid as STT 53.3 / 67.2 / 12.6 and DT 31.9 / 50.1 / 21.3, marked as a version co-trained with general navigation data; this table keeps the original numbers. NavFoM reports neither CR nor AT; its four-view row is trained single-view and evaluated zero-shot with four views. ABot-N1 is the three-view main result (ABot-N1†, fine-tuned per task, scores STT 87.0 / 86.9 / 6.83). CoMaTrack and ABot-N0 are quoted from the comparison tables of ReferTrack / ABot-N1; the CoMaTrack AT result appears only in ReferTrack. Multi-view, four-view and three-view rows use different inputs from monocular rows; use the Input filter above to show monocular rows only.
+
+<!-- /leaderboard:evt-bench -->
+
+## ⑬ Social navigation · Social-HM3D / Social-MP3D
+{: id="lb-social-nav"}
+
+<!-- leaderboard:social-nav generated from _data/leaderboards/social-nav.json by scripts/leaderboards.py; do not edit -->
+
+Up to six people walk around Habitat 3.0 scenes while the robot reaches a point goal from depth and GPS + compass alone, keeping its distance from them. PSC is personal-space compliance and H-Coll the human collision rate; Social-MP3D is a zero-shot test after training on Social-HM3D
+
+| Model | Year | Evaluation setting | Paradigm | Base model | SR ↑ | SPL ↑ | PSC ↑ | H-Coll ↓ | Open source |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-HM3D | Trained | – | **59.46** | 55.00 | 89.91 | 39.09 | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-HM3D | Trained | – | 55.15 | **55.15** | 89.56 | 42.96 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-HM3D | Training-free | – | 46.14 | 46.14 | 90.56 | 53.50 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">oracle pedestrian positions and velocities</span> | – | Social-HM3D | Training-free | – | 38.91 | 38.91 | 90.55 | 47.52 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-HM3D | Trained | – | 20.11 | 18.57 | **92.91** | **33.99** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-MP3D (zero-shot) | Trained | – | **55.05** | **55.04** | 90.01 | 42.19 | – |
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-MP3D (zero-shot) | Trained | – | 47.33 | 41.71 | **93.68** | 37.67 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-MP3D (zero-shot) | Training-free | – | 43.85 | 43.85 | 86.74 | 57.94 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">oracle pedestrian positions and velocities</span> | – | Social-MP3D (zero-shot) | Training-free | – | 40.38 | 40.38 | 91.76 | 47.16 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-MP3D (zero-shot) | Trained | – | 18.45 | 17.09 | 93.37 | **32.18** | – |
+| [Proactive Risk Perception](https://arxiv.org/abs/2510.07871) | 2025 | RoboSense 2025 (private test) | Trained | – | **65.60** | **59.58** | 86.08 | **33.00** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | RoboSense 2025 (private test) | Trained | – | 54.00 | 49.97 | **86.30** | 39.20 | – |
+
+Note: the Social-HM3D and Social-MP3D groups use the numbers reported in the Falcon and NavThinker papers themselves; A*, ORCA and Proximity-Aware come from the Falcon paper (PSC threshold 1.0 m). NavThinker's re-run of Falcon gives SR 56.26 on Social-HM3D and 51.67 on Social-MP3D, unlike the 55.15 / 55.05 in the Falcon paper, so cross-paper comparisons are only indicative; on Social-MP3D NavThinker has lower SR and SPL than Falcon but better PSC and H-Coll. ORCA reads pedestrian positions and velocities directly at evaluation time, so it is grayed out. The RoboSense 2025 group comes from the private test set of the IROS 2025 RoboSense Challenge social navigation track (about 500 episodes, success within 1.0 m of the goal, PSC threshold 0.5 m) and is not comparable with the other two groups; Proactive Risk Perception is the technical report of the second-placed team, and the winning team (Are Ivan: SR 66.00 / SPL 59.77 / PSC 86.29 / H-Coll 32.40) has no public paper, so it is not listed. NavThinker also reports a multi-robot setting (SR 30.04), which is not merged here.
+
+<!-- /leaderboard:social-nav -->
 
 # Goal-navigation readings
 {: id="goal-navigation-readings"}

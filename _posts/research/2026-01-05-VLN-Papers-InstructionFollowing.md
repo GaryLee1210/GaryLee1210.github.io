@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-papers
 permalink: /VLN-Papers/
 title: "VLN 论文精读：指令跟随篇"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -26,7 +26,9 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 # 性能排行榜
 {: id="性能排行榜"}
 
-> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE 是离散导航图上的全景决策，④ LHPR-VLN 是连续环境中的长程多阶段指令导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
+> 📊 **只想看榜单？** 本篇与[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)的全部排行榜已汇总到 [具身导航排行榜](/VLN-Leaderboard/)，那里还有各榜速览和同一模型的跨基准对照。下面的表格与汇总页出自同一份数据，内容始终一致。
+
+> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE / SOON 是离散导航图上的全景决策，⑨ LHPR-VLN 是连续环境中的长程多阶段指令导航，⑩ VLN-PE 把 R2R 指令放进带运动控制器的物理仿真，⑫ OpenUAV 是无人机的空中指令导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
 >
 > **读表**：「范式」列中，**训练**指在导航数据上训练或微调过模型（含跨任务零样本迁移的导航基础模型）；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成（调用现成的点目标低层控制器不影响归类）。**闭源 API** 角标标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner），只在构造训练数据或离线预处理时用到大模型的不算；图视图中条的颜色按是否调用闭源 API 区分。灰色行是非标准口径（如只评测了验证集子集），不参与加粗；加粗为同一基准内非灰色行的最优值。表格上方的筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行。
 
@@ -34,6 +36,8 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 ## ① R2R-CE
 {: id="-r2r-ce"}
+
+<!-- leaderboard:r2r-ce generated from _data/leaderboards/r2r-ce.json by scripts/leaderboards.py; do not edit -->
 
 连续环境 · 英文指令 · val-unseen（全量 1839 条）
 
@@ -94,8 +98,12 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执行检查代码补丁，全程冻结导航模型权重，归为免训练。84.0 SR 为全量结果，82.0 SR 来自 Open-Nav100 消融子集。
 
+<!-- /leaderboard:r2r-ce -->
+
 ## ② RxR-CE
 {: id="-rxr-ce"}
+
+<!-- leaderboard:rxr-ce generated from _data/leaderboards/rxr-ce.json by scripts/leaderboards.py; do not edit -->
 
 连续环境 · 多语言指令（英语 / 印地语 / 泰卢固语）· val-unseen
 
@@ -149,10 +157,14 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 
 补充：NavGPT-3 完整系统与独立 VLA 8B 的 nDTW 分别为 78.47 与 74.85，原文未给出这两行的 RxR-CE OSR，故记为 –。其[公开评测代码](https://github.com/metacognitionai/NavGPT-3)默认选择英语 guide 指令；基准支持多语言不代表每行都汇总三种语言，跨论文比较还需核对语种与指令划分。论文对比的英文人类跟随者 SR 90.4 / nDTW 77.7 来自离散环境，系统使用连续环境；接近该历史基线不等同于同一实机控制协议下的人类对照。
 
-## ③ R2R · REVERIE
+<!-- /leaderboard:rxr-ce -->
+
+## ③ R2R · REVERIE · SOON
 {: id="-r2r--reverie"}
 
-离散导航图 · 全景观测；含 GSA-R2R 的住宅（ID）/ 非住宅（OOD）场景划分
+<!-- leaderboard:r2r-reverie generated from _data/leaderboards/r2r-reverie.json by scripts/leaderboards.py; do not edit -->
+
+离散导航图 · 全景观测；含 GSA-R2R 的住宅（ID）/ 非住宅（OOD）场景划分；SOON 用一段场景式描述指定目标物体，路线更长
 
 | 模型 | 年份 | 基准 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
@@ -169,11 +181,19 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 | GR-DUET (全景) | 2025 | GSA-R2R (OOD) | 训练 | – | 56.6 | 51.5 | 4.4 | – | [是](https://github.com/honghd16/GSA-VLN) |
 | [DUET (全景)](#duet) | 2022 | REVERIE | 训练 | – | **52.51** | **36.06** | – | **56.91** | [是](https://github.com/cshizhe/VLN-DUET) |
 | [CA-VLN (全景)](/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | 训练 | LLaVA-7B | 51.0 | 35.5 | – | 56.3 | 否 |
+| [GridMM (全景)](https://arxiv.org/abs/2307.12907) | 2023 | SOON | 训练 | – | **37.46** | **24.81** | – | **53.39** | – |
+| [CA-VLN (全景)](/Agentic-Navigation-Papers/#ca-vln) | 2026 | SOON | 训练 | LLaVA-7B | 37.32 | – | – | – | 否 |
+| [DUET (全景)](#duet) | 2022 | SOON | 训练 | – | 36.28 | 22.58 | – | 50.91 | [是](https://github.com/cshizhe/VLN-DUET) |
+| [GBE (全景)](https://arxiv.org/abs/2103.17138) | 2021 | SOON | 训练 | – | 19.52 | 13.34 | – | 28.54 | – |
 
-注：R2R 与 REVERIE 两组里，DUET 与 R2R 基线取原文 Test-Unseen 划分的成绩，其余取 val-unseen，按同一基准合并比较。VLN-Imagine 为 DUET-Imagine 的 R2R val-unseen 结果（DUET 基线 71.52 / 60.41）。GSA-R2R 区分住宅（ID，Test-R-Basic）与非住宅（OOD，Test-N-Basic）场景，Slow4fast-VLN 相对 GR-DUET 性能有所提升。REVERIE 基准另用 RGS / RGSPL 指标：R³ 为 53.76 / 42.14 / 37.94 / 29.86（SR/SPL/RGS/RGSPL），Uncertainty-Aware Gaussian Map 的 RGS / RGSPL 为 37.65 / 27.01。 连续环境版 REVERIE-CE 目前有两篇报告，均为 val-unseen：Image2Nav（180° FOV）SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5；[H2E](/Agentic-Navigation-Papers/#h2e)（四路 RGB，全部 3,189 个回合，VLA 须自行停止）SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1。两者的观测与评测设置不同，动作空间也与离散 REVERIE 不同，因此不并入本表。
+注：SOON 组均取 val-unseen，RGSPL（物体定位）DUET 3.75、GridMM 3.91、GBE 1.16。R2R 与 REVERIE 两组里，DUET 与 R2R 基线取原文 Test-Unseen 划分的成绩，其余取 val-unseen，按同一基准合并比较。VLN-Imagine 为 DUET-Imagine 的 R2R val-unseen 结果（DUET 基线 71.52 / 60.41）。GSA-R2R 区分住宅（ID，Test-R-Basic）与非住宅（OOD，Test-N-Basic）场景，Slow4fast-VLN 相对 GR-DUET 性能有所提升。REVERIE 基准另用 RGS / RGSPL 指标：R³ 为 53.76 / 42.14 / 37.94 / 29.86（SR/SPL/RGS/RGSPL），Uncertainty-Aware Gaussian Map 的 RGS / RGSPL 为 37.65 / 27.01。 连续环境版 REVERIE-CE 目前有两篇报告，均为 val-unseen：Image2Nav（180° FOV）SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5；[H2E](/Agentic-Navigation-Papers/#h2e)（四路 RGB，全部 3,189 个回合，VLA 须自行停止）SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1。两者的观测与评测设置不同，动作空间也与离散 REVERIE 不同，因此不并入本表。
 
-## ④ LHPR-VLN · 长程多阶段导航
+<!-- /leaderboard:r2r-reverie -->
+
+## ⑨ LHPR-VLN · 长程多阶段导航
 {: id="-lhpr-vln--长程多阶段导航"}
+
+<!-- leaderboard:lhpr-vln generated from _data/leaderboards/lhpr-vln.json by scripts/leaderboards.py; do not edit -->
 
 连续环境 · Habitat 3 / HM3D · 多目 RGB（前方及左右 ±60°）· 2–4 个顺序子任务
 
@@ -222,6 +242,72 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 注：ICL 使用训练场景准备的冻结知识包，不更新模型权重。10× 设置保留 1× 成功结果，仅扩展未成功任务，较早得分更高时保留该分数。Claude 对照的独立预算配置未在此节明确，记为 –；不假定与 GPT 完全相同。报告引用的 FantasyVLN / Aux-Think 成绩不视作它们在此 114 条子集上重新评测的证据。
 
 检索补充（2026-10-20）：[MMSP 2025 官方挑战赛](https://hcplab-sysu.github.io/LH-VLN/contest/) 提供评测与提交说明，但公开静态页未列出可核验的参赛方法成绩；[EASI 数据适配](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) 提供数据划分，数据卡本身没有模型成绩，暂不作为新增模型条目。
+
+<!-- /leaderboard:lhpr-vln -->
+
+## ⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）
+{: id="lb-vln-pe"}
+
+<!-- leaderboard:vln-pe generated from _data/leaderboards/vln-pe.json by scripts/leaderboards.py; do not edit -->
+
+R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器人经 RL 运动控制器执行，机器人会摔倒、卡住；val-unseen 划分（剔除楼梯路线）。FR 为摔倒率，StR 为卡住率
+
+| 模型 | 年份 | 训练来源 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | FR ↓ | StR ↓ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [DualVLN (单目)](#dualvln) | 2025 | VLN-CE 零样本迁移 | 训练 | Qwen2.5-VL-7B | **51.60** | **42.49** | **4.66** | **55.9** | 12.32 | 2.23 | [是](https://github.com/InternRobotics/InternNav) |
+| [CMA+ (单目)](#vln-pe) | 2025 | VLN-CE 预训练 + VLN-PE 微调 | 训练 | – | 23.31 | 19.66 | 7.11 | 31.55 | 18.63 | 4.83 | – |
+| [NaVid (单目)](#navid) | 2024 | VLN-CE 零样本迁移 | 训练 | – | 22.42 | 18.58 | 5.94 | 27.32 | **8.61** | **0.45** | [是](https://github.com/jzhzhang/NaVid-VLN-CE) |
+| [RDP (单目)](#vln-pe) | 2025 | VLN-PE 训练 | 训练 | – | 21.98 | 16.44 | 6.97 | 34.06 | 18.75 | 4.58 | – |
+| [CMA (单目)](#vln-pe) | 2025 | VLN-PE 训练 | 训练 | – | 18.78 | 14.56 | 7.43 | 31.33 | 18.63 | 3.12 | – |
+| [Seq2Seq+ (单目)](#vln-pe) | 2025 | VLN-CE 预训练 + VLN-PE 微调 | 训练 | – | 18.13 | 14.06 | 7.64 | 30.47 | 21.82 | 5.12 | – |
+| [CMA-Full (单目)](#vln-pe) | 2025 | VLN-CE 零样本迁移 | 训练 | – | 16.04 | 14.63 | 7.02 | 19.82 | 15.07 | 4.31 | – |
+| [Seq2Seq (单目)](#vln-pe) | 2025 | VLN-PE 训练 | 训练 | – | 15.89 | 12.58 | 7.91 | 27.62 | 19.67 | 3.71 | – |
+| [Seq2Seq-Full (单目)](#vln-pe) | 2025 | VLN-CE 零样本迁移 | 训练 | – | 15.00 | 11.99 | 6.99 | 21.83 | 13.88 | 3.79 | – |
+| [CMA (单目)](#vln-pe) | 2025 | VLN-CE 零样本迁移 | 训练 | – | 10.31 | 10.04 | 7.39 | 15.23 | 15.21 | 3.41 | – |
+| [VLMaps](#vln-pe) <span class="lb-flag">200 条子集</span> | 2025 | – | 免训练 | – | 20.00 | 12.70 | 6.98 | 20.00 | 23.00 | 0.00 | – |
+
+注：除 DualVLN 外均取 VLN-PE 原文表 1。「训练来源」一列区分三种设定：在 VLN-CE（Habitat）上训练后直接零样本迁移、只在 VLN-PE 上训练、在 VLN-CE 上训练后再用 VLN-PE 微调；Seq2Seq-Full / CMA-Full 用了约 175K 条增强数据。DualVLN 取其论文表 2，零样本迁移；该表重跑的 CMA / RDP 与原文略有出入（如 RDP val-unseen SR 25.24），本表仍用原文数字。VLMaps 为免训练的地图式方法，只抽 200 条评测。VLN-PE 另有 GRU-VLN10、3DGS-Lab-VLN 场景与四足、轮式机器人的对比，口径不同，未并入。
+
+<!-- /leaderboard:vln-pe -->
+
+## ⑫ 空中导航 · OpenUAV（TravelUAV）
+{: id="lb-openuav"}
+
+<!-- leaderboard:openuav generated from _data/leaderboards/openuav.json by scripts/leaderboards.py; do not edit -->
+
+无人机在 UE4 / AirSim 城市与自然场景中按语言描述飞向目标物体，降落在目标 20 m 内算成功，NE 单位为米。统一取 L1 辅助（高频按最近真值点给出巡航、转向、降落提示）下的 Full 子集；Test Unseen Object 换 13 类未见物体，Test Unseen Map 换 2 个未见场景
+
+| 模型 | 年份 | 评测设置 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) | 2026 | Test Seen | 训练 | Qwen2.5-VL-3B | **51.55** | 41.67 | 64.16 | 60.79 | – |
+| [ProtoVis-Nav (前视 + 下视)](https://arxiv.org/abs/2611.17330) | 2026 | Test Seen | 训练 | Qwen3-VL-2B | 50.78 | **44.68** | **51.77** | **66.50** | [是](https://github.com/ygs0002/protovis-nav) |
+| AeroVLA | 2026 | Test Seen | 训练 | – | 47.96 | 38.54 | 65.88 | 57.69 | – |
+| [LongFly (五视角)](https://arxiv.org/abs/2512.22010) | 2025 | Test Seen | 训练 | Qwen2.5-3B | 36.39 | 31.07 | 60.02 | 65.87 | – |
+| [NavFoM (四视角)](#navfom) | 2025 | Test Seen | 训练 | Qwen2-7B | 29.17 | 25.03 | 93.05 | 49.24 | 否 |
+| [TravelUAV-DA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | 训练 | Vicuna-7B | 17.45 | 15.76 | 98.66 | 48.87 | – |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | 训练 | Vicuna-7B | 16.10 | 14.30 | 106.28 | 44.26 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | 训练 | – | 8.37 | 7.90 | 135.73 | 18.72 | – |
+| [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Object | 训练 | Qwen2.5-VL-3B | **57.23** | **47.00** | **58.39** | **70.75** | – |
+| AeroVLA | 2026 | Test Unseen Object | 训练 | – | 56.60 | 46.61 | 61.45 | 64.86 | – |
+| [LongFly (五视角)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Object | 训练 | Qwen2.5-3B | 43.87 | 38.39 | 66.74 | 64.56 | – |
+| [NavFoM (四视角)](#navfom) | 2025 | Test Unseen Object | 训练 | Qwen2-7B | 29.83 | 27.20 | 108.04 | 47.99 | 否 |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | 训练 | Vicuna-7B | 22.42 | 20.51 | 118.11 | 46.90 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | 训练 | – | 9.06 | 8.68 | 155.79 | 16.06 | – |
+| [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Map | 训练 | Qwen2.5-VL-3B | **39.04** | **30.50** | 72.91 | **55.11** | – |
+| AeroVLA | 2026 | Test Unseen Map | 训练 | – | 37.58 | 28.22 | **67.42** | 52.92 | – |
+| [LongFly (五视角)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Map | 训练 | Qwen2.5-3B | 11.27 | 9.32 | 108.32 | 30.27 | – |
+| [NavFoM (四视角)](#navfom) | 2025 | Test Unseen Map | 训练 | Qwen2-7B | 6.30 | 5.68 | 125.10 | 18.95 | 否 |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Map | 训练 | Vicuna-7B | 4.18 | 3.84 | 138.80 | 20.77 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Map | 训练 | – | 2.30 | 2.16 | 141.68 | 10.02 | – |
+| [ProtoVis-Nav (前视 + 下视)](https://arxiv.org/abs/2611.17330) | 2026 | Test Unseen (UO + UM) | 训练 | Qwen3-VL-2B | **30.12** | **27.53** | **90.85** | 41.52 | [是](https://github.com/ygs0002/protovis-nav) |
+| [LongFly (五视角)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen (UO + UM) | 训练 | Qwen2.5-3B | 24.19 | 20.84 | 91.84 | **43.86** | – |
+| [NavFoM (四视角)](#navfom) | 2025 | Test Unseen (UO + UM) | 训练 | Qwen2-7B | 15.63 | 14.21 | 118.34 | 30.46 | 否 |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | 训练 | Vicuna-7B | 11.41 | 10.45 | 130.60 | 31.13 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | 训练 | – | 4.98 | 4.74 | 147.27 | 12.41 | – |
+
+注：各行取各自论文的报告值，CMA 为 TravelUAV 原文改成输出轨迹的基线。人类在 Test Seen 的 Full 子集上 SR 94.51 / SPL 77.84 / NE 14.15，可作上限参考。TravelUAV 原文表 2 的 SPL 为 14.30，同文表 4 与附录记为 39.66，本表按表 2。Test Unseen (UO + UM) 把两个未见划分的 1,587 条轨迹合并统计，最早由 LongFly 给出，其中 TravelUAV、NavFoM、CMA 的数字由 LongFly 按原始结果合并，ProtoVis-Nav 沿用这一口径。AeroVLA 的数字转引自 FreqNav 的对照表，未找到其原文。[No Training, Better Flights](https://arxiv.org/abs/2607.19288) 在 TravelUAV 上做测试时扩展（Test Seen SR 24.96），但对照的是作者自己复现的 TravelUAV（SR 22.94，高于原文 16.10），未并入本表。各方法的相机配置不同：TravelUAV 等基线使用含下视在内的多路相机，NavFoM 为四视角、不用下视，LongFly 为前后左右加下视五路。
+
+<!-- /leaderboard:openuav -->
 
 > **说明**：以下论文因评测于真实世界 / 自建或非标准基准（如 Open-Nav、SparseVideoNav、CausalNav、VL-Nav 等），或属运动控制 / 操作 / 生成等非导航指标任务（Skill-Nav、RoboClaw、ABot-Claw 等），或为依赖性基础工作，未列入本篇与扩展篇的排行榜。详见各自章节。
 
@@ -1179,6 +1265,7 @@ flowchart LR
 在仅输入**单目纯 RGB 图像**（无深度图、无全景环视、无里程计先验）的标准评测下，DualVLN 在 R2R 与 RxR 上均刷新了业界最优成绩：
 
 **R2R Val-Unseen 评测结果（单目 RGB）**：
+
 | 模型 | 成功率 SR ↑ | 加权成功率 SPL ↑ | 导航误差 NE ↓ | 航向重合率 OS ↑ |
 |:---|:---:|:---:|:---:|:---:|
 | NaVid (2024) | 37.4% | 35.9% | – | – |
@@ -1188,6 +1275,7 @@ flowchart LR
 | *提升幅度* | ***+7.4%*** | ***+6.6%*** | ***-0.93m*** | ***+6.5%*** |
 
 **RxR Val-Unseen 评测结果（细粒度多语言指令）**：
+
 | 模型 | 成功率 SR ↑ | 加权成功率 SPL ↑ | 导航误差 NE ↓ | 归一化动态对齐 nDTW ↑ |
 |:---|:---:|:---:|:---:|:---:|
 | NaVILA (前SOTA) | 49.3% | 44.0% | 6.77m | 58.8% |
@@ -1255,6 +1343,7 @@ Social-VLN 仿真与真机避障实测：在 Habitat 3.0 仿真环境中注入�
 
 #### ① 目标表征与解耦训练的必要性（R2R-CE Val-Unseen）
 {: id="-目标表征与解耦训练的必要性r2r-ce-val-unseen"}
+
 | 架构变体 | SR ↑ | SPL ↑ | OS ↑ | NE ↓ | 核心结论 |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **DualVLN（完整）** | **64.3%** | **58.5%** | **70.7%** | **4.05m** | 显隐协同表现最佳 |
