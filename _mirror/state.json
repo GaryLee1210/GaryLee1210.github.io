@@ -1,5 +1,5 @@
 {
-  "checked_week": "2026-11-30",
+  "checked_week": "2026-12-07",
   "files": {
     "Gemfile": "42ee374695083219c797d381bfd5676658bdb924",
     "Gemfile.lock": "9112b138c00f01ff82716f125e7342d280097452",
@@ -77,7 +77,7 @@
     "_posts/blog/2026-07-28-RoboTTT-Fast-Weights.md": "e23191e75ea32712b7cfa9fa76320f729aaa52d8",
     "_posts/blog/2026-09-25-Jev-Embodied-Navigation.md": "402c919291a6a3c2c5346580c6fc90b209469e65",
     "_posts/blog/2026-10-24-Building-This-Blog-with-Skills.md": "68a675e7d2e5831fb513cd2810ab6119e8099e10",
-    "_posts/blog/2026-12-06-Qwen4-35B-A3B-Local-Test.md": "209f7c656adcc83f0173af50edc04f1e8c97ae4d",
+    "_posts/blog/2026-12-06-Qwen4-35B-A3B-Local-Test.md": "6eaac4f42c18d24fdf8471474018aeeeae23cada",
     "_posts/research/2026-01-04-VLN-Survey.md": "5c288319329b3db1fb1e69d58deea4f6d58cbbac",
     "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md": "b215e477ec04299a936c7ade96c966d5b83a46cc",
     "_posts/research/2026-01-06-VLN-Papers-ObjectNav.md": "7349965ffc9742e59622467217a57a5271a4fa61",
@@ -1434,6 +1434,6 @@
     "scripts/tests/test_translation_features.py": "3ec53be4ea3c52e6346c69584041d4d0b29239b0",
     "scripts/tests/test_translation_sync.py": "0b29538b5396cc67c2191312dbecec7ddc305054"
   },
-  "revision": "01d6994bb746277e223af9c047e02cdbf745592f",
+  "revision": "da0b6b4d58c024110c7ef8be4026d749cfd6fa88",
   "upstream": "TingdeLiu/tingdeliu.github.io"
 }
