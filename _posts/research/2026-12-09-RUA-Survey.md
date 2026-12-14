@@ -3,7 +3,8 @@ layout: post
 lang: zh-CN
 translation_id: rua-survey
 title: "Robot-Use Agent 综述"
-date: 2026-12-11
+date: 2026-12-14
+rua_survey: true
 permalink: /RUA-Survey/
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research
@@ -27,18 +28,16 @@ excerpt: "Robot-Use Agent 让通用多模态大模型像操作电脑一样操作
 
 Computer-Use Agent（CUA）看屏幕截图，决定在哪里点击、输入什么。RUA 把同样的模式搬到机器人上：模型看相机图像和关节状态，决定夹爪下一步去哪里、要不要闭合，或者写一段程序让机器人执行。打个比方，CUA 是一个隔着远程桌面帮你操作电脑的助手，RUA 则是隔着摄像头和遥控器帮你操作机械臂的助手：脑子是同一个，换的只是“手”和“眼”。
 
-```
-           Computer-Use Agent                         Robot-Use Agent
-   ┌──────────────────────────────┐         ┌──────────────────────────────┐
-   │  截图 / 无障碍树 / DOM        │  观测   │  RGB(-D) 图像 / 关节 / 夹爪   │
-   │            │                 │         │            │                 │
-   │      多模态大模型（同一个）    │  决策   │      多模态大模型（同一个）    │
-   │            │                 │         │            │                 │
-   │  click(x,y) / type / 写脚本   │  动作   │  move_pose / grasp / 写程序   │
-   │            │                 │         │            │                 │
-   │  操作系统、浏览器（可撤销）    │  环境   │  物理世界（往往不可撤销）     │
-   └──────────────────────────────┘         └──────────────────────────────┘
-```
+<figure class="rua-fig">
+<div class="rua-compare">
+<div class="head">Computer-Use Agent</div><div></div><div class="head">Robot-Use Agent</div>
+<div class="rua-node">截图 / 无障碍树 / DOM</div><div class="lab">观测</div><div class="rua-node robot">RGB(-D) 图像 / 关节 / 夹爪</div>
+<div class="rua-node model shared"><b>多模态大模型（同一个）</b><small>决策：脑子不换，换的只是“眼”和“手”</small></div>
+<div class="rua-node"><code>click(x,y)</code> / <code>type</code> / 写脚本</div><div class="lab">动作</div><div class="rua-node robot"><code>move_pose</code> / <code>grasp</code> / 写程序</div>
+<div class="rua-node">操作系统、浏览器<small>大多可撤销</small></div><div class="lab">环境</div><div class="rua-node robot">物理世界<small class="warn">往往不可撤销</small></div>
+</div>
+<figcaption>CUA 与 RUA 共用同一个多模态模型，差别落在观测、动作和环境三层；最要紧的区别是物理世界里的动作往往撤销不了。</figcaption>
+</figure>
 
 这个名字的流行与 MIT 的 Phillip Isola 在 2026 年 9 月发表的随笔 [Robot-Use Agents](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) 有关。他的核心论点可以概括为三点：
 
@@ -88,16 +87,29 @@ RUA 与 VLA 并不是互相替代的关系，它们的能力来源和短板正�
 
 RUA 的大部分“零件”在 Computer Use 方向里都先出现过一次：截图加动作的闭环、把复杂操作封装成工具的 Harness、像素级视觉定位、可执行的成功检查器、公开排行榜，以及最后一步“用强化学习把 Harness 能力训进模型”。这一章按时间线回顾这条线，再看机器人领域自己的那条线，以及两条线在 2026 年如何汇合。
 
-```
- 2017        2022           2023-24               2024-10 ~ 2025          2026-07 ~ 12
-  │           │               │                        │                       │
-World of   WebShop       WebArena / Mind2Web      Claude Computer Use      VIA：机器人=界面
- Bits      SayCan         OSWorld / SeeAct        OpenAI CUA / Operator    OpenRUA / HexaShell
-MiniWoB    Code as        Set-of-Mark / SeeClick  UI-TARS / OpenCUA        PEAR：RL 原生学会
-           Policies       CogAgent                原生 CUA 模型 + RL        "使用机器人"
-  └──── 网页/GUI 智能体线 ────┘  └── 视觉定位 ──┘     └── 商用与训练 ──┘        └── 汇合为 RUA ──┘
-           └──────────── 机器人 LLM 线（规划 → 代码 → 价值图） ────────────┘
-```
+<figure class="rua-fig">
+<div class="rua-scroll">
+<div class="rua-tl">
+<div class="year">2017</div>
+<div class="year">2022</div>
+<div class="year">2023–24</div>
+<div class="year">2024-10 ~ 2025</div>
+<div class="year now">2026-07 ~ 12</div>
+<ul><li>World of Bits</li><li>MiniWoB</li></ul>
+<ul><li>WebShop</li><li class="r">SayCan</li><li class="r">Code as Policies</li></ul>
+<ul><li>WebArena / Mind2Web</li><li>OSWorld / SeeAct</li><li>Set-of-Mark / SeeClick</li><li>CogAgent</li></ul>
+<ul><li>Claude Computer Use</li><li>OpenAI CUA / Operator</li><li>UI-TARS / OpenCUA</li><li>原生 CUA 模型 + RL</li></ul>
+<ul><li>VIA：机器人即界面</li><li>OpenRUA / HexaShell</li><li>PEAR：用 RL 原生学会“使用机器人”</li></ul>
+<div class="band gui b-gui">网页 / GUI 智能体</div>
+<div class="band gui b-grd">视觉定位</div>
+<div class="band gui b-com">商用与训练</div>
+<div class="band merge b-mrg">汇合为 RUA</div>
+<div class="band bot b-bot">机器人 LLM 线：规划 → 代码 → 价值图</div>
+</div>
+</div>
+<div class="rua-legend"><span class="model">网页 / GUI 智能体线</span><span class="robot">机器人 LLM 线</span></div>
+<figcaption>Computer Use 与机器人 LLM 两条线并行演进，2026 年下半年在 RUA 处汇合。绿色条目属于机器人线。</figcaption>
+</figure>
 
 ## 2.1 前 LLM 时代：World of Bits 与 MiniWoB {#world-of-bits}
 
@@ -156,12 +168,22 @@ MiniWoB    Code as        Set-of-Mark / SeeClick  UI-TARS / OpenCUA        PEAR�
 
 斯坦福的 [VIA](https://arxiv.org/abs/2607.11119)（Visual Interface Agent，2026-07）是把两条线接起来的那篇论文。它不训练任何模型，而是给现成的 Claude Code 与 Codex 搭了一个“机器人控制界面”：一个虚拟工作台，把一只半透明的目标夹爪渲染在真实场景上。智能体像用鼠标操作 3D 软件一样，用 hover（悬停看深度）、click（把目标夹爪移到点击位置附近）、translate、rotate 等 MCP 工具调整目标夹爪，满意之后调用 execute_waypoint，真实机械臂才移动过去。
 
-```
-外层循环：观察 ──► 规划下一个航点 ──► execute_waypoint ──► 机器人移动 ──► 观察 ...
-                       │
-            内层“虚拟”循环（机器人不动）：
-            hover / click / translate / rotate ──► 重新渲染 ──► 再调整
-```
+<figure class="rua-fig rua-via">
+<div class="rua-scroll">
+<div>
+<div class="outer">
+<div class="rua-node robot"><b>观察</b><small>相机画面</small></div><div class="rua-arrow">→</div>
+<div class="rua-node model"><b>规划下一个航点</b><small>在虚拟界面里调整</small></div><div class="rua-arrow">→</div>
+<div class="rua-node harness"><b><code>execute_waypoint</code></b><small>确认后才提交</small></div><div class="rua-arrow">→</div>
+<div class="rua-node robot"><b>机器人移动</b><small>真实机械臂</small></div><div class="rua-arrow">→</div>
+<div class="rua-arrow">↺<small>回到观察</small></div>
+</div>
+<div class="hook"><span>↕ 展开这一步</span></div>
+<div class="inner"><b>内层“虚拟”循环（机器人不动）</b><span class="tag">hover</span><span class="tag">click</span><span class="tag">translate</span><span class="tag">rotate</span><span class="rua-arrow">→</span>重新渲染半透明目标夹爪<span class="rua-arrow">→</span>再调整<span class="rua-arrow">↺</span></div>
+</div>
+</div>
+<figcaption>VIA 的双层循环：外层每转一圈，机器人真实地动一次；内层只在虚拟界面里预览和修改，可以反复试而没有物理代价。</figcaption>
+</figure>
 
 这个设计的要点是内层循环：真实世界里一个动作的后果要等机器人动了才知道，而在虚拟界面里，模型可以反复预览和修改，就像 CUA 在点击前先把鼠标移过去看看。结果上，Codex 驱动 GPT-6 Astra 在六个 robosuite 任务上全部 100% 成功，真实 Stretch 移动操作机器人五个任务成功 24/25；模型越强收益越大，Claude Code 从 Sonnet 5 的 43.3% 升到 Fable 5 的 85.0%，Codex 从 Terra 5.6 的 38.3% 升到 Astra 6 的 100%。作者的结论是：编码或 Computer Use 智能体在某种意义上“已经是机器人控制智能体”，缺的是合适的界面。
 
@@ -198,23 +220,23 @@ Auriga 后来的“轨迹预览”、SnowBall 的 plan_motion 预览、ORA 的 d
 
 不同 RUA 的实现差别很大，但都可以拆成同一个闭环：模型读取观测，选择动作，Harness 把动作变成机器人能执行的指令，执行后再把结果返回给模型。
 
-```mermaid
-flowchart LR
-    Task["任务指令"] --> Model["多模态大模型<br/>推理与决策"]
-    Model -->|"工具调用 / 代码 / 目标位姿"| Harness["Harness<br/>解析、校验、调度"]
-    Harness --> Exec["运动规划与控制器<br/>或 VLA 技能"]
-    Exec --> Robot["机器人<br/>仿真或真机"]
-    Robot --> Obs["相机图像<br/>关节与夹爪状态"]
-    Obs --> Perc["感知工具<br/>分割、深度、几何"]
-    Perc -.->|"测量结果与回执"| Model
-    Obs -.->|"原始观测"| Model
-    classDef model fill:#e8f1fb,stroke:#4a7fb5,color:#1f3b57
-    classDef harness fill:#fff4d6,stroke:#d19a1f,color:#5a4100
-    classDef robot fill:#eaf6ef,stroke:#4f9a6c,color:#1f4630
-    class Task,Model model
-    class Harness,Perc harness
-    class Exec,Robot,Obs robot
-```
+<figure class="rua-fig">
+<div class="rua-scroll">
+<div class="rua-loop">
+<div class="rua-node model"><b>任务指令</b></div><div class="rua-arrow">→</div>
+<div class="rua-node model"><b>多模态大模型</b><small>推理与决策；输出工具调用、代码或目标位姿</small></div><div class="rua-arrow">→</div>
+<div class="rua-node harness"><b>Harness</b><small>解析、校验、调度</small></div><div class="rua-arrow">→</div>
+<div class="rua-node robot"><b>运动规划与控制器</b><small>或 VLA 技能</small></div><div class="rua-arrow">→</div>
+<div class="rua-node robot"><b>机器人</b><small>仿真或真机</small></div>
+<div class="rua-arrow up">↑</div><div class="rua-arrow down">↓</div>
+<div class="ret">← 测量结果与回执（经感知工具）<br>← 原始观测（直接回传）</div>
+<div class="rua-node harness perc"><b>感知工具</b><small>分割、深度、几何</small></div><div class="rua-arrow from-right">←</div>
+<div class="rua-node robot obs"><b>观测</b><small>相机图像、关节与夹爪状态</small></div>
+</div>
+</div>
+<div class="rua-legend"><span class="model">模型侧</span><span class="harness">Harness 提供的接口与工具</span><span class="robot">机器人侧</span></div>
+<figcaption>RUA 的最小闭环：上排是动作下行的路径，下排是观测回传的路径。各工作的差别集中在观测接口、动作接口和验证三处。</figcaption>
+</figure>
 
 蓝色是模型侧，黄色是 Harness 提供的接口与工具，绿色是机器人侧。各工作的差别主要落在三处：模型能看到什么（观测接口）、模型怎样表达动作（动作接口）、谁来判断动作是否真的成功（验证）。
 
@@ -451,12 +473,18 @@ RUA 最常被诟病的是慢。AMP1 的作者直言机器人在等模型思考�
 
 [RUAcc-3D](https://arxiv.org/abs/2612.11103) 对 ORA 在 LIBERO-Pro 和 RoboDojo 上的 1,000 多条轨迹做了剖析：单流 token 解码分别占回合时间的 81% 和 79%，机器人分别有 96% 和 91% 的时间在等模型；前缀缓存覆盖了 92% 以上的输入 token，所以预填充不是瓶颈。换句话说，RUA 慢主要是因为模型“写得慢”，不是“读得慢”。
 
-```
-一个 RUA 回合的时间构成（RUAcc-3D 对 ORA 的剖析，示意）
-LIBERO-Pro  |████████████████████████████████████████░░░░░░░░░| 解码 81%
-RoboDojo    |███████████████████████████████████████░░░░░░░░░░| 解码 79%
-             ▲ 机器人在这段时间里基本静止            ▲ 预填充、工具、执行
-```
+<figure class="rua-fig">
+<div class="rua-bars">
+<div class="grp">LIBERO-Pro</div>
+<div class="k">token 解码</div><div class="track"><div class="fill" style="width:81%"></div></div><div class="v">81%</div>
+<div class="k">机器人等待</div><div class="track"><div class="fill idle" style="width:96%"></div></div><div class="v">96%</div>
+<div class="grp">RoboDojo</div>
+<div class="k">token 解码</div><div class="track"><div class="fill" style="width:79%"></div></div><div class="v">79%</div>
+<div class="k">机器人等待</div><div class="track"><div class="fill idle" style="width:91%"></div></div><div class="v">91%</div>
+<div class="note">前缀缓存覆盖了 92% 以上的输入 token，预填充不是瓶颈：慢在“写”，不在“读”。</div>
+</div>
+<figcaption>一个 RUA 回合的时间构成，占回合时长的比例。数据来自 RUAcc-3D 对 ORA 1,000 多条轨迹的剖析。</figcaption>
+</figure>
 
 ## 8.2 三层解法 {#latency-solutions}
 
@@ -597,6 +625,11 @@ LIBERO-PRO 上，OpenVLA 和 π0 在位置与任务扰动下成功率为 0，尽
 
 ### 方法 {#openrua-method}
 
+<div align="center">
+  <img src="/images/agent/OpenRUA-architecture.webp" width="45%" loading="lazy" decoding="async" alt="OpenRUA 的工作区即 Harness" />
+<figcaption>OpenRUA 的“工作区即 Harness”：(a) 开场提示只交代任务；(b) 工作区目录树，实线分支是预置的文档与工具，虚线分支是智能体运行中自己生成的文件。图源：论文 Fig. 2</figcaption>
+</div>
+
 ```
 openrua_workspace/
 ├── README.md          # 入口：怎样认识这台机器
@@ -649,6 +682,11 @@ LIBERO-10 上换智能体：Sonnet 5 24.0%，Opus 5 72.5%，Fable 5.1 75.0%（�
 
 ### 方法 {#hexashell-method}
 
+<div align="center">
+  <img src="/images/agent/HexaShell-architecture.webp" width="100%" loading="lazy" decoding="async" alt="HexaShell 总览" />
+<figcaption>HexaShell 总览：模型每轮写一个 Python 单元在沙箱中运行，robot.* 调用交给主机侧的感知（SAM 3 + 几何）与 Robot API，再经各平台的适配器驱动五种环境。图源：论文 Fig. 2</figcaption>
+</div>
+
 每轮一个 Python 单元，运行在受 Landlock 与 seccomp 限制的沙箱里（无网络、不能开新进程），机器人调用转发给宿主进程。工具只有 python(code) 和 finish(status, summary)，机器人 API 共 14 个：
 
 | 类别 | API | 说明 |
@@ -696,14 +734,26 @@ LIBERO-10 上换智能体：Sonnet 5 24.0%，Opus 5 72.5%，Fable 5.1 75.0%（�
 
 ### 方法 {#auriga-method}
 
-```mermaid
-flowchart TB
-    C["Cortex<br/>每回合一个持久模型会话<br/>任务信念：计划 / 关注项 / 前提账本"] --> T["能力层<br/>测量 · 执行 · 计算 · 回忆"]
-    T --> G["准入网关 A<br/>唯一能让机器人动的通道"]
-    G --> P["预览：整段编译成轨迹<br/>夹爪路径、臂构型、时序、间隙估计"]
-    P --> E["执行 + 逐段验证<br/>超出容差即停住"]
-    E -->|"回执：失败段、偏差量、未执行段、新视图"| C
-```
+<div align="center">
+  <img src="/images/agent/Auriga-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Auriga 总览" />
+<figcaption>Auriga 总览：上半部分是 Cortex 的决策策略、任务信念与证据记录，以及“世界暂停”时的定位与预览、“世界推进”时的执行与回执；下半部分以 hang_mugs 任务走一遍完整流程。图源：论文 Fig. 4</figcaption>
+</div>
+
+<figure class="rua-fig">
+<div class="rua-pipe">
+<div class="rail"><span>回执：失败段、偏差量、未执行段、新视图</span></div>
+<div class="rua-node model"><b>Cortex</b><small>每回合一个持久模型会话；任务信念：计划 / 关注项 / 前提账本</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node harness"><b>能力层</b><small>测量 · 执行 · 计算 · 回忆</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node harness"><b>准入网关 A</b><small>唯一能让机器人动的通道</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node harness"><b>预览</b><small>整段编译成轨迹：夹爪路径、臂构型、时序、间隙估计</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node robot"><b>执行 + 逐段验证</b><small>超出容差即停住</small></div>
+</div>
+<figcaption>Auriga 的执行链：所有物理动作都要经过准入网关和整段预览，执行后的回执沿左侧回到 Cortex。</figcaption>
+</figure>
 
 - **任务信念**：前提账本里每条前提标为待定、支持、矛盾或未知；提交信念之前不允许任何物理动作。
 - **信息边界**：不读仿真深度、隐藏物体位姿、接触状态或评测器内部。
@@ -742,6 +792,11 @@ RoboDojo（6,300 个案例）：成功率 57.74%，Score 64.00；GO-3 Nano Previ
 
 ### 方法 {#k1-method}
 
+<div align="center">
+  <img src="/images/agent/Robo-Harness-K1-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Robo-Harness K1 的智能体循环" />
+<figcaption>Robo-Harness K1 的智能体循环：模型从 RGB 观测出发，按需调用区域定位、深度与几何、锚点跟踪、抓取候选等感知工具，再调用动作工具，由本体适配器转成原生控制。图源：论文 Fig. 2(A)</figcaption>
+</div>
+
 模型每次选一个工具和参数。查询工具只返回回执不动机器人，物理命令执行后返回回执和新观测。
 
 | 工具族 | 代表工具 | 作用 |
@@ -774,6 +829,11 @@ LIBERO-PRO 60 个配对案例：Gemini 16.7% → 71.7%，Astra 63.3% → 93.3%�
 3. **几何是最后也是最大的一跳**：代码解算像素到 3D 坐标把 Score 推到 50.3，但每回合成本升到 12.53 美元。
 
 ### 方法 {#justrua-method}
+
+<div align="center">
+  <img src="/images/agent/JustRUA-architecture.webp" width="90%" loading="lazy" decoding="async" alt="JustRUA 的实验台循环与四个研究轴" />
+<figcaption>JustRUA 的实验台循环与四个研究轴：模型下达命令，保持不变的 CuRobo 规划器把它变成运动，仿真器返回下一帧观测。实线框是相对官方 L3 Harness 改动的部分，虚线框是研究中变化的维度。图源：论文 Fig. 2</figcaption>
+</div>
 
 起点是 RoboDojo 官方的 L3 Harness：三路 RGB、抓取点与关节状态，动作是 move_eef 或 give_up，只保留最近两次观测的图像。测试平台把同样的循环放进 Codex 会话（medium 推理强度），关闭内置工具，每次决策返回一个 JSON。评测集为 111 个回合：方差最大的 23 个任务各跑 4 个固定布局，其余 19 个各跑 1 个。另由 GPT-6.1 Sol 审查每个回合的日志和视频，统计空抓、掉落、视角调整、碰撞等行为。
 
@@ -810,6 +870,11 @@ LIBERO-PRO 60 个配对案例：Gemini 16.7% → 71.7%，Astra 63.3% → 93.3%�
 4. **练习的回报巨大**：RoboDojo 从零样本 26.4% 到练习后 84.1%，不更新任何权重。
 
 ### 方法 {#amp1-method}
+
+<div align="center">
+  <img src="/images/agent/AMP1-architecture.webp" width="70%" loading="lazy" decoding="async" alt="AMP1 的 Harness" />
+<figcaption>AMP1 的 Harness：通用模型在持久的 Python 解释器里写代码控制机器人，在 Harness SDK（感知、传感、运动）之上自建技能，并通过记忆从经验中学习。图源：论文 Fig. 6</figcaption>
+</div>
 
 - **Harness 组成**：持久 Python 解释器里调用的 SDK、机器人服务器（返回图像、深度、状态，把点云分割成物体，检查并执行运动）、附在系统提示里的 SDK 文档。
 - **观测**：指令、剩余步数、关节、TCP 位姿、夹爪，以及每路相机的 RGB、下采样深度、内外参。模型只有在代码显示图像时才看到图像，还能把 3D 元素投影到图像上或渲染虚拟视角。
@@ -850,16 +915,20 @@ LIBERO-PRO 60 个配对案例：Gemini 16.7% → 71.7%，Astra 63.3% → 93.3%�
 
 ### 方法 {#kinex-method}
 
-```
-┌───────────── Skill 层：.kinex/skills/*.md（渐进披露，只先显示名称与描述）──────────┐
-├───────────── Execution 层：唯一工具 exec ───────────────────────────────────────┤
-│   内联 Python 或保存的脚本 → rclpy 异步接口（asyncio.gather、超时）→ finish(JSON)  │
-│   持久运行时：设备跨轮存活，tf2 树对齐到共享世界时钟                              │
-├───────────── Device 层：11 类设备，profile.yaml 校验 ───────────────────────────┤
-│   service（一次性）· topic（流）· action（长时带反馈）   例：SAM3 / VLA / MoveIt 2 │
-└─────────────────────────────────────────────────────────────────────────────────┘
-        Kinex-Sim：8 个公开基准、14 种本体、892 个基础任务（MuJoCo / SAPIEN / Isaac）
-```
+<div align="center">
+  <img src="/images/agent/Kinex-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Kinex 总览" />
+<figcaption>Kinex 总览：编码智能体通过 Skill / Execution / Device 三层运行时驱动真机与 Kinex-Sim，并以 Code-as-Policy 和 Code-as-Skill 两种方式自我改进。图源：论文 Fig. 1</figcaption>
+</div>
+
+<figure class="rua-fig">
+<div class="rua-stack">
+<div class="rua-node model"><b>Skill 层</b><small><code>.kinex/skills/*.md</code>；渐进披露，先只显示名称与描述</small></div>
+<div class="rua-node harness"><b>Execution 层<br>唯一工具 <code>exec</code></b><small>内联 Python 或保存的脚本 → rclpy 异步接口（<code>asyncio.gather</code>、超时）→ <code>finish(JSON)</code><br>持久运行时：设备跨轮存活，tf2 树对齐到共享世界时钟</small></div>
+<div class="rua-node robot"><b>Device 层<br>11 类设备</b><small><code>profile.yaml</code> 校验；service（一次性）· topic（流）· action（长时带反馈）<br>例：SAM3 / VLA / MoveIt 2</small></div>
+<div class="foot">Kinex-Sim：8 个公开基准、14 种本体、892 个基础任务（MuJoCo / SAPIEN / Isaac）</div>
+</div>
+<figcaption>Kinex 的三层结构：模型只通过一个 exec 工具写代码，设备能力由 profile 描述，技能按需展开。</figcaption>
+</figure>
 
 新机器人接入由 /onboarding 技能根据工作区描述和厂商 URDF 生成设备定义，/calibrate 技能完成内参、手眼、安装和工具中心点标定。
 
@@ -892,6 +961,11 @@ RoboDojo 零样本（42 任务 × 2 布局）：
 3. **Harness 可以跨模型迁移**：Opus 5.5 上学到的 Harness 直接给 GPT-6.2 Astra 和 PEAR 训练的开源模型用，都有大幅提升。
 
 ### 方法 {#robota-rsi-method}
+
+<div align="center">
+  <img src="/images/agent/Robota-RSI-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Robota-RSI 把模型训练的三个阶段搬到 Harness 上" />
+<figcaption>Robota-RSI 把模型训练的三个阶段搬到 Harness 上：预训练在多个任务上得到一个共享 Harness，固化把反复出现的工具序列打包成原生工具，后训练再为每个目标任务单独适配。图源：论文 Fig. 2（上半部分）</figcaption>
+</div>
 
 - **预训练**：从无 Harness 基线出发，在 27 个 RoboDojo 任务上修订同一份说明和库；修订者把轨迹与更强的参考运行对比；包含任务名的说明会被拒绝，防止写入任务专用信息。
 - **巩固**：一个技能是“原语 → 检查 → 有限次恢复”的阶段链，恢复失败就停止并返回失败阶段与原因；技能以 JSON schema 暴露为原生工具。目标是在成功率不低于预训练版本的前提下最小化执行成本（按未缓存输入、缓存输入和输出 token 加权）。
@@ -928,15 +1002,28 @@ RoboDojo 零样本（42 任务 × 2 布局）：
 
 ### 方法 {#snowball-method}
 
-```
-         ┌────────────── 经验库 L = (E, C, K) ──────────────┐
-         │  E 原始证据：图像、测量、执行记录                    │
-         │  C 条件化案例：条件 + 动作 + 响应，链接到 E          │
-         │  K 可复用知识：物理关系或流程 + 适用条件，链接到 C   │
-         └──────────────────────────────────────────────────┘
-   执行前：记忆智能体挑选上下文      执行中：VLM 主动 query_experience
-   执行后：比较结果与引用 → 增补证据 / 修订条件（需通过来源与一致性检查）
-```
+<div align="center">
+  <img src="/images/agent/SnowBall-architecture.webp" width="100%" loading="lazy" decoding="async" alt="SnowBall 总览" />
+<figcaption>SnowBall 总览：冻结的 VLM 通过动作原生的 Harness 控制机器人（左上），记忆覆盖本体关系与外部交互（右上），经验按原始证据 → 条件化案例 → 可复用知识三层组织（下）。图源：论文 Fig. 1</figcaption>
+</div>
+
+<figure class="rua-fig">
+<div class="rua-lib"><b>经验库 L = (E, C, K)</b>
+<div class="tiers">
+<div class="rua-node robot"><b>E 原始证据</b><small>图像、测量、执行记录</small></div>
+<div class="rua-arrow">←<small>链接</small></div>
+<div class="rua-node harness"><b>C 条件化案例</b><small>条件 + 动作 + 响应</small></div>
+<div class="rua-arrow">←<small>链接</small></div>
+<div class="rua-node model"><b>K 可复用知识</b><small>物理关系或流程 + 适用条件</small></div>
+</div>
+</div>
+<div class="rua-phases">
+<div class="rua-node"><b>执行前</b><small>记忆智能体挑选上下文</small></div>
+<div class="rua-node"><b>执行中</b><small>VLM 主动调用 <code>query_experience</code></small></div>
+<div class="rua-node"><b>执行后</b><small>比较结果与所引经验 → 增补证据或修订条件（需通过来源与一致性检查）</small></div>
+</div>
+<figcaption>SnowBall 的经验库：越往右越抽象，每一层都能追溯到下一层的证据；执行前、中、后三个时机读写这座库。</figcaption>
+</figure>
 
 执行接口是“动作原生”的：VLM 输出末端位姿与夹爪指令；单段运动用 move_eef，分阶段运动用 plan_motion 先拿到预览，再用 execute_plan 批准执行到下一个观察点；有标定 RGB-D 时可以不动机器人查询图像点的 3D 位置。
 
@@ -966,6 +1053,11 @@ RoboDojo 零样本（42 任务 × 2 布局）：
 3. **接管探针决定分工**：让学生替换老师执行某一阶段，链条仍成功就是控制受限（训练 VLA 技能），失败就是感知受限（训练定位器）。
 
 ### 方法 {#harness2-method}
+
+<div align="center">
+  <img src="/images/agent/Harness2-framework.webp" width="100%" loading="lazy" decoding="async" alt="Harness² 的双层递归" />
+<figcaption>Harness² 的双层递归：任务内由编辑器提出通用与领域两类候选，实际执行后交给组合器形成配置；任务结束后，反思器把可复用配置和有证据支持的经验存入改进库。图源：论文 Fig. 3</figcaption>
+</div>
 
 任务被看作阶段链，成功概率相乘，最弱的阶段决定上限。外层编码智能体（Claude Opus 5.5）循环执行：估计每阶段成功率 → 找到第一个低于门限的阶段 → 归因为覆盖、程序、接口或分配问题 → 修改 → 在相同布局上配对比较，提升才接受。
 
@@ -1004,15 +1096,21 @@ RoboDojo 八个精细任务（五个榜单最难 + 三个插入任务）：
 
 ### 方法 {#robolive-method}
 
-```
-事件驱动（按需）   VLM ──► 最多 5 个动作块 JSON，如 [{"grasp":"black bowl"},{"place":"plate"}]
-                         （受约束解码，≤80 token；块用完或失败时重新请求）
-                              │ 当前块 → 查询句 "Move the gripper to the black bowl"
-4~5 Hz            冻结 VLM 一次预填充 → 12 个全注意力层、最后 8 个位置的注意力图
-                  （每视角 2,304 张 16×16 图）→ 探针 g_θ → 目标像素 → 深度 → 3D 目标
-                              │ 最新目标
-20 Hz             控制器：参考点逼近目标并伺服；动作块用夹爪开度与深度检查结果
-```
+<div align="center">
+  <img src="/images/agent/RoboLive-architecture.webp" width="100%" loading="lazy" decoding="async" alt="RoboLive 总览" />
+<figcaption>RoboLive 总览：① 事件触发时，冻结的 VLM 组合一小段动作块计划；② 每秒 4 到 5 次，用同一个 VLM 的一次预填充加探针把目标定位到 3D；③ 20 Hz 的控制器伺服到最新目标并检查结果。图源：论文 Fig. 2</figcaption>
+</div>
+
+<figure class="rua-fig">
+<div class="rua-rates">
+<div class="hz">按需<small>事件驱动</small></div><div class="rua-node model"><b>VLM → 最多 5 个动作块 JSON</b><small>如 <code>[{"grasp":"black bowl"},{"place":"plate"}]</code>；受约束解码，≤80 token；块用完或失败时重新请求</small></div>
+<div class="link">↓ 当前块 → 查询句 “Move the gripper to the black bowl”</div>
+<div class="hz">4–5 Hz<small>目标定位</small></div><div class="rua-node harness"><b>冻结 VLM 一次预填充 → 探针 → 3D 目标</b><small>取 12 个全注意力层、最后 8 个位置的注意力图（每视角 2,304 张 16×16 图）→ 探针 <code>g_θ</code> → 目标像素 → 深度 → 3D 目标</small></div>
+<div class="link">↓ 最新目标</div>
+<div class="hz">20 Hz<small>控制</small></div><div class="rua-node robot"><b>控制器伺服</b><small>参考点逼近目标并伺服；动作块用夹爪开度与深度检查结果</small></div>
+</div>
+<figcaption>RoboLive 的三种节拍：慢的 VLM 只在需要时规划动作块，中速的注意力探针持续刷新目标，快的控制器负责跟踪。</figcaption>
+</figure>
 
 探针由 1×1 卷积把 2,304 张图混成 64 通道，加视角嵌入和两个残差 3×3 卷积，每个格子输出一个 logit 和偏移；只用 LIBERO 仿真读数训练，不用真机数据。
 
@@ -1044,6 +1142,11 @@ LIBERO-PRO，300 回合，仿真按真实时钟 20 Hz 运行、从不暂停：
 3. **不伤通用能力**：九个通用基准平均变化 -0.15 分，所有配对置信区间都包含零。
 
 ### 方法 {#pear-method}
+
+<div align="center">
+  <img src="/images/agent/PEAR-architecture.webp" width="100%" loading="lazy" decoding="async" alt="PEAR 的机器人使用强化学习（RURL）" />
+<figcaption>PEAR 的机器人使用强化学习（RURL）：智能体像 CUA 一样观察、推理并输出末端位姿动作，在多种仿真器中用 RL 训练，再零样本迁移到真机。图源：论文 Fig. 1（上半部分）</figcaption>
+</div>
 
 - **模型**：Qwen3.8-27B 推理模型。
 - **观测**：相机图像 + JSON 格式的机器人状态，系统提示描述坐标系、相机和任务，历史轮次保留在上下文中。
@@ -1077,6 +1180,11 @@ LIBERO-PRO，300 回合，仿真按真实时钟 20 Hz 运行、从不暂停：
 
 ### 方法 {#captain-method}
 
+<div align="center">
+  <img src="/images/agent/CaPtain-architecture.webp" width="100%" loading="lazy" decoding="async" alt="CaPtain 总览" />
+<figcaption>CaPtain 总览：上半部分是 CaPtain-Harness 中的一次推理，策略针对低层 API 写 Python 单元并收到文本回执；下半部分是 SFT 加物理评论家强化学习的两阶段训练，以及测试环境。图源：论文 Fig. 2</figcaption>
+</div>
+
 - **Harness**：ReAct 循环，动作是持久沙箱里的 Python；22 项能力加 finish()，包括感知（SAM 3、Molmo2 指点）、测量（只返回几何，从不返回抓取位姿）、运动（move_to、hold、recover、release）、检查和状态查询；每次调用返回不超过 300 字的文字回执。
 - **SFT**：约 2.6 万条前沿模型（主要是 GPT-6 Astra）合成轨迹、8.6 亿 token，三分之一是视觉问答；只对智能体 token 计损失，屏蔽重复失败的轮次。
 - **RL**：流式单遍更新，每个起始状态 4 条 rollout，KL 系数 0.002；奖励为成功并调用 finish() 得 1，成功未调用得 0.25，错误宣布完成扣 0.3。
@@ -1104,6 +1212,11 @@ LIBERO-PRO，300 回合，仿真按真实时钟 20 Hz 运行、从不暂停：
 3. **省算力**：30 次 RL 更新约 650 GPU 小时，约为 PEAR 的三十分之一。
 
 ### 方法 {#fast-rua-method}
+
+<div align="center">
+  <img src="/images/agent/Fast-RUA-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Fast-RUA 的后训练与部署" />
+<figcaption>Fast-RUA 的后训练与部署：在仿真中收集专家轨迹，与视觉问答数据一起做 SFT，再用强化学习训练，最后在本地实时部署到真机。图源：论文 Fig. 3</figcaption>
+</div>
 
 - **Harness**：仿照 CodeAct，智能体每回合在新会话中写可执行 Python；工具包括 goto、look、find（候选掩码）、measure（由深度或 RGB 轮廓给出中心与尺寸），3D 工具支持三角化和射线—平面求交；旧图像可替换为文字占位。
 - **专家数据**：GPT-6 Astra 在同一 Harness 下于 RoboDojo、LIBERO-PRO、RoboTwin 2.0、RoboCasa 采集，按仿真判定筛选成功轨迹并从历史中删去判定，共 2,793 条轨迹、33,932 个监督决策步。
