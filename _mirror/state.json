@@ -100,7 +100,7 @@
     "_posts/research/2026-11-07-VLN-Papers-AgenticNav.md": "4ba10e92e1d4c6c2787dbd156762e6c5c0f2126f",
     "_posts/research/2026-11-14-Spatial-Intelligence-Papers.md": "51399cf7d18fc9c4651e6e9c8d4e6de26e08d69f",
     "_posts/research/2026-12-01-VLN-Leaderboard.md": "5cdaeea2689aad78344062ee7e66f29363af4023",
-    "_posts/research/2026-12-09-RUA-Survey.md": "07a92c08c264dd7964b9ee2874ed60f6d52de418",
+    "_posts/research/2026-12-09-RUA-Survey.md": "7387c5216d6bd6e8d82bbccaff36d5a1e4e22def",
     "_posts/weekly-reports/2026-08-01-VLN-Weekly.md": "f4ece17791bac127d7331e89780f0a71e91751ff",
     "_posts/weekly-reports/2026-08-15-VLN-Weekly.md": "8df9d498d1c6e2c9c25c6719438793498e3d0392",
     "_posts/weekly-reports/2026-08-22-VLN-Weekly.md": "0ecd77523ae6fbec194ff65ceb0764dc4f76efa6",
@@ -165,7 +165,7 @@
     "_translations/en/research/Machine-Learning-Survey.md": "6bf9c8ebc0d48aa3e59d8f3c40d88f433e6aa6ba",
     "_translations/en/research/Python-Engineering-Survey.md": "6df255c7b5d8ae237f05119e5636b5c8eabb6bb2",
     "_translations/en/research/ROS2-Survey.md": "61c9d852a0bc8f144f48a2bee713f5265848c28c",
-    "_translations/en/research/RUA-Survey.md": "8ec522ba67d0466ae790a0e6c55b6d5c57a3132c",
+    "_translations/en/research/RUA-Survey.md": "8ca69d2801599f70267125d85a6b57d66253a71c",
     "_translations/en/research/Reinforcement-Learning-Survey.md": "a2edb1bacd3955466abeaff1b732a855d58810e3",
     "_translations/en/research/Robot-Navigation-Survey.md": "d00391703c8f93e80a9e5c0e13a2fb831b126ea0",
     "_translations/en/research/Spatial-Intelligence-Papers.md": "a9a1d863ad580b31bdeb2292692d9b269e82fece",
@@ -221,7 +221,7 @@
     "docs/translations/reinforcement-learning-survey.en.json": "4e023eb3f10a6ea5dcd29547756963051c62d5b6",
     "docs/translations/robot-navigation-survey.en.json": "7c3750246dc4dd2f42254bba97da1c7bc996ca0e",
     "docs/translations/ros2-survey.en.json": "dee157ec075efa76ee4ce23c33e4807f61c6d26b",
-    "docs/translations/rua-survey.en.json": "a1dac36079f2b31294400a0eec11c6b89fcdcb15",
+    "docs/translations/rua-survey.en.json": "09f809de57df569b354b5f71c1f164532c6f4c69",
     "docs/translations/spatial-intelligence-papers.en.json": "9152d34b2560c0f3e4546d12478d572e536ca180",
     "docs/translations/spatial-intelligence-survey.en.json": "fc2dff885ca4402b31737f2675a6584b10eb3ead",
     "docs/translations/vla-papers.en.json": "5e9ad229276010ad86dc6860ebbea293aa79d9d3",
@@ -1480,6 +1480,6 @@
     "scripts/tests/test_translation_features.py": "3ec53be4ea3c52e6346c69584041d4d0b29239b0",
     "scripts/tests/test_translation_sync.py": "0b29538b5396cc67c2191312dbecec7ddc305054"
   },
-  "revision": "4aacae9efa64876b31587e5da80e5b074ec1bccd",
+  "revision": "760ae07ff656e007dfcf46265f83902451c8d79c",
   "upstream": "TingdeLiu/tingdeliu.github.io"
 }
