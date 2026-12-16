@@ -78,7 +78,7 @@
     "_posts/blog/2026-09-25-Jev-Embodied-Navigation.md": "402c919291a6a3c2c5346580c6fc90b209469e65",
     "_posts/blog/2026-10-24-Building-This-Blog-with-Skills.md": "68a675e7d2e5831fb513cd2810ab6119e8099e10",
     "_posts/blog/2026-12-06-Qwen4-35B-A3B-Local-Test.md": "52981a09e4aaf581790e36406ec3b6235c1efaca",
-    "_posts/research/2026-01-04-VLN-Survey.md": "5c288319329b3db1fb1e69d58deea4f6d58cbbac",
+    "_posts/research/2026-01-04-VLN-Survey.md": "c36e940b8b76f3eaaea6f4627de769ac53113fa5",
     "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md": "6393b1aef1779b141ded18be1953fbdd520dd0c1",
     "_posts/research/2026-01-06-VLN-Papers-ObjectNav.md": "523b6dda7dab1bbcc8fe6aa3f4080e973f0b39f1",
     "_posts/research/2026-01-06-VLN-Papers-Outdoor.md": "1eefd678b92b150e76145750464215ff5aa3227b",
@@ -177,7 +177,7 @@
     "_translations/en/research/VLN-Papers-Extended.md": "0fb2c3c7f0f5c64ae5083580c98b4a33bc40022c",
     "_translations/en/research/VLN-Papers-Outdoor.md": "9fbf9ba0b14f4cb524b12749a8ee564655736e4a",
     "_translations/en/research/VLN-Papers.md": "a01c301cee1741903b930c91202c5334b70fe6cb",
-    "_translations/en/research/VLN-Survey.md": "fb015c37aa1cc778dae4a589cb89dd2b21af13bb",
+    "_translations/en/research/VLN-Survey.md": "8239f67ea6bd78c4f4c6b72d5bd4c8d52cabf8de",
     "_translations/en/research/World-Models-Survey.md": "e691f2c417f63e95e148ec022b8fa720aa7e599c",
     "assets/css/rua-survey.css": "d6de2e445f5f035d5cbb9de50f2beb2e831b0732",
     "assets/css/style.scss": "f5cce75eb4d9ce4d997875a26ed95b7ab6661eeb",
@@ -1480,6 +1480,6 @@
     "scripts/tests/test_translation_features.py": "3ec53be4ea3c52e6346c69584041d4d0b29239b0",
     "scripts/tests/test_translation_sync.py": "0b29538b5396cc67c2191312dbecec7ddc305054"
   },
-  "revision": "760ae07ff656e007dfcf46265f83902451c8d79c",
+  "revision": "a625a1352c99add4bdd69e3a8d01569cc0b013a8",
   "upstream": "TingdeLiu/tingdeliu.github.io"
 }
