@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: rua-survey
 title: "Robot-Use Agent 综述"
-date: 2026-12-21
+date: 2026-12-22
 rua_survey: true
 permalink: /RUA-Survey/
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
@@ -20,7 +20,7 @@ excerpt: "Robot-Use Agent 让通用多模态大模型像操作电脑一样操作
 
 > **阅读范围与证据边界**：论文结论以链接的原文为准，文中数字均为作者自报结果，除非特别注明，不同论文的数字来自不同的任务子集、评测轮次和 Harness，不能直接横向比较。RoboDojo 排行榜数字取自 2026-12-09 的官方页面快照。分类方式与谱系划分属于本文的归纳，不是领域共识。精读部分有少量细节来自论文附录，已尽量核对正文；若与原文冲突，以原文为准。
 >
-> 配套阅读：[《AI Agent 综述》](/AI-Agent-Survey/) 讲 Code as Policies 等前史，[《Embodied Agent 综述》](/Embodied-Agent-Harness-Survey/) 讲 Harness 与机器人运行系统的工程架构，[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/) 收录了 uni-robot-agent、GPT-6-Astra-JRT 等 RUA 论文的逐篇精读。本文侧重把这些工作放到同一张图里比较。
+> 配套阅读：[《AI Agent 综述》](/AI-Agent-Survey/) 讲 Code as Policies 等前史，[《Embodied Agent：Harness 与运行系统架构》](/Embodied-Agent-Harness-Survey/) 讲 Harness 与机器人运行系统的工程架构，[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/) 收录了 uni-robot-agent、GPT-6-Astra-JRT 等 RUA 论文的逐篇精读。本文侧重把这些工作放到同一张图里比较。
 
 # 1. 什么是 Robot-Use Agent {#what-is-rua}
 
@@ -637,7 +637,7 @@ Isola 在随笔中提到，让云端智能体直接驱动传感器与执行器�
 | 11.15 | [ORA](#read-ora) | 开源 Harness | 开源模型零样本 RoboDojo 39.9% 的公共底座 |
 | 11.16 | [StreamRUA](#read-streamrua) | 实时性 | 机械臂边接收指令边执行，下发前按目标位移决定修正坐标或重新规划 |
 | 11.17 | [SPAR](#read-spar) | 原生位姿控制 | 训练时学习简短推理，部署时直接输出位姿 |
-| 11.18 | [Native-RUA](#read-native-rua) | 代码与几何 | 用标定相机把图像点变成可以重复使用的三维锚点 |
+| 11.18 | [Native-RUA](#read-native-rua) | 代码与几何 | 用标定相机把图像点变成可以重复使用的 3D 锚点 |
 | 11.19 | [Lento 1.0](#read-lento) | 接口设计 | 用五类原语测试接口要保留哪些能力 |
 | 11.20 | [COHERE](#read-cohere) | 真机自我改进 | 让机器人复位场景，后台从整段记录提炼可共享的技能 |
 | 11.21 | [Uni-MapX](#read-uni-mapx) | 共享空间状态 | 让规划器和控制器查询同一份有尺度的点云 |

@@ -44,7 +44,7 @@ The complete article index is organized by topic. Links use the English edition 
 | **World Models and Agents** | [World Models Survey](https://tingdeliu.github.io/en/World-Models-Survey/) | Environment modeling and prediction, video-generative world models, and embodied applications |
 | | [AI Agent Survey](https://tingdeliu.github.io/en/AI-Agent-Survey/) | Reasoning, memory and skills, context engineering, multi-agent collaboration, and the MCP / WebMCP / A2A / MHS connectivity layers and security |
 | | [Embodied Agent Paper Readings](https://tingdeliu.github.io/en/Embodied-Agent-Papers/) | Closed-loop runtimes (AgentOS / Harness), typed action abstractions, physical orchestration, scene-graph exit-code evaluation, and governance of self-evolution |
-| | [Embodied Agent Survey](https://tingdeliu.github.io/en/Embodied-Agent-Harness-Survey/) | Integration of agent harnesses (physical guardrails, exit-code evaluation, online critics) with software systems engineering (microservices, ZeroMQ, fast/slow loops) |
+| | [Embodied Agents: Harness and Runtime Architecture](https://tingdeliu.github.io/en/Embodied-Agent-Harness-Survey/) | Integration of agent harnesses (physical guardrails, exit-code evaluation, online critics) with software systems engineering (microservices, ZeroMQ, fast/slow loops) |
 | **Learning and Training Methods** | [LLM Training Survey](https://tingdeliu.github.io/en/LLM-Training-Survey/) | Pretraining, post-training, alignment, parallelism, and inference acceleration |
 | | [Reinforcement Learning Survey](https://tingdeliu.github.io/en/Reinforcement-Learning-Survey/) | Algorithms from theoretical foundations to embodied AI applications |
 | | [Deep Learning Survey](https://tingdeliu.github.io/en/Deep-Learning-Survey/) | Network architectures, optimization, and training techniques |
@@ -180,16 +180,10 @@ ruby -S bundle exec jekyll build
 Run the same checks as GitHub Actions, from the repository root:
 
 ```bash
-python scripts/lint_posts.py
-python scripts/check_translations.py
-python scripts/check_translation_drafts.py
-python -m unittest discover -s scripts/tests
-JEKYLL_ENV=production bundle exec jekyll build
-python scripts/check_site_styles.py
-python scripts/check_english_site.py
+python scripts/check_all.py
 ```
 
-For the PowerShell build step, use the production command above: set `$env:JEKYLL_ENV = "production"`, then run `ruby -S bundle exec jekyll build`.
+It reads the steps from `deploy.yml` and runs them on a temporary copy of the tracked files, so run `git add` on new files first. Your working tree is not changed.
 
 ### Content Maintenance
 

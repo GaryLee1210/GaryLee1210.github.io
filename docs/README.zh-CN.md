@@ -29,7 +29,7 @@
 
 - **了解视觉语言导航**：先看 [VLN 综述](https://tingdeliu.github.io/VLN-Survey/)，再进入[指令跟随论文精读](https://tingdeliu.github.io/VLN-Papers/)与[目标导航篇](https://tingdeliu.github.io/VLN-Papers-Extended/)与 [Agentic 导航篇](https://tingdeliu.github.io/Agentic-Navigation-Papers/)，按任务、方法和评测结果比较工作。
 - **研究机器人操作**：从 [VLA 综述](https://tingdeliu.github.io/VLA-Survey/)建立技术框架，再看 [VLA 论文精读](https://tingdeliu.github.io/VLA-Papers/)。
-- **搭建具身智能体**：阅读 [Embodied Agent 综述](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/)，了解执行闭环与运行时架构。
+- **搭建具身智能体**：阅读 [Embodied Agent：Harness 与运行系统架构](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/)，了解执行闭环与运行时架构。
 - **动手做工程**：进入 [ROS 2 指南](https://tingdeliu.github.io/ROS2-Survey/)与 [Python 工程实践](https://tingdeliu.github.io/Python-Engineering-Survey/)。
 - **持续跟进新论文**：浏览[具身导航周报](https://tingdeliu.github.io/blog/)，根据要点、精读与阅读优先级筛选工作。
 
@@ -52,7 +52,7 @@
 | **世界模型与智能体** | [世界模型综述](https://tingdeliu.github.io/World-Models-Survey/) | 环境建模与预测、视频生成式世界模型及其在具身任务中的应用 |
 | | [AI Agent 综述](https://tingdeliu.github.io/AI-Agent-Survey/) | 推理范式、记忆与技能、上下文工程、多智能体协作，以及 MCP / WebMCP / A2A / MHS 四层连接协议与安全 |
 | | [Embodied Agent 论文精读](https://tingdeliu.github.io/Embodied-Agent-Papers/) | 具身智能体闭环运行时（AgentOS / Harness）、类型化动作抽象、物理编排、场景图退出码评估与自演化治理 |
-| | [Embodied Agent 综述](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/) | 上层 Agent Harness（物理护栏/退出码评估/在线Critic）与下层软件系统工程（微服务/ZeroMQ/快慢双循环）深度协同 |
+| | [Embodied Agent：Harness 与运行系统架构](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/) | 上层 Agent Harness（物理护栏/退出码评估/在线Critic）与下层软件系统工程（微服务/ZeroMQ/快慢双循环）深度协同 |
 | **学习与训练方法** | [LLM 训练综述](https://tingdeliu.github.io/LLM-Training-Survey/) | 预训练、后训练、对齐、并行策略与推理加速 |
 | | [强化学习综述](https://tingdeliu.github.io/Reinforcement-Learning-Survey/) | 从理论基础到具身智能场景的算法全景 |
 | | [深度学习综述](https://tingdeliu.github.io/Deep-Learning-Survey/) | 网络结构、优化方法与训练技巧的系统梳理 |
@@ -174,19 +174,13 @@ ruby -S bundle exec jekyll build
 
 ### 发布前检查
 
-与 GitHub Actions 保持一致，在仓库根目录依次运行：
+在仓库根目录运行与 GitHub Actions 相同的检查：
 
 ```bash
-python scripts/lint_posts.py
-python scripts/check_translations.py
-python scripts/check_translation_drafts.py
-python -m unittest discover -s scripts/tests
-JEKYLL_ENV=production bundle exec jekyll build
-python scripts/check_site_styles.py
-python scripts/check_english_site.py
+python scripts/check_all.py
 ```
 
-PowerShell 中的构建步骤请使用上方的生产构建命令：先设置 `$env:JEKYLL_ENV = "production"`，再运行 `ruby -S bundle exec jekyll build`。
+脚本从 `deploy.yml` 读取检查步骤，在受跟踪文件的临时副本中运行，不会改动工作区。新文件请先 `git add`，否则检查不到。
 
 ### 内容维护约定
 

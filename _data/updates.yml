@@ -10,6 +10,21 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: VLM-Survey
+  date: "2026-12-22"
+  zh: 新增早期融合、无编码器架构与 Qwen3.5 / Qwen4 演进，补充“带图思考”是否真的看图，以及 MMMU、BabyVision 等评测的可信度
+  en: "Adds early fusion, encoder-free designs and the move to Qwen3.5 / Qwen4, plus evidence on whether models really look when they zoom and how far to trust MMMU and BabyVision"
+
+- slug: Spatial-Intelligence-Survey
+  date: "2026-12-22"
+  zh: 补充工具与智能体路线、ReVSI 等评测基准，以及 WorldMirror 3、Atlas、Hy-World 3 等重建与世界生成新进展
+  en: "Adds tool-using spatial agents, ReVSI and other new benchmarks, and recent reconstruction and world generation work such as WorldMirror 3, Atlas and Hy-World 3"
+
+- slug: Reinforcement-Learning-Survey
+  date: "2026-12-22"
+  zh: 新增真机快速在线强化学习、世界模型训练 VLA、奖励模型与奖励欺骗三部分，重写 π*₀.₆ 解析
+  en: "New sections on fast real-robot RL, training VLAs in world models, and learned rewards that get gamed, plus a rewritten π*₀.₆ reading"
+
 - slug: RUA-Survey
   date: "2026-12-21"
   zh: 新增 SPAR、Native-RUA、Lento 1.0、COHERE、Uni-MapX 和 Glancer 六篇精读，补充实时评测与技能迁移
