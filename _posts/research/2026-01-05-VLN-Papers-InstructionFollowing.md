@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-papers
 permalink: /VLN-Papers/
 title: "VLN 论文精读：指令跟随篇"
-date: 2026-12-22
+date: 2026-12-27
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -17,7 +17,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 > 本文是 [VLN综述：基于视觉语言的导航](/VLN-Survey/) 的配套论文精读，聚焦 VLN 指令跟随任务与其依赖的基础工作。
 >
-> 本篇精选 54 篇工作，以指令跟随 VLN 的代表性方法、评测基准与相关基础工作为主；目标导航、Agentic 导航及其运动控制、移动操作等支撑研究见 [VLN 论文精读：目标导航](/VLN-Papers-Extended/)与 [Agentic 导航](/Agentic-Navigation-Papers/)。各篇按研究重点与阅读脉络安排，不以是否发表作为唯一分篇依据。
+> 本篇精选 56 篇工作，以指令跟随 VLN 的代表性方法、评测基准与相关基础工作为主；目标导航、Agentic 导航及其运动控制、移动操作等支撑研究见 [VLN 论文精读：目标导航](/VLN-Papers-Extended/)与 [Agentic 导航](/Agentic-Navigation-Papers/)。各篇按研究重点与阅读脉络安排，不以是否发表作为唯一分篇依据。
 
 > 本篇按评测任务保留指令跟随排行榜和跨方法比较；以 Agent 系统或目标导航为重点的论文，精读正文分别收录于对应篇目，榜单中的论文名可直接跳转。
 
@@ -28,7 +28,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 > 📊 **只想看榜单？** 本篇与[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)的全部排行榜已汇总到 [具身导航排行榜](/VLN-Leaderboard/)，那里还有各榜速览和同一模型的跨基准对照。下面的表格与汇总页出自同一份数据，内容始终一致。
 
-> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE / SOON 是离散导航图上的全景决策，⑨ LHPR-VLN 是连续环境中的长程多阶段指令导航，⑩ VLN-PE 把 R2R 指令放进带运动控制器的物理仿真，⑫ OpenUAV 是无人机的空中指令导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
+> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE / SOON 是离散导航图上的全景决策，⑨ LHPR-VLN 是连续环境中的长程多阶段指令导航，⑩ VLN-PE 把 R2R 指令放进带运动控制器的物理仿真，⑫ OpenUAV、⑱ AerialVLN 和 ⑲ OpenFly 评测空中导航，⑭ R4R 和 ⑮ RxR 评测离散路线跟随，⑯ CVDN 评测对话导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
 >
 > **读表**：「范式」列中，**训练**指在导航数据上训练或微调过模型（含跨任务零样本迁移的导航基础模型）；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成（调用现成的点目标低层控制器不影响归类）。**闭源 API** 角标标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner），只在构造训练数据或离线预处理时用到大模型的不算；图视图中条的颜色按是否调用闭源 API 区分。灰色行是非标准口径（如只评测了验证集子集），不参与加粗；加粗为同一基准内非灰色行的最优值。表格上方的筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行。
 
@@ -88,6 +88,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 | [GA-VLN (单目)](#ga-vln) | 2026 | 训练 | LLaVA-Video-7B | 61.0 | 55.2 | 4.80 | 67.6 | [是](https://github.com/jahhaoyang/GA-VLN) |
 | [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5.5 | 60.8 | 43.5 | 4.01 | 72.7 | 否 |
 | [JanusVLN (单目)](#janusvln) | 2026 | 训练 | Janus-Pro-7B | 60.5 | 56.8 | 4.78 | 65.2 | [是](https://github.com/MIV-XJTU/JanusVLN) |
+| [NaviWAM (单目)](#naviwam) | 2026 | 训练 | Qwen3-VL-4B | 59.8 | 54.7 | 5.01 | 67.4 | 否 |
 | [RynnBrain-Nav (单目)](#rynnbrain) | 2026 | 训练 | – | 58.6 | 49.6 | 4.92 | 71.6 | [是](https://github.com/alibaba-damo-academy/RynnBrain) |
 | [DGNav (全景)](#dgnav) | 2026 | 训练 | – | 58.56 | 50.08 | 4.66 | 64.82 | [是](https://github.com/shannanshouyin/DGNav) |
 | [MemVLN-8B (单目)](#memvln) | 2026 | 训练 | Qwen3-VL-8B | 58.4 | 51.2 | 4.98 | 65.3 | 否 |
@@ -96,6 +97,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 | [DecoVLN (单目)](#decovln) | 2026 | 训练 | LLaVA-Video-7B | 56.3 | 50.5 | 5.01 | 63.5 | 否 |
 | [AgenticNav (全景)](/Agentic-Navigation-Papers/#agenticnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-5.5 | 55.0 | 48.41 | 5.19 | 65.0 | 否 |
 | [Goal2Pixel (单目)](#goal2pixel) | 2025 | 训练 | LLaVA-1.5-7B | 54.1 | 52.5 | 4.85 | 59.9 | 否 |
+| [Canvas-VLN (双视角)](#canvas-vln) | 2026 | 训练 | Qwen3-VL-8B | 53.83 | 48.03 | 5.45 | 61.2 | [是](https://github.com/Haidarshow/Canvas-VLN) |
 | [HSGM (单目)](#hsgm) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5 | 47.9 | 32.8 | 5.42 | 58.7 | [是](https://github.com/Teacher-Tom/HSGM_public) |
 | [SparseNav (单目)](/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5 | 42.8 | 35.2 | 5.96 | 53.4 | 否 |
 | [MapNav (单目)](#mapnav) | 2025 | 训练 | LLaVA-Onevision-7B | 39.7 | 37.2 | 5.43 | 53.0 | [是](https://github.com/linglingxiansen/MapNav) |
@@ -111,6 +113,8 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执行检查代码补丁，全程冻结导航模型权重，归为免训练。84.0 SR 为全量结果，82.0 SR 来自 Open-Nav100 消融子集。
 
 ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负责取证，API 模型负责选动作，Astra 行为最高推理强度的 GPT-6-Astra，Gemini 行为 Gemini-3.8-Flash。作者说明它与同模型 API-only 基线（82.0 / 77.0）的 SR 差异不显著，主要贡献是 API 费用降到约一半。
+
+训练数据与视角。Canvas-VLN 只使用两套官方示范，输入为水平 RGB 和下俯 35° 的 RGB-D。NaviWAM 使用单目画面，训练时加入额外视频的下一帧特征监督。
 
 <!-- /leaderboard:r2r-ce -->
 
@@ -153,9 +157,11 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 | [TAMP-Nav (多目)](#tamp-nav) | 2026 | 训练 | Qwen2.5-VL-7B | 65.7 | 56.9 | 4.32 | – | [是](https://github.com/ZJU-OmniAI/Embodied-Omni) |
 | [NavFoM (多目)](#navfom) | 2025 | 训练 | Qwen2-7B | 64.4 | 56.2 | 4.74 | – | 否 |
 | [SEDualVLN (单目)](#sedualvln) | 2026 | 训练 | LLaVA-Video-7B | 63.9 | 52.4 | 4.12 | – | 否 |
+| [NaviWAM (单目)](#naviwam) | 2026 | 训练 | Qwen3-VL-4B | 63.6 | 52.5 | 5.35 | – | 否 |
 | [Talk2Escape + GTA (四视角)](/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">260 条子集</span> | 2026 | 免训练 | Gemini 3.1 Pro | 62.9 | 34.2 | 5.89 | – | 否 |
 | [Dual-Anchoring (单目)](#dual-anchoring) | 2026 | 训练 | LLaVA-Video-7B | 61.7 | 53.3 | – | – | 否 |
 | [DualVLN (单目)](#dualvln) | 2025 | 训练 | Qwen2.5-VL-7B | 61.4 | 51.8 | 4.58 | – | [是](https://github.com/InternRobotics/InternNav) |
+| [Canvas-VLN (双视角)](#canvas-vln) | 2026 | 训练 | Qwen3-VL-8B | 60.56 | 49.77 | 5.16 | – | [是](https://github.com/Haidarshow/Canvas-VLN) |
 | [SeekVLN (单目，按需三视角)](#seekvln) | 2026 | 训练 | Aux-Think / NVILA-lite-8B | 59.7 | 50.3 | 4.9 | – | 否 |
 | [JanusVLN (单目)](#janusvln) | 2026 | 训练 | Janus-Pro-7B | 56.2 | 47.5 | 6.06 | – | [是](https://github.com/MIV-XJTU/JanusVLN) |
 | [RynnBrain-Nav (单目)](#rynnbrain) | 2026 | 训练 | – | 56.1 | 49.6 | 6.20 | – | [是](https://github.com/alibaba-damo-academy/RynnBrain) |
@@ -177,6 +183,8 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 注：StreamVLN 取 arXiv v2 数字（v1 为 52.9 / 46.0）；Dual-Anchoring 与 StreamVLN 基线（52.9%）对比来自 Dual-Anchoring 原文。 Qwen-RobotNav 两行均为 8B（单目下 8B 的 73.4 高于 4B 的 71.3）。
 
 补充：NavGPT-3 完整系统与独立 VLA 8B 的 nDTW 分别为 78.47 与 74.85，原文未给出这两行的 RxR-CE OSR，故记为 –。其[公开评测代码](https://github.com/metacognitionai/NavGPT-3)默认选择英语 guide 指令；基准支持多语言不代表每行都汇总三种语言，跨论文比较还需核对语种与指令划分。论文对比的英文人类跟随者 SR 90.4 / nDTW 77.7 来自离散环境，系统使用连续环境；接近该历史基线不等同于同一实机控制协议下的人类对照。
+
+训练数据与视角。Canvas-VLN 只使用两套官方示范，输入为水平 RGB 和下俯 35° 的 RGB-D。NaviWAM 使用单目画面，训练时加入额外视频的下一帧特征监督。 两篇表 1 的末组指标包含 nDTW，均未报告 RxR-CE OSR。
 
 <!-- /leaderboard:rxr-ce -->
 
@@ -324,6 +332,107 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 注：各行取各自论文的报告值，CMA 为 TravelUAV 原文改成输出轨迹的基线。人类在 Test Seen 的 Full 子集上 SR 94.51 / SPL 77.84 / NE 14.15，可作上限参考。TravelUAV 原文表 2 的 SPL 为 14.30，同文表 4 与附录记为 39.66，本表按表 2。Test Unseen (UO + UM) 把两个未见划分的 1,587 条轨迹合并统计，最早由 LongFly 给出，其中 TravelUAV、NavFoM、CMA 的数字由 LongFly 按原始结果合并，ProtoVis-Nav 沿用这一口径。[AerialVLA](https://arxiv.org/abs/2603.14363)（FreqNav 对照表中记作 AeroVLA）不用 L1 辅助的真值提示，只用机载 IMU 推算的粗略方向提示（如“正前方”“在你右边”），并把前视与下视拼成一张图输入；口径与其他行不同，因此灰显。它的条件更严格，灰显不代表成绩更弱。[No Training, Better Flights](https://arxiv.org/abs/2607.19288) 在 TravelUAV 上做测试时扩展（Test Seen SR 24.96），但对照的是作者自己复现的 TravelUAV（SR 22.94，高于原文 16.10），未并入本表。各方法的相机配置不同：TravelUAV 等基线使用含下视在内的多路相机，NavFoM 为四视角、不用下视，LongFly 为前后左右加下视五路。
 
 <!-- /leaderboard:openuav -->
+
+## ⑭ R4R · Val Unseen
+{: id="r4r"}
+
+<!-- leaderboard:r4r generated from _data/leaderboards/r4r.json by scripts/leaderboards.py; do not edit -->
+
+在未见环境的离散导航图上跟随长指令。SR 只看是否到达，CLS 考察路线覆盖和长度，nDTW 衡量轨迹顺序与参考路径的吻合度，SDTW 只给成功轨迹计分。
+
+| 模型 | 范式 | SR ↑ | CLS ↑ | nDTW ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **44.6** | **57.7** | **50.3** | 31.8 | **6.09** |
+| [RecBERT](https://arxiv.org/pdf/2110.13309) | 训练 | 43.6 | 51.4 | 45.1 | 29.9 | 6.67 |
+| [RelGraph](https://arxiv.org/pdf/2110.13309) | 训练 | 36 | 41 | 47 | **34** | 7.43 |
+| [EGP](https://arxiv.org/pdf/2110.13309) | 训练 | 30.2 | 44.4 | 37.4 | 17.5 | 8.0 |
+| [RCM](https://arxiv.org/pdf/2110.13309) | 训练 | 29 | 35 | 30 | 13 | – |
+| [PTA](https://arxiv.org/pdf/2110.13309) | 训练 | 24 | 37 | 32 | 10 | 8.25 |
+| [SF](https://arxiv.org/pdf/2110.13309) | 训练 | 24 | 30 | – | – | 8.47 |
+
+[来源：论文表 6](https://arxiv.org/pdf/2110.13309)。NE 以米计，其余指标按百分制列出。RecBERT 为 HAMT 作者复现。RelGraph 的 SR 低于 RecBERT，但 SDTW 更高。
+
+<!-- /leaderboard:r4r -->
+
+## ⑮ RxR · Test
+{: id="rxr"}
+
+<!-- leaderboard:rxr generated from _data/leaderboards/rxr.json by scripts/leaderboards.py; do not edit -->
+
+RxR 测试集覆盖英语、印地语和泰卢固语。这里评测离散图上的路线选择，连续动作结果见 [② RxR-CE](/VLN-Leaderboard/#rxr-ce)。
+
+| 模型 | 范式 | SR ↑ | SPL ↑ | nDTW ↑ | SDTW ↑ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [Multilingual HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **53.12** | **46.62** | **59.94** | **45.19** |
+| [CLEAR-CLIP](https://arxiv.org/pdf/2110.13309) | 训练 | 40.29 | 36.57 | 53.69 | 34.86 |
+| [CLIP-ViL](https://arxiv.org/pdf/2110.13309) | 训练 | 38.34 | 35.17 | 51.10 | 32.42 |
+| [Monolingual Baseline](https://arxiv.org/pdf/2110.13309) | 训练 | 25.40 | 22.59 | 41.05 | 20.59 |
+| [Multilingual Baseline](https://arxiv.org/pdf/2110.13309) | 训练 | 20.98 | 18.55 | 41.05 | 20.59 |
+
+[来源：论文表 12](https://arxiv.org/pdf/2110.13309)。采用测试集汇总成绩，均为百分制。可对照 SR 与 nDTW，区分到达终点与沿指定路线行走。
+
+<!-- /leaderboard:rxr -->
+
+## ⑯ CVDN · Test Unseen
+{: id="cvdn"}
+
+<!-- leaderboard:cvdn generated from _data/leaderboards/cvdn.json by scripts/leaderboards.py; do not edit -->
+
+根据对话历史继续寻找目标。GP（Goal Progress，米）为起点到目标的距离减去停止时到目标的距离，越大越好。
+
+| 模型 | 范式 | GP ↑ |
+|:-----|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **5.58** |
+| [MT-RCM+EnvAg](https://arxiv.org/pdf/2110.13309) | 训练 | 3.91 |
+| [VISITRON](https://arxiv.org/pdf/2110.13309) | 训练 | 3.11 |
+| [PREVALENT](https://arxiv.org/pdf/2110.13309) | 训练 | 2.44 |
+
+[来源：论文表 8](https://arxiv.org/pdf/2110.13309)。仅取未见测试集。GP 为平均距离变化，不能换算成成功率。
+
+<!-- /leaderboard:cvdn -->
+
+## ⑱ AerialVLN / AerialVLN-S · Test Unseen
+{: id="aerialvln"}
+
+<!-- leaderboard:aerialvln generated from _data/leaderboards/aerialvln.json by scripts/leaderboards.py; do not edit -->
+
+无人机按指令飞行。标准版包含 25 个场景，小场景版 AerialVLN-S 包含 17 个场景，平均路径更短。两组分别排名。
+
+| 模型 | 基准 | 范式 | SR ↑ | OSR ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN | 训练 | **1.6** | 4.1 | **0.5** | **358.6** |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN | 训练 | 1.0 | **4.9** | 0.3 | 558.8 |
+| [LAG](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | **4.5** | 11.6 | 1.3 | 128.3 |
+| [CMA-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 4.3 | **14.8** | 1.2 | **125.4** |
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 3.9 | 13.1 | **1.4** | 178.5 |
+| [Seq2Seq-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 3.5 | 9.5 | 0.6 | 140.2 |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 2.2 | 9.4 | 0.7 | 214.6 |
+| [LingUNet](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 0.1 | 3.1 | 0.1 | 399.8 |
+
+[来源：论文表 4](https://arxiv.org/pdf/2308.06735)。均取未见测试集。NE 以米计，SR、OSR 和 SDTW 以百分比计。原表只在小场景版报告 LAG。
+
+<!-- /leaderboard:aerialvln -->
+
+## ⑲ OpenFly · Test Unseen
+{: id="openfly"}
+
+<!-- leaderboard:openfly generated from _data/leaderboards/openfly.json by scripts/leaderboards.py; do not edit -->
+
+比较不同方法在未见飞行场景中的泛化表现。OSR 衡量途中是否曾进入成功范围，SR 要求在范围内停止。
+
+| 模型 | 范式 | SR ↑ | SPL ↑ | OSR ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [OpenFly-Agent](https://arxiv.org/pdf/2502.18041) | 训练 | **22.6** | **19.1** | **56.2** | **154** |
+| [NaVILA](https://arxiv.org/pdf/2502.18041) | 训练 | 14.7 | 9.6 | 42.1 | 202 |
+| [NaVid](https://arxiv.org/pdf/2502.18041) | 训练 | 10.8 | 5.0 | 27.2 | 210 |
+| [See-Point-Fly](https://arxiv.org/pdf/2502.18041) | 训练 | 8.2 | 6.3 | 12.7 | 191 |
+| [AerialVLN](https://arxiv.org/pdf/2502.18041) | 训练 | 7.3 | 4.4 | 28.1 | 214 |
+| [CMA](https://arxiv.org/pdf/2502.18041) | 训练 | 4.6 | 2.1 | 24.4 | 217 |
+| [Seq2Seq](https://arxiv.org/pdf/2502.18041) | 训练 | 2.1 | 1.1 | 20.6 | 229 |
+
+[来源：论文表 2](https://arxiv.org/pdf/2502.18041)。取 OpenFly 论文在本数据集上重新训练的结果，NE 以米计，其余为百分比。AerialVLN 在这里是方法名。
+
+<!-- /leaderboard:openfly -->
 
 > **说明**：以下论文因评测于真实世界 / 自建或非标准基准（如 Open-Nav、SparseVideoNav、CausalNav、VL-Nav 等），或属运动控制 / 操作 / 生成等非导航指标任务（Skill-Nav、RoboClaw、ABot-Claw 等），或为依赖性基础工作，未列入本篇与扩展篇的排行榜。详见各自章节。
 
@@ -7742,6 +7851,241 @@ VLingNav的自适应CoT标注流程图。
 
 ---
 
+## 55. Canvas-VLN (2026)
+{: id="canvas-vln"}
+———从计划路线到实际走过的路
+
+📄 **Paper**: [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1) · [Code](https://github.com/Haidarshow/Canvas-VLN)
+
+### 精华
+{: id="精华-55"}
+
+机器人画出一条穿门右转的路线，只走到门口就被椅子挡住。下一次问“我走到哪了”，最有用的证据是门前戛然而止的那一截线。Canvas-VLN 把未来路线和实际走过的路线画在不同时间的图像上，并让一次转弯决定何时换图。拆开实验后还能看到，**选哪几帧**对成功率的影响，可能比在图上画什么更大。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-54"}
+
+**连续环境里，一条动作记录有三种含义。** 指令要求右转，模型预测一串向右弯的点，底盘最后可能只向前挪了半米。把上轮回答直接塞进对话历史，会把后两件事混在一起。只保留最近八帧也不稳妥，原地转几次就能用完大半窗口，进门前的地标随之消失。
+
+如果把所有运动都画到起点照片上，转弯之后的点会被墙挡住，硬画出来反而像穿墙。作者把问题拆成两部分：在一张画面能够解释的范围内，记录已经走过的位置；超出这个范围时，把两张局部画面之间的朝向变化明确告诉模型。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-52"}
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-memory.webp" width="100%" alt="图 2　上一次真实运动更新历史画布，当前画布用于预测。门控决定哪一段历史可以留在同一视角里。" loading="lazy" decoding="async" />
+<figcaption>图 2　上一次真实运动更新历史画布，当前画布用于预测。门控决定哪一段历史可以留在同一视角里。</figcaption>
+</div>
+
+**一次调用看见什么？** 输入依次包括指令、已经形成的轨迹记忆、最近的转向记录和两个当前视角。水平相机保留墙上的画、远处门框等语义参照；下俯 35° 的相机更容易看清近处地板，模型只能在这张图的画布上输出坐标。两路都提供彩色画面。深度由几何模块拿来构造训练标签和执行动作，视觉语言模型本身不读取深度图。
+
+**输出为什么有四种？** 一次解码只能给出一条包含 1–8 个有序点的前进轨迹、左转若干步、右转若干步或停止。转向一步是原地旋转 15°。例如右侧通道尚未进入下俯视野时，先输出 `TURN_RIGHT 6` 就能转过 90°。把这个动作也强行编码成路点，会要求模型在当前画面上指出一个看不见的位置。
+
+**从预测点到执行记录。** 控制器先撤销画布坐标变换，找回下俯图像中的像素，再用深度反投影得到三维航点，通过局部可执行性检查后只执行前段。每个环境动作结束时都记录真实位置、朝向和新的下俯观测。即使预测了八个点，也不会把尚未走到的第八个点提前写进记忆。
+
+**怎样把今天的位置画回刚才的照片？** 每个活跃锚帧保存彩色图、深度和拍摄时的世界到相机变换。按累计平移每隔约 0.5 米取一个真实位置。把论文式（1）写成两步，先将世界点 $x$ 变成旧相机坐标 $(X,Y,Z)$，再投到像素平面。
+
+$$(X,Y,Z)^\top=R_a x+t_a,\qquad (u,v)=(f_x X/Z+c_x,\ f_y Y/Z+c_y).$$
+
+这里的焦距和主点属于旧相机。要用旧视角，是因为轨迹最终叠在那张照片上。系统要求点位于相机前方、落在有效画幅内，而且投影深度与锚帧保存的深度相符。附录表 6 给出的边缘余量为 8 像素，深度容差为 0.35 米。假设射线先在 2 米处撞上一面墙，候选位置却在 4 米处，像素虽在图内，这个点仍不可见。
+
+**什么时候结束这一张图？** 门控执行轨迹记忆（GETM）采用三个确定性条件。结束旧图意味着将它留作历史，再用动作完成后的观测开一张新图。没有额外训练一个“选帧模型”。
+
+| 检查时机 | 条件 | 避免的问题 |
+|---|---|---|
+| 一段原地旋转结束 | 同向累计转角达到 75° | 旧照片解释不了新朝向 |
+| 新的平移采样点出现 | 已达到 8 点预算 | 过密轨迹挤在一张图上 |
+| 新的平移采样点出现 | 点离开画面或未通过深度检查 | 将遮挡后的路段画在墙上 |
+
+相邻锚帧之间如果有明显朝向变化，就插入类似“左转约 90°”的文字。图内的线说明从这张照片出发走到了哪里，文字说明下一张照片为什么朝向不同方向。历史最多容纳八张图，超过后淘汰最早完成的路段。另有最多六条短期旋转记录，发生平移后清空。短期记录能让模型在连续原地调整时知道已经试过哪些方向。
+
+**把一次穿门动作连起来看。** 假设当前图上能看到门槛和门后半米，预测线还伸到右侧走廊。若实际只走到门槛，历史线就停在那里。接下来右转六步触发换帧，新的下俯画面接管路面坐标。下一轮输入里，前一张图的线、两图间的右转文字和当前走廊共同决定下一步。旧的助手回答不会作为对话记录反复累积，系统每次都从当前状态重新拼装提示。
+
+**专家演示怎样变成模型能学的答案？** 作者只使用官方 R2R-CE 与 RxR-CE 训练划分，将 30,815 个回合展开为 1,247,361 个决策样本。起点、终点、连续原地旋转的边界以及每四个前进动作后都会取样。前进标签由未来专家位置投到当前画布，经过边界和深度过滤，最多留八点。历史部分则逐动作重放过去的专家运动。未来位置可以用来写答案，不能用来挑历史帧，否则部署时就缺少相应信息。
+
+以 $X$ 表示整套输入，$y_j$ 表示动作回复中的第 $j$ 个词元。训练对助手输出做自回归交叉熵，坐标、转向次数和停止都由同一模型学习。
+
+$$L=-\sum_j\log p_\theta(y_j\mid X,y_{\lt j}).$$
+
+Qwen3-VL-8B-Instruct 冻结视觉编码器，训练一轮，全局批大小为 128。推理时采用贪心解码，最多生成 128 个新词元。训练样本的四步间隔和测试时允许先走几步是两个不同的设置，后者会直接改变重新观察的频率。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-53"}
+
+**先固定画面数量，再拆开线和文字。** 表 3、表 4 的未见场景结果可以放在一起读。前两行比较选帧，后四行共用相同的门控规则。每格按成功率和路径长度加权成功率排列，单位为百分比。
+
+| 输入 | R2R-CE | RxR-CE |
+|---|---:|---:|
+| 最近八帧 | 41.98 / 36.46 | 51.62 / 41.80 |
+| 原始锚帧 | 52.09 / 45.99 | 58.95 / 48.28 |
+| 只画轨迹 | 54.00 / 47.99 | 56.34 / 46.60 |
+| 只加转向文字 | 54.75 / 47.36 | 59.30 / 48.76 |
+| 完整记忆 | 53.83 / 48.03 | 60.56 / 49.77 |
+
+换成原始锚帧，两个任务的成功率分别提高 10.11 和 7.33 个百分点。只加线在 RxR-CE 反而损失 2.61 个百分点；加回转向文字后比只画线高 4.22 个百分点。在 R2R-CE 上只加文字的到达率最高，完整方案的 SPL 略好。评价记忆设计时必须先固定抽帧方法，否则很容易把选帧带来的提升都算在线条上。
+
+**路越长，轨迹线越有用吗？** 表 5 在可达的 RxR-CE 回合中按参考长度分四组。完整方案相对原始锚帧的 SR 变化依次为 +2.24、−1.23、+4.26、+1.34 个百分点。最大提升出现在 13.75–20.04 米这一组。长度不能直接代表转弯密度，复现时还应把直廊和多拐角路线拆开。
+
+**多走几步再问，能省多少调用？** 表 7 固定权重和控制器。预算从 2 个前进动作增至 4 个，R2R-CE 每回合平均调用从 37.05 次降到 20.63 次，SR 从 53.83% 降至 50.68%。RxR-CE 对应为 59.93 次降到 32.93 次，SR 从 62.24% 降到 56.61%。这里排除了当前导航网格上起终点不连通的 99 个回合，只剩 3,570 个，不能把 62.24% 替换进全量榜单。
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-drift.webp" width="100%" alt="图 4　位姿漂移和深度扰动分别施加。上排观察成功率，下排看局部控制器拒绝了多少航点。" loading="lazy" decoding="async" />
+<figcaption>图 4　位姿漂移和深度扰动分别施加。上排观察成功率，下排看局部控制器拒绝了多少航点。</figcaption>
+</div>
+
+**几何误差会沿两条路径传播。** 位姿偏差会让历史线错位，当前航点也可能无法通过控制器的检查。在匹配的 300 回合子集上，高漂移让两个任务的成功率分别掉了 25.44 和 33.33 个百分点，航点拒绝率分别升到 10.11% 和 15.34%。这个实验同时影响记忆与控制，单凭成功率不能判定哪一部分承担了主要损失。
+
+**深度噪声和位姿漂移不能混为一谈。** 同一附录还单独扰动深度，最高噪声设置下两套任务的成功率变化为 +1.56 和 −2.22 个百分点。这里模拟的是逐像素独立扰动，不覆盖整块玻璃测不到深度或持续标定偏差。因而只能说，在本文测试的噪声类型和范围内，随路程累积的位姿误差更值得优先排查。
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-deployment.webp" width="100%" alt="图 3　真机使用两台 D455 分别观察远处语义和近处地面，机载 RTX 5090 运行策略。" loading="lazy" decoding="async" />
+<figcaption>图 3　真机使用两台 D455 分别观察远处语义和近处地面，机载 RTX 5090 运行策略。</figcaption>
+</div>
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-failures.webp" width="100%" alt="图 7　转弯时机错误后，即使局部运动仍然可以执行，也可能错过目标并一直搜索到超时。" loading="lazy" decoding="async" />
+<figcaption>图 7　转弯时机错误后，即使局部运动仍然可以执行，也可能错过目标并一直搜索到超时。</figcaption>
+</div>
+
+**两个视角能不能再省掉一个？** 表 4 移除水平画面后，R2R-CE 与 RxR-CE 的成功率分别为 52.26% 和 56.66%，较完整版分别低 1.57 和 3.90 个百分点。下俯图足以表达地板上的路线，却不一定能覆盖指令所说的远处标志。判断一项改进来自历史记忆还是来自多看了一张当前图，要把相机配置也固定下来。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-53"}
+
+真机的 16 条路线各重复 3 次，成功率 64.6%，不同论文的平台和停止条件不能直接对齐。历史线能揭示漏走的路段，却无法自行纠正错误的路标识别，尤其要检查同类地标反复出现时转弯是否提前。
+
+---
+
+## 56. NaviWAM (2026)
+{: id="naviwam"}
+———用下一帧特征训练导航策略
+
+📄 **Paper**: [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1) · 🏛️ **ICLR 2027**
+
+### 精华
+{: id="精华-56"}
+
+一段第一人称视频里，拍摄者听到“过门后向右转”，随后楼梯从画面右侧移到中央。即使不知道相机前进了多少米，这段视频仍然告诉模型，执行这条指令时画面会怎样变化。NaviWAM 让未来特征预测和轨迹预测共用网络，把无动作标签的视频接进策略训练。真正需要解释的是，**没有航点的样本，梯度怎样走到以后负责输出航点的网络里？**
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-55"}
+
+**两种数据缺的东西不同。** 仿真专家示范能给当前位姿下的局部轨迹，但场景外观和布局覆盖有限。互联网参观视频能看到新房间、新光照和不同拍摄高度，通常没有坐标系一致的机器人动作。若强行从视频估计位姿再当专家轨迹使用，镜头转向、剪辑和尺度不确定性都会进入动作标签。
+
+设想两种训练题。“下一段应该怎么走”要有轨迹答案；“沿这段指令继续走，下一张参考画面会出现什么”只需要视频中后续的图像。后一题还有一个容易忽视的前提：视频要和任务描述对应。把一段无关的走廊视频塞给一条卧室指令，依然会教错模型。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-53"}
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-system.webp" width="100%" alt="图 2　先读共享的任务上下文，再沿两条预测路径检查哪一项加噪、哪一项由占位符替代。" loading="lazy" decoding="async" />
+<figcaption>图 2　先读共享的任务上下文，再沿两条预测路径检查哪一项加噪、哪一项由占位符替代。</figcaption>
+</div>
+
+**① 长期信息与当前空间细节走两条路。** Qwen3-VL-4B-Instruct 联合编码语言和挑选出的多帧观测，把最后一层完整的隐藏序列交给世界动作模型做交叉注意力。这样“看见楼梯后再转”的顺序信息可以被反复查询，模型没有被要求先用一句话把场景说清。词嵌入和视觉编码器冻结，语言模块与多模态投影层仍能接收两项任务的梯度。
+
+另一路冻结的 DINOv2-S 把当前图像切成局部特征网格。图像左半部是门框、右半部是可通行区域时，全局平均会把两者压成一个向量；保留网格让模型有机会利用“在哪边”的信息。未来监督同样可以从真实下一帧提取特征，训练无需逐像素还原墙纸的颜色。
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-history.webp" width="100%" alt="图 6　同一条路线中，时间上靠近当前的帧保留短期进度，外观差异大的帧帮助回忆早先岔口。" loading="lazy" decoding="async" />
+<figcaption>图 6　同一条路线中，时间上靠近当前的帧保留短期进度，外观差异大的帧帮助回忆早先岔口。</figcaption>
+</div>
+
+**② 32 张图该留给谁？** 基础 VLN 配置最多接收 32 帧，包含当前帧。TDHS 把一部分名额分给时间采样，另一部分分给视觉差异。后者对每帧视觉特征做空间平均和归一化，经固定随机投影变成 256 维描述子，再归一化。以当前帧为起点，每轮选出与已选集合最不相像的视角，距离按余弦计算。
+
+举例来说，刚才连续十帧都是白墙，较早有一帧看到楼梯。只取近期帧可能丢掉楼梯，只取差异最大的画面又可能漏掉刚刚经过的两扇相似房门。混合采样保留了两种线索。这里用全局平均是为了快速判断画面是否重复，和上面为控制保留当前帧的局部网格并不冲突。
+
+**③ 同一个预测器怎样回答两道题？** 世界动作模型采用双流 MMDiT，视觉与动作各有自己的变换层，再通过联合自注意力互相交换信息。两条流都能查询语言和历史。任务编号与去噪进度通过自适应层归一化调节网络，使同一组参数知道这一轮应该修正哪种对象。
+
+| 训练调用 | 视觉流 | 动作流 | 监督目标 |
+|---|---|---|---|
+| 策略 Policy | 当前特征与可学习的未来占位符 | 加噪的专家轨迹 | 恢复局部轨迹 |
+| 下一帧 NF | 当前特征与加噪的下一帧特征 | 可学习的动作查询 | 恢复未来特征 |
+
+两种调用都让当前帧保持干净。策略调用中没有偷看下一张真图，部署时也无需先跑一次 NF。视频调用中的动作查询是可学习向量，不代表“机器人静止”这个动作标签。若把缺失动作写成零轨迹再做动作回归，反而会教模型在陌生场景中停住。
+
+**④ 流匹配到底在拟合什么？** 用 $Y$ 统称当前任务的正确答案，可能是航点序列，也可能是下一帧的特征网格。采样同形状高斯噪声 $N$，沿直线从噪声走向答案。论文式（5）和（11）的插值及对应的速度回归可简写为
+
+$$Y_\tau=(1-\tau)N+\tau Y,\qquad L_q=\mathbb E\left[\lVert F_\theta(Y_\tau,\tau,q,H,V)-(Y-N)\rVert^2\right].$$
+
+$H$ 是任务与历史，$V$ 是当前视觉特征，$q$ 指定输出头。拿一个标量说明，若噪声是 2、答案是 6，在四分之一处输入是 3，要预测的速度仍是 4。这里的时间表示从噪声到答案走了多远，与机器人是否走到了下一个位置无关。两个任务各自用对应形状的速度误差更新共享骨干；缺少航点的批次只计算 NF 的误差。
+
+训练把流时间划分为 1,000 档，每个样本取四次噪声。部署只调用策略分支，从随机轨迹开始，用步长 1/8 做八步显式欧拉积分，把预测轨迹反归一化后交给控制器。八步积分发生在一次轨迹生成内部，不能理解成机械臂或底盘已经执行了八个动作。
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-video.webp" width="100%" alt="图 7　从占据地图采样起终点、规划并平滑路线，改变相机参数渲染视频，再根据沿途画面生成指令。" loading="lazy" decoding="async" />
+<figcaption>图 7　从占据地图采样起终点、规划并平滑路线，改变相机参数渲染视频，再根据沿途画面生成指令。</figcaption>
+</div>
+
+**⑤ 视频怎样进入训练？** Habitat 提供带轨迹的示范，同时也能产生下一帧目标。RoomTour3D 和 Sekai 扩充真实外观，Isaac 合成视频补充空间布局。图 7 展示了合成路线怎样尽量避开障碍、如何在同一条路上改变相机高度和方向。即使合成时用到了规划器，实验仍可以只取图像和语言监督 NF，从而把动作监督的数据源固定下来。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-54"}
+
+**先看最干净的一组对照。** 表 6 和正文中，仅训练策略的 RxR-CE 未见场景 SR / SPL 为 58.9 / 47.9。固定 Habitat 数据与优化预算，加上等比例 NF 后为 60.4 / 50.1。这 1.5 和 2.2 个百分点回答了“相同数据还能不能多学一点”。最终配置把策略与 NF 比例调整为 1 比 1.6，并加入更多视频，后续提升包含数据和采样比例的影响。
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-mixture.webp" width="100%" alt="图 3　左边调整视频与动作样本比例，右边调整目标环境视频占比，横轴代表不同的实验变量。" loading="lazy" decoding="async" />
+<figcaption>图 3　左边调整视频与动作样本比例，右边调整目标环境视频占比，横轴代表不同的实验变量。</figcaption>
+</div>
+
+| 表 8，NF 数据来源 | RxR-CE SR / SPL | VLNVerse-Fine SR / SPL |
+|---|---:|---:|
+| Habitat | 60.4 / 50.1 | 60.1 / 48.5 |
+| Habitat + RoomTour3D + Sekai | 62.6 / 51.3 | 61.8 / 48.9 |
+| Habitat + Isaac | 62.0 / 50.8 | 66.2 / 58.4 |
+| 全部 | 63.6 / 52.5 | 67.0 / 60.4 |
+
+只加 Isaac 时，VLNVerse-Fine 的 SPL 增加 9.9 个百分点；只加两种互联网来源时增加 0.4 个百分点。不同视频源数量没有严格配平，因此能说的是这套配比对该测试集有帮助，不能推出每小时合成视频的价值一定更高。表 1 的另一项主结果是 R2R-CE 的 59.8% SR 和 54.7% SPL。
+
+**收益来自共用预测器吗？** 表 9 固定当前和目标都是局部网格，独立预测器在 RxR-CE 上是 59.0 / 48.3，共享后为 63.6 / 52.5。保持当前网格，只把未来目标压成全局向量还能达到 63.8 / 52.6。把当前也池化后降到 61.8 / 51.2。该实验更支持保留当前空间细节，不能据此坚持未来目标也必须逐块预测。
+
+**还要不要显式学习动作会带来什么后果？** 在 NF 之外再加给定轨迹的前向动力学任务，RxR-CE 升至 64.9 / 54.6，VLNVerse-Fine 却从 67.0 / 60.42 降至 54.5 / 46.6。前向动力学需要有动作标注，可能把训练重新拉向动作数据所在的环境。这个解释仍要用配平动作来源的实验验证。
+
+**复现时别漏掉选帧。** 表 7 中只求视觉多样性、只按时间和两者结合的 RxR-CE 成功率依次是 56.9%、60.6%、63.6%。若复现时同时换了历史窗口和训练目标，就难以说明差距来自哪一项。还应把目标环境额外适配的模型单列，避免和从未接触目标场景的版本混比。
+
+**多收多少视频，换来多少提升？** 附录表 11 把不同单位分开计数。两套连续导航数据约有 230 万个处理后的导航样本，RoomTour3D 和 Sekai 各约 30 万段视频，Isaac 约有 100 万对视频和指令。样本、片段和视频指令对不能直接相加当作独立路线数。表 12 固定策略监督来源和相应更新次数，逐步增加下一帧样本。
+
+| 策略与 NF 比例 | 额外 NF 样本 | RxR-CE SR | SPL |
+|---|---:|---:|---:|
+| 1:1 | 0 | 60.4 | 50.1 |
+| 1:1.2 | 460,000 | 60.6 | 51.3 |
+| 1:1.4 | 920,000 | 63.2 | 53.0 |
+| 1:1.6 | 1,380,000 | 63.6 | 52.5 |
+
+从 1 比 1.4 增至 1 比 1.6，成功率继续提高 0.4 个百分点，SPL 却降低 0.5 个百分点。若部署场景关心少走弯路，不能只按视频最多的配置选模型。这里只测了四档，也不能把其中某一档当成所有训练预算下的最佳比例。
+
+**既然能估算相机运动，还值得补伪动作吗？** 表 13 把未来特征使用的四种视频来源固定，只改变动作监督。把 RoomTour3D 的伪动作加入策略训练，RxR-CE 从 63.6 / 52.5 变为 63.9 / 52.6，VLNVerse-Fine 从 67.0 / 60.4 变为 67.8 / 60.6。这里测的是已经使用视频监督后，再为同一来源补动作的边际收益。若模型完全没看过这些视频，不能用这组数字推断伪动作的价值。
+
+**换环境时，40% 的分母是什么？** 图 3 右侧比较第二阶段训练。两组从同一个仅用 Habitat 的检查点出发，保留相同来源回放、策略更新和总优化次数。40% 指 Isaac 占第二阶段全部 NF 样本的比例，分母包含回放。它并不表示四成动作来自目标环境。细粒度任务的 SR / SPL 从 60.1 / 48.5 变为 67.0 / 60.4，粗粒度任务从 35.1 / 30.3 变为 42.2 / 36.4。两端配置还引入其他视频来源，不宜解释成只改变 Isaac 比例的单因素实验。
+
+**与 FutureNav 对比时要核对数据列。** 附录表 15 特意把仅用官方导航数据和完整训练配置分开。FutureNav-8B 只使用连续导航示范时，RxR-CE 的 SR / SPL 为 53.3 / 45.4；使用完整数据后变为 63.9 / 54.8。NaviWAM 的 63.6 / 52.5 包含额外的 138 万个下一帧预测样本。拿最后一行和第一行相减，会把训练来源的区别一起算进模型设计。不同工作对外部数据也采用各自的计数单位，不宜把样本数相除直接当成数据效率。
+
+**部署证据还要再拆一层。** 附录真机样例把彩色画面传到远端 RTX 4090 上推理，由机载控制器执行回传的航点。它说明了图像、语言到轨迹的接口可以接入真实平台。要回答断网后能否工作、单次决策需要等多久，还需单独测图像上传、视觉编码、八步积分、航点回传和控制等待时间。删除未来预测分支节省了一项计算，并没有消除这些端到端开销。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-54"}
+
+下一帧来自参考视频中实际走过的路线，不能直接回答“如果当时向另一边转会怎样”。表 4 在未见实景重建的 600 个回合上把成功率从 58.33% 提至 64.33%，这是三维高斯场景中的评测，不能代替物理机器人执行测试。
+
+---
+
 # 参考资料
 {: id="参考资料"}
 
@@ -7753,7 +8097,7 @@ VLingNav的自适应CoT标注流程图。
 | 会议 / 期刊 | 论文 |
 |---|---|
 | **CVPR** | [VLN-Imagine](#vln-imagine) (2025)、[Slow4fast-VLN](#slow4fast-vln) (2026)、[AwareVLN](#awarevln) (2026)、[GA-VLN](#ga-vln) (2026)、[HSGM](#hsgm) (2026)、[DecoVLN](#decovln) (2026)、[R2R](#r2r) (2018, Spotlight)、[DUET](#duet) (2022) |
-| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026) |
+| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026)、[NaviWAM](#naviwam) (2027)、[SCOPE](/Agentic-Navigation-Papers/#scope) (2027)、[GRONav](/VLN-Papers-Outdoor/#gronav) (2027) |
 | **ICRA** | [NoMaD](/VLN-Papers-Extended/#nomad) (2024)、[VLFM](/VLN-Papers-Extended/#vlfm) (2024)、[Open-Nav](/Agentic-Navigation-Papers/#open-nav) (2025)、[NavDP](/VLN-Papers-Extended/#navdp) (2026)、[StreamVLN](#streamvln) (2026) |
 | **ECCV** | [VLN-CE](#vln-ce) (2020)、[NavGPT-2](#navgpt-2) (2024)、[AgentVLN](/Agentic-Navigation-Papers/#agentvln) (2026)、[Route2Step](#route2step) (2026) |
 | **AAAI** | [ODYSSEY](/Agentic-Navigation-Papers/#odyssey) (2026)、[CorrectNav](#correctnav) (2026)、[R³](#r3) (2026)、[PanoNav](/Agentic-Navigation-Papers/#panonav) (2026, Poster) |
@@ -7822,6 +8166,8 @@ VLingNav的自适应CoT标注流程图。
 52. **FantasyVLN** (2026). 统一多模态 Chain-of-Thought 推理用于视觉-语言导航. arXiv: [2601.13976](https://arxiv.org/abs/2601.13976)
 53. **LookStep** (2026). 基于语言前瞻推演与事件驱动记忆的高效端到端视觉语言导航. arXiv: [2609.02350](https://arxiv.org/abs/2609.02350)
 54. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
+55. **Canvas-VLN** (2026). Hansheng Liang et al. *Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation*. [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1)
+56. **NaviWAM** (2026). Lu Yue et al. *NaviWAM: Coupled World–Action Prediction for Embodied Navigation*. [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1)
 {: .paper-references}
 
 
@@ -7896,6 +8242,8 @@ VLingNav的自适应CoT标注流程图。
     { m: "FantasyVLN", t: ['世界模型', '数据增强', '连续环境', 'CoT'] },
     { m: "LookStep", t: ['端到端', '连续环境', '加速优化', '实机部署'] },
     { m: "VLingNav", t: ['双系统', '连续环境', 'CoT'] },
+    { m: "Canvas-VLN", t: ['连续环境'] },
+    { m: "NaviWAM", t: ['连续环境', '世界模型', '数据增强'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，
@@ -7913,6 +8261,8 @@ VLingNav的自适应CoT标注流程图。
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['世界模型', '强化学习', '端到端', '实机部署'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['实机部署', '数据集', '连续环境'] },
+    { n: "14. CoCo (2026)", a: "coco", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '连续环境'] },
+    { n: "15. GRONav (2026)", a: "gronav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['拓扑图', '实机部署'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['SLAM', '零样本', '实机部署'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['端到端', '扩散模型', '零样本', '实机部署'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['端到端', '零样本', '实机部署'] },
@@ -7967,6 +8317,9 @@ VLingNav的自适应CoT标注流程图。
     { n: "29. TERN (2026)", a: "tern", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署', '零样本'] },
     { n: "30. ATHENA (2026)", a: "athena", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', 'BEV', '零样本', '实机部署'] },
     { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本', '连续环境'] },
+    { n: "32. Etak (2026)", a: "etak", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '连续环境'] },
+    { n: "33. SCOPE (2026)", a: "scope", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署'] },
+    { n: "34. OpenXNav (2026)", a: "openxnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '双系统', '连续环境', '实机部署', '加速优化'] },
   ];
 
   var ALL_TAGS = ['双系统', '端到端', 'Agentic', 'CoT', '扩散模型', '拓扑图', 'SLAM', '高斯表示',

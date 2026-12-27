@@ -5,11 +5,11 @@ translation_id: vln-weekly-2026-12-26
 permalink: /en/vln-weekly-2026-12-26/
 source_path: _posts/weekly-reports/2026-12-26-VLN-Weekly.md
 source_url: /vln-weekly-2026-12-26/
-source_revision_date: 2026-12-26
-translation_updated: 2026-12-26
+source_revision_date: 2026-12-27
+translation_updated: 2026-12-27
 title: "Embodied Navigation Weekly · Issue 19"
 date: 2026-12-26
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 period_start: 2026-12-17
 period_end: 2026-12-24
 issue_number: 19
@@ -28,7 +28,7 @@ excerpt: "Canvas-VLN selects key views and adds executed paths, reaching 60.56% 
 
 - **Frame selection matters most for route memory.** In continuous navigation, [Canvas-VLN](#canvas-vln) gains more from replacing the last eight frames with selected views than from adding path overlays and turn descriptions afterward.
 - **Cross-task memory needs a way to check details.** [Etak](#etak) links routes through semantic regions and retrieves original views when text leaves a question unanswered.
-- **Urban navigation poses two distinct tests.** [CoCo](#coco) measures safe arrival as traffic keeps moving. [OpenXNav](#openxnav) documents how a robot finds its way across transport modes and where people still help.
+- **Urban navigation poses two distinct tests.** [CoCo](#coco) measures safe arrival on dynamic streets. [OpenXNav](#openxnav) documents how a robot finds its way across transport modes and where people still help.
 
 - **A wrong turn can be tested directly.** [GRONav](#gronav) separates route progress from arrival. [SCOPE](#scope) tests which cues rescue a task at the decision where the robot picks the wrong door.
 
@@ -86,7 +86,7 @@ excerpt: "Canvas-VLN selects key views and adds executed paths, reaching 60.56% 
 
 **[Paper](https://arxiv.org/abs/2612.38342v1)** · Track · Embodied agentic navigation · Urban sidewalks · CityNav
 
-**Problem.** Pedestrians and vehicles keep moving during inference. Will a gap still be open when the model finishes?
+**Problem.** A gap can close before the robot reaches it. When should it pass or yield?
 
 **Method.** A coding agent revises rules offline. At runtime, ordered checks for ground support, gaps and signals constrain the continuous planner without live language model calls.
 
@@ -95,7 +95,7 @@ excerpt: "Canvas-VLN selects key views and adds executed paths, reaching 60.56% 
 <figcaption>Figure 2. Yielding and passing rules exclude different candidate paths. <a href="https://arxiv.org/pdf/2612.38342v1#page=5">Source figure</a></figcaption>
 </div>
 
-**Evidence.** Table 3 reports 33.60% safe success and 34.40% timeouts across 500 CityNav test routes. Safe success reaches only 5.34% in native districts versus 43.63% in synthetic districts.
+**Evidence.** The default protocol pauses simulation during inference (§4.4). Table 3 reports 33.60% safe success and 34.40% timeouts across 500 CityNav test routes. Safe success reaches only 5.34% in native districts versus 43.63% in synthetic districts.
 
 **Assessment.** The aggregate hides a district gap. Group averages cannot separate geometry, traffic density and route difficulty.
 

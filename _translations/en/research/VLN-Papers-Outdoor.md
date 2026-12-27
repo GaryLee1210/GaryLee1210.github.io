@@ -5,20 +5,20 @@ translation_id: vln-papers-outdoor
 permalink: /en/VLN-Papers-Outdoor/
 source_path: _posts/research/2026-01-06-VLN-Papers-Outdoor.md
 source_url: /VLN-Papers-Outdoor/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-27
+translation_updated: 2026-12-27
 title: "VLN Papers: Outdoor Navigation"
-date: 2026-12-21
+date: 2026-12-27
 translation_scope: complete
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "Thirteen outdoor navigation readings covering city-scale request-to-arrival evaluation, kilometer-scale UAV instruction following, localization perturbations, alpine hiking, and a world model for aerial navigation, with separate protocols and deployment conditions."
+excerpt: "Fifteen outdoor navigation readings covering city-scale request-to-arrival evaluation, kilometer-scale UAV instruction following, localization perturbations, alpine hiking, and a world model for aerial navigation, with separate protocols and deployment conditions."
 ---
 
-> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains thirteen readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, ROAM, CityLoop, STEMFly, WorldVLN, and RAC-Nav. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, city-scale route closure, kilometer-scale aerial navigation, alpine hiking, and a world model for aerial navigation. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
+> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains fifteen readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, ROAM, CityLoop, STEMFly, WorldVLN, RAC-Nav, CoCo, and GRONav. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, city-scale route closure, kilometer-scale aerial navigation, alpine hiking, and a world model for aerial navigation. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
 >
 > Related collections cover [instruction following](/en/VLN-Papers/), [goal navigation](/en/VLN-Papers-Extended/), and [agentic navigation](/en/Agentic-Navigation-Papers/). Outdoor evaluations are recorded separately, including routes, localization errors, and human intervention conditions.
 >
@@ -60,6 +60,18 @@ SPL retains the original table's scale. The mixed-town CSR of 98.15% is the **re
 | [STEMFly](#stemfly-results) | Trained: UAV vision-language navigation | OpenUAV unseen-object / unseen-map splits under original and revised protocols | Original Test Unseen Object: SR +7.89 points, SPL +6.32 points, NE −9.25 m | Protocol versions reported separately; aerial results are not directly ranked against ground navigation |
 
 MOSU's GND traversability ratio, CityWalker/UrbanNav offline trajectory errors, and LM-Nav planning success are not merged into task SR. See individual results for breakdowns, sensor dependencies, and evidence limits.
+
+**Three outdoor protocols**
+
+| Study | Unit | Result | Conditions |
+|---|---|---|---|
+| [OpenXNav](#openxnav) | 16 field trials | 0 motion takeovers | Physical help in 3 trials |
+| [CoCo](#coco) | 500 CityNav routes | 33.60% safe success | Simulation pauses during inference, 34.40% timeouts |
+| [GRONav](#gronav) | Outdoor quadruped routes | 44.4% SR, 74.2% progress | Mean length 132.4 m, 3 runs per route |
+
+<span id="openxnav"></span><span id="openxnav-overview"></span><span id="openxnav-background"></span><span id="openxnav-method"></span><span id="openxnav-results"></span><span id="openxnav-limitations"></span>
+
+**OpenXNav field record.** Across 16 trips the robot travelled 5.270 km. During a 1.723 km delivery it returned to a crossing independently but needed help with gate access and loading. Count physical assistance separately from motion takeover. [Full reading in Agentic Navigation](/en/Agentic-Navigation-Papers/#openxnav).
 
 # Outdoor navigation paper readings
 {: id="outdoor-navigation-readings"}
@@ -1352,6 +1364,244 @@ These figures come from paired simulation runs. Contact attribution, crowd load 
 
 ---
 
+## 14. CoCo (2026)
+{: id="coco"}
+———Code of Conduct: Code-Only Policies for Embodied Urban Navigation
+
+📄 **Paper**: [arXiv:2612.38342v1](https://arxiv.org/abs/2612.38342v1) · [Code](https://github.com/SII-ESILab/CoCo)
+
+### Takeaways
+{: id="coco-overview"}
+
+The shortest path across the road can fail for missing a marked crossing. CoCo moves the coding agent offline to revise rules against paired replays. At runtime 34 code skills constrain a local planner. In one ablation, changing when a rule fires matters far more than tuning its speed formula.
+
+---
+
+### 1. Background / problem
+{: id="coco-background"}
+
+Clear pavement can lead through a red light. A cyclist outside the current path may reach the intersection at the same time as the robot. Braking at every occlusion can prevent arrival altogether.
+
+The online loop estimates actors, terrain and traffic, composes constraints and outputs continuous control. The slower offline loop asks why fixing one intersection broke another. The separation lets a reviewer trace a changed trajectory to a rule.
+
+---
+
+### 2. Method / contributions
+{: id="coco-method"}
+
+<div align="center">
+  <img src="/images/vln/CoCo-skills.webp" width="100%" alt="Figure 2. Several skills modify the same parameters before arc selection." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Several skills modify the same parameters before arc selection.</figcaption>
+</div>
+
+**1. Persistent state.** As the robot approaches a crossing, the stop line can leave the frame. Odometry tracks the near edge and a confirmed stop sign persists across turns. The estimator prioritizes pedestrian signals and uses luminous regions to distinguish lights from coloured signs.
+
+A directed grid cost penalizes entering traffic from pedestrian space without penalizing a return to the sidewalk. Symmetric penalties could discourage recovery after a deviation. Boundary costs favour the corridor interior.
+
+**2. Clearance at arrival.** Compare robot and pedestrian positions at the same time. Equation (5) takes the smallest body clearance along a candidate lateral shift.
+
+$$m_d=\min_{i,s}\left(\lVert x_d(s)-p_i-u_i t(s)\rVert-r-r_i\right).$$
+
+For offset $d$, $x_d(s)$ is the robot position at progress $s$. Extrapolate the actor from $p_i$ with velocity $u_i$ until arrival time $t(s)$. Subtract both radii. Centres 0.9 m apart with combined radii of 0.8 m leave only 0.1 m. A closing pedestrian changes that margin even when the initial gap looks identical.
+
+**3. Ground support.** Horizontal scans can miss curb drops. Project the centre and outer footprint traces into depth to check support. Extend lateral reach only with support and no closing actor. Missing depth can leave a conservative earlier setting intact while still allowing a return to centre.
+
+**4. Composing 34 skills.** Begin each tick with fresh parameters for speed cap, social radius, lateral bias, corridor slack and exploration temperature. Skills read state $z_t$ and the preceding settings in priority order. In equation (6), projection keeps fields in range.
+
+$$u_t^{(m)}=\Pi_U\left(f_m(z_t,u_t^{(m-1)})\right).$$
+
+Inactive skills pass values through. In Figure 2 seven active skills reduce the speed cap from 1.35 to 0.54 m/s and raise the social radius to 1.75 m. Twelve of nineteen arcs remain valid. The selected speed is 0.375 m/s. A cap is only an upper bound.
+
+<div align="center">
+  <img src="/images/vln/CoCo-conduct.webp" width="100%" alt="Figure 5. Collision avoidance, signal compliance and personal space rely on different observations." loading="lazy" decoding="async" />
+<figcaption>Figure 5. Collision avoidance, signal compliance and personal space rely on different observations.</figcaption>
+</div>
+
+Inspect whether the signal reached state, the rule fired, limits changed and a safety override intervened. Logs include active skills, composed parameters, candidate arcs and overrides. Changing stopping distance cannot repair an undetected signal.
+
+**5. Accepting changes.** Candidate edits undergo static checks and run in isolation. Replay old and new libraries with identical seeds. Equation (10) checks both utility and losses from the previously solved set $B_{old}$ relative to the new set $B_{new}$.
+
+$$V_{new}-V_{old}\geq\delta,\qquad \lvert B_{old}\setminus B_{new}\rvert\leq b.$$
+
+Suppose ten routes worked. Three gains and two losses yield eleven successes, but zero regression budget rejects the edit. The guarantee applies to deterministic selection replays only.
+
+---
+
+### 3. Results / findings
+{: id="coco-results"}
+
+<div align="center">
+  <img src="/images/vln/CoCo-tracks.webp" width="100%" alt="Figure 4. A supplies sparse corners, B adds a public map and directions, C supplies a precise path." loading="lazy" decoding="async" />
+<figcaption>Figure 4. A supplies sparse corners, B adds a public map and directions, C supplies a precise path.</figcaption>
+</div>
+
+**Scoring.** Visit checkpoints in order, finish within budget, avoid critical events and retain at least 70/100 safety points. Collisions, red-light violations and jaywalking disqualify an arrival. Speeding, failing to yield and splitting groups cost points.
+
+**Clock.** Section 4.4 synchronizes actors and signals at 20 Hz but pauses simulation during inference by default. Only optional real-time execution holds the previous command on late ticks. Mean compute of 69.69 ms exceeds a 50 ms tick. Default timeouts do not isolate inference delay or prove deadline compliance.
+
+| Table 3 | Routes | Safe SR | Progress | Contact | Timeout |
+|---|---:|---:|---:|---:|---:|
+| A | 235 | 34.89 | 58.54 | 19.15 | 31.06 |
+| B | 179 | 32.96 | 59.04 | 17.32 | 35.20 |
+| C | 86 | 31.40 | 66.48 | 13.95 | 41.86 |
+| Native | 131 | 5.34 | 26.94 | 51.91 | 36.64 |
+| Synthetic | 369 | 43.63 | 71.86 | 5.42 | 33.60 |
+| All | 500 | 33.60 | 60.09 | 17.60 | 34.40 |
+
+All but counts are percentages. Tracks and districts partition the same routes twice. C has highest progress, lowest contact and most timeouts. The tracks are not paired and cannot establish that precise guidance harms success. More than half the native runs have contact.
+
+Table 7 pairs the final and earlier controllers. Both solve 76, neither solves 301, only the new one solves 92 and only the old one solves 31. The final system solves 168 with a net gain of 61. The 31 regressions are on test routes, distinct from selection replays.
+
+<div align="center">
+  <img src="/images/vln/CoCo-revision.webp" width="100%" alt="Figure 10. Trace command changes separately from changes in arrival after revising the occluded-corner rule." loading="lazy" decoding="async" />
+<figcaption>Figure 10. Trace command changes separately from changes in arrival after revising the occluded-corner rule.</figcaption>
+</div>
+
+On the 32-skill reference library every proposal was rejected. Removing seven actor skills exposed a useful occluded-corner change. Instead of slowing at every static occlusion, require a tracked conflict. Changing the predicate alone raises validation utility from 68.903 to 83.253. The new speed formula adds only 0.001. These 32- and 25-skill libraries differ from the 34 deployed skills.
+
+On a reserve school route an early bicycle collision ends the run before further crowd exposure can accumulate. A lower exposure total can reflect earlier failure. Report survival, progress and incident location.
+
+ORCA and CoCo have similar collision rates of 18.4% and 17.6% in Table 2, yet signal and access violations are 42.6% and 8.4%. Avoiding a pedestrian does not show that the controller remembered the light. Keep the two diagnostics separate.
+
+In Table 2 learned goal policies follow sparse corners while other controllers receive their assigned track. Under sparse guidance on A, CoCo reaches 34.89% safe success versus FlowPilot at 9.36%. Keep these results distinct from all 500 routes.
+
+---
+
+### 4. Limitations
+{: id="coco-limitations"}
+
+On POIBench, CoCo gets entrance coordinates while ABot-N1 receives storefront names. The 96.3% versus 77.3% comparison confounds goal specification with planning. Use matched real-time replays to isolate latency.
+
+---
+
+## 15. GRONav (2026)
+{: id="gronav"}
+———Grounding Visual Evidence for Long-Range Language-Conditioned Navigation
+
+📄 **Paper**: [arXiv:2612.36646v1](https://arxiv.org/abs/2612.36646v1) · 🏛️ **ICLR 2027**
+
+### Takeaways
+{: id="gronav-overview"}
+
+Two similar bus stops differ in how to reach them. GRONav uses “turn left at the light, then continue to the stop” as a retrieval constraint. Three failures become distinguishable. Did the map retain the view, did retrieval select it, and can the controller reach it?
+
+---
+
+### 1. Background / problem
+{: id="gronav-background"}
+
+“Reach a bus stop” and “turn left after the light to reach the bus stop” may match the same visual category. Image similarity alone cannot establish which route from here leads to the pictured stop.
+
+A topological graph from prior traversals provides first-person nodes and connections. It cannot retrieve a street that was never observed. Check coverage before blaming language understanding.
+
+---
+
+### 2. Method / contributions
+{: id="gronav-method"}
+
+<div align="center">
+  <img src="/images/vln/GRONav-system.webp" width="100%" alt="Figure 2. A matches landmarks and motions on routes, B selects map frames, C predicts local motion toward an image." loading="lazy" decoding="async" />
+<figcaption>Figure 2. A matches landmarks and motions on routes, B selects map frames, C predicts local motion toward an image.</figcaption>
+</div>
+
+In operation, select frames during mapping, retrieve a node sequence when the instruction arrives, and control toward one image at a time. Each module has a different input and needs a different control experiment.
+
+**1. Change and information differ.** Flicker on a blank wall changes pixels without identifying a location. A sign beside a petrol station may barely change the image yet resolve a future query. SKS accepts either cue subject to minimum and maximum spacing.
+
+Compare the current frame to the last retained one using mean absolute intensity difference and structural dissimilarity. Equation (6) adapts the threshold to recent variation.
+
+$$e=\beta e_{photo}+(1-\beta)(1-\mathrm{SSIM}),\qquad e\geq\mu_t+\theta_t\sigma_t.$$
+
+A new junction stands out in a stable corridor. A fixed threshold could oversample moving shadows. Rolling statistics adapt to context but do not measure describable landmarks.
+
+SAM 2 supplies non-overlapping regions. Region $j$ has pixel share $p_j$. Include the residual background as $p_0$. Equation (7) becomes
+
+$$p_0=1-\sum_{j=1}^{m}p_j,\qquad H=-\frac{1}{m+1}\sum_{j=0}^{m}p_j\log p_j.$$
+
+With one foreground region and equal background, natural logs give about 0.347. At 1% foreground the score is about 0.028. More balanced coverage helps at fixed region count. The denominator varies too. A tiny but decisive sign can still receive little weight.
+
+<div align="center">
+  <img src="/images/vln/GRONav-compression.webp" width="100%" alt="Figure 11. Blue traces the dense graph and red the retained nodes. Inspect both sides of each bend." loading="lazy" decoding="async" />
+<figcaption>Figure 11. Blue traces the dense graph and red the retained nodes. Inspect both sides of each bend.</figcaption>
+</div>
+
+**2. Parse ordered retrieval requests.** Qwen3 pairs each landmark with preceding actions. Retrieve the light first, then seek a stop reached via a left turn. A bare request for a church supplies no turn constraint.
+
+CLIP scores the candidate view against its landmark. DPVO estimates relative poses from images on the graph path. Thresholding yaw changes gives a motion sequence. Equation (1) uses longest common subsequence to measure ordered agreement.
+
+$$R(v,d,a)=\mathrm{CLIP}(o_v,d)+\frac{\mathrm{LCS}(s(v),a)}{\max(\lvert s(v)\rvert,\lvert a\rvert)}.$$
+
+For forward, left, forward, an exact path scores 1. Replacing left by right matches only the two forward actions and scores 2/3. An extra forward move can preserve all three matches but raises the denominator to four. Extra actions are allowed at a cost.
+
+**3. Keep alternatives.** The most convincing light may lie at the wrong end of town. Retain the five highest cumulative scores per stage. For each reachable next candidate choose a predecessor after penalizing graph distance.
+
+$$Q_i(v)=\max_{u\in B_{i-1}}\left[Q_{i-1}(u)+R(v,d_i,a_i)-\alpha D(v,u)\right].$$
+
+Initialize at the current node with zero score and backtrack from the best final node. Actions constrain order and distance discourages implausible jumps. Beam pruning can still discard a correct early node.
+
+**4. Image-goal control.** DINOv2 encodes the current and target views. EfficientNet handles five prior observations. Gated attention predicts temporal distance and five local poses. Each includes planar position and heading cosine and sine, avoiding the angle discontinuity near 180°.
+
+The third waypoint becomes a velocity command capped at 1.5 m/s and 0.8 rad/s. Predicting five poses does not commit the controller to executing all five without another observation.
+
+<div align="center">
+  <img src="/images/vln/GRONav-attention.webp" width="100%" alt="Figure 4. Attention under alternative training recipes. Closed-loop ablations test whether the change helps control." loading="lazy" decoding="async" />
+<figcaption>Figure 4. Attention under alternative training recipes. Closed-loop ablations test whether the change helps control.</figcaption>
+</div>
+
+**5. Depth supervision.** A frozen DepthAnythingV2 teacher supplies pooled current-view features. An MLP projects the policy's current representation to matching dimensions. A KL loss aligns normalized features without requiring dense depth output at execution.
+
+$$L_{depth}=\mathbb E\left[D_{KL}\left(\mathrm{softmax}(f_{depth})\,\Vert\,\mathrm{softmax}(\mathrm{MLP}(f_c))\right)\right].$$
+
+$$L=L_{dist}+\lambda_1 L_{act}+\lambda_2 L_{depth}.$$
+
+Distance and waypoint terms use mean squared errors with coordinates normalized by platform speed. The appendix fixes the action weight at 0.01 and sweeps depth weight. Gates suppress redundant heads. Aligning history from another encoder as well hurts performance here.
+
+---
+
+### 3. Results / findings
+{: id="gronav-results"}
+
+**Retrieval.** Table 1 evaluates 24 tasks on dense maps spaced about 0.5 m apart in three CARLA towns. CLIP reaches 41.7%, CLIP with Qwen3 45.8% and GRONav 91.7%. Table 10 gives 58.3% with planning and distance alone and 84.7% with action matching alone. These scores precede motion.
+
+**Fixed goals.** Table 2 uses identical goal nodes from GRONav for all controllers. Twelve routes of 50–300 m run 15 times each. ViNT, EffoNAV and GRONav average 63.3%, 56.1% and 89.4% SR. Table 3 ablates the controller. PR measures progress.
+
+| Training | SR (%) | PR (%) |
+|---|---:|---:|
+| Baseline | 36.1 | 63.6 |
+| Gate | 56.4 | 71.9 |
+| Spatial alignment | 60.8 | 80.2 |
+| Dual alignment | 53.9 | 74.7 |
+| Full | 89.4 | 96.2 |
+
+**Compression.** Tables 4 and 5 separate retrieval accuracy from navigation SR with the same GRONav controller at comparable compression ratios.
+
+| Selection | Compression (%) | Retrieval (%) | Navigation SR (%) |
+|---|---:|---:|---:|
+| AKS | 67.9 | 75.0 | 67.2 |
+| ORB | 66.4 | 62.5 | 68.7 |
+| Uniform | 65.9 | 75.0 | 58.9 |
+| SKS | 68.0 | 83.3 | 80.0 |
+
+Uniform and AKS tie on retrieval but differ by 8.3 navigation points. Maps also need intermediate views. Removing semantics in Table 11 lowers mean retrieval to 73.6% but improves Town10 from 75.0% to 87.5%. Inspect towns individually.
+
+<div align="center">
+  <img src="/images/vln/GRONav-field.webp" width="100%" alt="Figure 6. Compare the chosen target and observation at the first deviation on a field route." loading="lazy" decoding="async" />
+<figcaption>Figure 6. Compare the chosen target and observation at the first deviation on a field route.</figcaption>
+</div>
+
+Table 6 repeats 12 hardware routes of 60–200 m three times. Indoor routes average 98.2 m with SR/PR of 66.7/82.6%. Outdoors the means are 132.4 m and 44.4/74.2%. Successes also enter mean progress, which cannot locate the failure.
+
+Appendix Table 13 calls the main model GRONav-v2 and tests DINOv3 with DepthAnything3. Under Table 2 conditions SR rises from 89.4% to 93.9% and progress from 96.2% to 98.3%. Both components changed, so the gain cannot isolate the new depth teacher.
+
+---
+
+### 4. Limitations
+{: id="gronav-limitations"}
+
+Routes are few and outdoor routes average 34.2 m longer. For repeated landmarks log retrieval rank, pruning stage and first control deviation separately.
+
+---
+
 # Related work and further reading
 {: id="outdoor-related-readings"}
 
@@ -1384,3 +1634,5 @@ This collection focuses primarily on outdoor ground robots and includes STEMFly 
 11. **STEMFly** (2026). *STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory*. arXiv: [2612.11683](https://arxiv.org/abs/2612.11683).
 12. **WorldVLN** (2026). Autoregressive World Action model for Aerial Vision-Language Navigation. arXiv: [2605.15964](https://arxiv.org/abs/2605.15964)
 13. **RAC-Nav** (2026). Mengyang Li et al. *RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments*. [arXiv:2612.28726v1](https://arxiv.org/abs/2612.28726v1)
+14. **CoCo** (2026). Alan Liang et al. *Code of Conduct: Code-Only Policies for Embodied Urban Navigation*. [arXiv:2612.38342v1](https://arxiv.org/abs/2612.38342v1)
+15. **GRONav** (2026). Yufei Zhang et al. *Grounding Visual Evidence for Long-Range Language-Conditioned Navigation*. [arXiv:2612.36646v1](https://arxiv.org/abs/2612.36646v1)

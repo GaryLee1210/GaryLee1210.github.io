@@ -5,22 +5,22 @@ translation_id: agentic-navigation-papers
 permalink: /en/Agentic-Navigation-Papers/
 source_path: _posts/research/2026-11-07-VLN-Papers-AgenticNav.md
 source_url: /Agentic-Navigation-Papers/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-27
+translation_updated: 2026-12-27
 title: "VLN Papers: Agentic Navigation"
-date: 2026-12-21
+date: 2026-12-27
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "31 readings on tool use, active interaction, spatial memory, and continuing navigation."
+excerpt: "34 readings on tool use, active interaction, spatial memory, and continuing navigation."
 ---
 
 
 
-> This collection covers 31 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
+> This collection covers 34 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
 >
 > Papers are grouped by research focus. Agent systems evaluated on goal navigation, such as SuperNav, NavHarness, and EvoLife, are read here. See [Goal Navigation](/en/VLN-Papers-Extended/) for goal-navigation methods and leaderboards, and [Instruction Following](/en/VLN-Papers/) for instruction-following methods and results. Results that papers here report on standard benchmarks appear in those leaderboards, and all leaderboards are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/).
 
@@ -30,6 +30,8 @@ excerpt: "31 readings on tool use, active interaction, spatial memory, and conti
 {: id="agentic-navigation-readings"}
 
 **Further reading** <span id="harness-robotic-os"></span>[Harness Robotic OS](/en/Embodied-Agent-Papers/#harness-robotic-os) · <span id="navharness"></span>[NavHarness](/en/Embodied-Agent-Papers/#navharness) · <span id="odyssey"></span>[ODYSSEY](/en/Embodied-Agent-Papers/#odyssey)
+
+**Three approaches to tool use.** [RING-Nav](https://arxiv.org/abs/2612.34244v1) retrieves outcomes of past tool calls. [WorldWalker](https://arxiv.org/abs/2612.30215v1) trains a general agent with closed-loop reinforcement learning. [OpenXNav](#openxnav) queries maps asynchronously while walking. [Survey section 3.6](/en/VLN-Survey/#survey-agent) compares training and deployment conditions.
 
 ## 1. PanoNav (2025)
 {: id="panonav"}
@@ -4058,6 +4060,377 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
 
 ---
 
+## 32. Etak (2026)
+{: id="etak"}
+———Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness
+
+📄 **Paper**: [arXiv:2612.30218v2](https://arxiv.org/abs/2612.30218v2) · [Code](https://github.com/I-ESC/Etak)
+
+### Takeaways
+{: id="精华-59"}
+
+Two trips link a bedroom to a kitchen and a kitchen to a lounge. Are the kitchens identical? Does a view through a door prove a usable connection? Etak keeps the frames, regional relations and outcomes so later trips can test earlier guesses.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-58"}
+
+A request about a dying phone may depend on a cable seen during a search for glasses. A note about glasses leaves the cable out. Replaying all previous videos floods the current decision with repeated views.
+
+Even a correct plan can leave the executor circling a table. A final check alone may discover too late that the robot never entered the room. The paper separates evidence retrieval from execution monitoring.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-56"}
+
+<div align="center">
+  <img src="/images/vln/Etak-system.webp" width="100%" alt="Figure 2. The task loop reads and acts above. Executed routes update the regional graph below." loading="lazy" decoding="async" />
+<figcaption>Figure 2. The task loop reads and acts above. Executed routes update the regional graph below.</figcaption>
+</div>
+
+**Roles.** Evolving associative memory (EAM) persists across tasks. The reasoner owns the request, the executor handles one local goal and verification informs both retries and graph revision. Gemini 4 Carbon reasons and verifies, LightNav-0 executes and WeMM-Embedding scores similarity. These models are used without fine-tuning.
+
+<div align="center">
+  <img src="/images/vln/Etak-graph.webp" width="100%" alt="Figure 3. Nodes index frames and descriptions. Solid edges were traversed. Dashed edges were inferred." loading="lazy" decoding="async" />
+<figcaption>Figure 3. Nodes index frames and descriptions. Solid edges were traversed. Dashed edges were inferred.</figcaption>
+</div>
+
+**1. Segment routes.** Two trips may share only a foyer. Cut after a net turn of 60° with at least six forward steps or after twelve forward steps. Opposing 30° rotations cancel. Long corridors still split.
+
+Motion suggests boundaries. A VLM extracts regional evidence. A corridor view into a bedroom must distinguish the occupied region from the observed one, otherwise sight lines would become fictitious traversals.
+
+**2. Match regions.** Compare visual, description and object evidence. Normalize each similarity by its own threshold before taking the maximum, as in section 4.2.
+
+$$S(E,E')=\max\left(\frac{s_{img}}{\theta_{img}},\frac{s_{desc}}{\theta_{desc}},\frac{s_{obj}}{\theta_{obj}}\right).$$
+
+For illustrative ratios 0.72, 0.94 and 1.12 the score is 1.12. One strong cue can nominate a kitchen seen in reverse. Identical apartment furniture can also fool this test. Cross-trajectory merges require a VLM check against both sets of frames.
+
+Initial construction merges adjacent fragments first and then compares trips. Incremental additions require a top score over one and a margin of 0.1 plus confirmation. Scores 1.12 and 1.08 differ by only 0.04. A temporary duplicate is preferable to joining unrelated routes.
+
+**3. Visibility, traversal and current accessibility.** Consecutive occupied regions yield a traversed edge. A kitchen visible from the lounge may match a nearby node. Frame confirmation gives an inferred edge. A planned shortcut retains this distinction.
+
+<div align="center">
+  <img src="/images/vln/Etak-evolution.webp" width="100%" alt="Figure 5. Add nodes, confirm edges, correct connections or store a lesson about execution." loading="lazy" decoding="async" />
+<figcaption>Figure 5. Add nodes, confirm edges, correct connections or store a lesson about execution.</figcaption>
+</div>
+
+**What should a failed trip change?** Glass can invalidate an inferred passage. Two merged bedrooms can be split after reviewing frames and recording a painting above one bed. A recurring execution problem calls for a lesson without deleting a valid path. New observations can update a description while old frames remain available.
+
+Extension, confirmation and correction operate on new evidence after a task. Idle consolidation reconciles duplicates and missing links. The external record changes without updating model weights.
+
+**4. Decision loop.** Four 90° views accompany the graph text and lessons. The reasoner chooses among four actions and sees the result before the next choice.
+
+| Tool | Question |
+|---|---|
+| `read_memory` | Was a cable on this table on an earlier trip? |
+| `read_history` | Which table have we checked on this trip? |
+| `navigate_to` | Which view contains a reachable landmark? |
+| `verify` | Does the evidence satisfy the original request? |
+
+For movement the reasoner selects a view and names a landmark in one sentence. The harness faces that way before handing off “go to the nightstand beside the white lamp.” It omits counts and distances. The executor resets between moves while the reasoner retains pending goals.
+
+<div align="center">
+  <img src="/images/vln/Etak-checks.webp" width="100%" alt="Figure 7. Action checks run each step. Progress checks can run early. Only the task verifier can finish the request." loading="lazy" decoding="async" />
+<figcaption>Figure 7. Action checks run each step. Progress checks can run early. Only the task verifier can finish the request.</figcaption>
+</div>
+
+**5. Three checks.** Action rules detect oscillation cheaply. Smooth motion into the wrong bedroom requires a progress check at intervals of at most 16 steps or on an anomaly. At the nightstand a headphone cable still fails the original request. The task verifier reports missing evidence.
+
+**6. Context cost.** Recent moves retain panoramas and keyframes. Older ones become log entries and eventually summaries. Stable prefixes allow key–value reuse. Compressing the active prompt leaves indexed source frames retrievable.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-57"}
+
+**Protocol.** MMI-Nav selects 465 instances across 31 scenes. Images specify an instance, text describes it and human requests may imply it. Stop within a geodesic distance of less than 0.5 m of a target viewpoint. Category search uses 300 cleaned HM3D-OVON unseen tasks at 0.25 m.
+
+| Figures 9–10 | SR | SPL |
+|---|---:|---:|
+| MMI-Nav image | 93.4 | 63.8 |
+| MMI-Nav text | 87.5 | 57.8 |
+| MMI-Nav human | 87.6 | 60.2 |
+| HM3D-OVON | 82.7 | 50.8 |
+
+<div align="center">
+  <img src="/images/vln/Etak-memory.webp" width="100%" alt="Figure 12. Remove cross-task memory while retaining the harness. Compare changes within each reasoner." loading="lazy" decoding="async" />
+<figcaption>Figure 12. Remove cross-task memory while retaining the harness. Compare changes within each reasoner.</figcaption>
+</div>
+
+Removing EAM costs Gemini 4 Carbon 7.4–8.2 success points across MMI-Nav tasks and Qwen3.8-Max 10.5–14.6. Comparing only full systems confounds reasoning, experience and execution.
+
+Table 1 holds the executor fixed across 450 MMI-Nav tasks, 150 per type. Each cell goes from task-only to hierarchical verification.
+
+| Executor | SR | SPL | Steps | Path (m) |
+|---|---:|---:|---:|---:|
+| LightNav-0 | 85.6 → 86.9 | 51.0 → 58.9 | 117.9 → 91.6 | 12.93 → 9.94 |
+| Uni-NaVid | 59.6 → 84.4 | 25.7 → 47.6 | 223.0 → 112.5 | 16.33 → 12.98 |
+
+LightNav-0 gains only 1.3 success points but saves nearly 3 m. Uni-NaVid gains 24.8 points and nearly halves its steps. For one executor the main benefit is efficiency. For the other it is recovery.
+
+**Different MMI-Nav denominators.** Table 1 pools 450 tasks, 150 per instruction type. The main result separates types. Subtracting pooled 86.9% from 87.6% on human requests would confound task mix with verification. Compare within a matched executor and sample.
+
+**Preparation cost.** Table 2 reports 2.45 minutes per scene versus 2.73 for BSC-Nav and 2.74 for EvoMemNav. These are preparation costs, not action latency. Repeated use can amortize a cost that may dominate a one-off visit.
+
+**Proposed test.** Visit similar kitchens from different directions and block one passage. Record the match margin, frame lookups, first task that removes the wrong edge and preservation of unaffected routes. This distinguishes incidental detours from actual memory revision.
+
+**Why stop a local move early?** Without progress checks, a strong executor may overshoot a subgoal. The reasoner receives a view beyond it and may need a corrective move. Without both checks, over half of Uni-NaVid moves exhaust their step allowance. Log subgoal termination separately from final completion.
+
+Table 2 times memory construction on the same trajectories across ten scenes on one RTX 4090. Several baselines run detection or segmentation and 3D fusion frame by frame. Etak segments by action before extraction. Initial exploration time is outside this comparison.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-57"}
+
+Report prior experience, construction cost and verification budget. The 300-task subset is not the full benchmark. Check the [dataset](https://huggingface.co/datasets/iesc/MMI-Nav) version and availability, and test recovery from false merges.
+
+---
+
+## 33. SCOPE (2026)
+{: id="scope"}
+———Situating Memory for Embodied Navigation
+
+📄 **Paper**: [arXiv:2612.37020v1](https://arxiv.org/abs/2612.37020v1) · 🏛️ **ICLR 2027**
+
+### Takeaways
+{: id="精华-60"}
+
+At decision 20 the robot knows it is in the hall, the microwave is in the kitchen and the rooms connect. It then takes the widest opening behind it and returns to the bedroom. SCOPE separates a wrong place belief from a wrong doorway and restarts at the error to test which missing fact changes the outcome.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-59"}
+
+<div align="center">
+  <img src="/images/vln/SCOPE-door.webp" width="100%" alt="Figure 1. In the microwave example, hide the route and try to identify the entrance just used from room relations alone." loading="lazy" decoding="async" />
+<figcaption>Figure 1. In the microwave example, hide the route and try to identify the entrance just used from room relations alone.</figcaption>
+</div>
+
+A map names rooms. After turning, the robot sees openings. Correct adjacency does not label pixels. A precise controller can execute a wrong choice perfectly.
+
+A return trip could reflect a wrong current room, a wrong goal, a mismatched entrance or a blocked controller. Final success alone cannot tell us which intervention to build.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-57"}
+
+<div align="center">
+  <img src="/images/vln/SCOPE-protocol.webp" width="100%" alt="Figure 2. Hold the policy and executor fixed while varying prior scene knowledge and episode history." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Hold the policy and executor fixed while varying prior scene knowledge and episode history.</figcaption>
+</div>
+
+The 128 tasks in 64 HM3D scenes cover object and region navigation, attribute and spatial disambiguation, search and collection, and multi-goal or return trips. Naming the starting room and recognizing it from the opposite direction are particularly different skills.
+
+The policy sees four egocentric RGB views. It names a visible local target or claims completion. A grounder maps the description into the image and a fixed executor uses RGB-D and a navigation mesh. GPT-5.6 Terra handles policy and grounding in the primary study. Cross-policy tests replace only the former.
+
+Scene memory can tell the agent a hall adjoins a bedroom. Episode memory says it just left that bedroom and turned. Only the former persists across starting points. Compare image, text and structured representations before replacing uncertain scene descriptions with ground truth.
+
+Ground-truth scene knowledge is a diagnostic control. A correct list of regions and links does not identify the current orientation or annotate exits. Those cues are separate interventions.
+
+**Trace evidence to a decision.** Six questions separate the stages in the kitchen example.
+
+| Stage | Question |
+|---|---|
+| Current localization | Does it know it is in the hall? |
+| Goal localization | Does it know which room holds the microwave? |
+| Egocentric correspondence | Which opening leads to the kitchen? |
+| Grounding | Is the pixel on the chosen door? |
+| Execution | Did the controller reach that position? |
+| Claim | Was completion reported correctly? |
+
+The original GT_JOINT evaluation completes 93 of 128 tasks. Among 35 failures, 24 involve the first three stages and 12 concern correspondence alone. Decision logs and independent scene evidence identify a checkpoint for each intervention. Classification alone cannot tell whether a correction rescues the task.
+
+<div align="center">
+  <img src="/images/vln/SCOPE-diagnosis.webp" width="100%" alt="Figure 4. Checkpoint interventions in the middle and fresh starts on the right answer different questions." loading="lazy" decoding="async" />
+<figcaption>Figure 4. Checkpoint interventions in the middle and fresh starts on the right answer different questions.</figcaption>
+</div>
+
+Replay with the same history and remaining budget. Retry unaided, insert a matched description without the decisive fact, or supply one verified distinction through the same channel. The original policy finishes the task. The sham controls for an extra opportunity to reconsider.
+
+**Experience Skeleton Memory.** Keep the same ground-truth scene knowledge and compress the executed route into nodes and edges. Attach observations, place judgments, reasons and actions to the decision position. Revisits can carry separate judgments.
+
+<div align="center">
+  <img src="/images/vln/SCOPE-revise.webp" width="100%" alt="Figure 5. Evidence at decision 7 revises decisions 4 and 5. Nodes persist while region membership changes." loading="lazy" decoding="async" />
+<figcaption>Figure 5. Evidence at decision 7 revises decisions 4 and 5. Nodes persist while region membership changes.</figcaption>
+</div>
+
+N003 initially belongs to the corridor. Later evidence identifies a private office. Relabelling the earlier decisions regroups connected nodes with the same place label, separating N003 without replacing the observations or path. An immutable corridor claim would contaminate later routes.
+
+Pose, calibration and depth project visited positions, visible segments and route continuations into four current views. The policy reads marks and history without camera matrices. After a turn the opening behind the robot may now be ahead on the right, but the trace stays tied to the physical route.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-58"}
+
+**Does more structure help?** Table 1 counts valid claims for SR, spatial satisfaction for OSR and path efficiency for SPL. These rows use Terra.
+
+| Condition | Completed | SR (%) | OSR (%) | SPL |
+|---|---:|---:|---:|---:|
+| M0 none | 54/128 | 42.19 | 46.88 | 0.2640 |
+| M1 episode images | 65/128 | 50.78 | 53.91 | 0.3231 |
+| M4 scene photos (16) | 66/128 | 51.56 | 57.03 | 0.4040 |
+| M5 scene text | 84/128 | 65.63 | 69.53 | 0.5181 |
+| M6 structured scene | 80/128 | 62.50 | 63.28 | 0.4514 |
+| M7 both structured | 81/128 | 63.28 | 65.63 | 0.4633 |
+
+M5 summarizes up to 160 views against 16 for M4, confounding modality with coverage. M7 adds one completion over M6. The paired 95% interval spans −6.25 to +8.59 points.
+
+Retry and sham each complete 5/35. Targeted correction completes 15/35 including all five sham successes. Twenty still fail. The next junction demands another correspondence judgment.
+
+Table 3 adds exit cues at every decision to the scene graph and current room. Across two runs of 128 tasks, completions rise from 199/256 to 218/256. On the 82 tasks completed in all four runs, SPL rises from 0.801 to 0.871. The latter holds the task set fixed.
+
+Table 5 reports 110/128 versus 93/128 initially, then 105/128 versus 90/128 after freezing the design. Terra improves from 40/64 to 48/64 in 32 new scenes. GT_JOINT lacks pose. Against a Mem2Ego reimplementation with matching geometry, localization or correspondence errors drop from 29 to 13.
+
+<div align="center">
+  <img src="/images/vln/SCOPE-robot.webp" width="100%" alt="Figure 7. Both runs reach the pantry. The baseline enters office 3 on return while ESM finds the original office 4." loading="lazy" decoding="async" />
+<figcaption>Figure 7. Both runs reach the pantry. The baseline enters office 3 on return while ESM finds the original office 4.</figcaption>
+</div>
+
+Among 24 localization or correspondence errors, targeted and sham cues rescue nine and two. Among the 12 correspondence cases alone they rescue three and one. A fact for one junction need not transfer to the next.
+
+With full spatial cues in Table 4, Luna rises from 58.98% to 77.73%, Terra from 77.73% to 91.41% and Sol from 91.02% to 94.53%. Sol starts closer to the ceiling. To separate baseline performance from the ability to use cues, collect junctions where all three policies failed and compare how often each corrects its choice given the same exit cue.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-58"}
+
+Hardware results are 12/20 versus 8/20 for structured episode memory. Test across buildings and drift levels. Ground-truth exits diagnose potential gains, but deployment still needs reliable correspondences without annotations.
+
+---
+
+## 34. OpenXNav (2026)
+{: id="openxnav"}
+———OpenXNav: A Generalist Physical Agent for Any Open-World Navigation
+
+📄 **Paper**: [arXiv:2612.39195v1](https://arxiv.org/abs/2612.39195v1) · [Code](https://github.com/ZYT-AIM/OpenXNav)
+
+### Takeaways
+{: id="精华-61"}
+
+The entrance is in sight across the road. The robot turns away to find a crossing it passed earlier. OpenXNav lets one model decide what information is missing, whether to consult a map or move, and which visible patch of ground to approach. A crucial detail makes this work in motion. The system keeps **the frame and pose from which the model chose the goal**.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-60"}
+
+**Approaching a sign is an information query.** Outside a station, a map can provide walking directions to a building. Inside, GPS may confuse floors and a temporary barrier may be missing from the map. Moving closer to read a directory can answer a question left open by digital tools, at the cost of real travel and sometimes a detour.
+
+Two interface problems follow. Finding a building can turn into finding an entrance, reading a floor number and taking a lift, in an order that is hard to anticipate. Also, the platform may turn during inference. If the model saw an exit on the left two seconds ago, which frame defines left when its reply arrives?
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-58"}
+
+<div align="center">
+  <img src="/images/vln/OpenXNav-system.webp" width="100%" alt="Figure 1. Panoramas and poses enter the model, tools carry its decisions, and the controller can keep tracking the previous goal." loading="lazy" decoding="async" />
+<figcaption>Figure 1. Panoramas and poses enter the model, tools carry its decisions, and the controller can keep tracking the previous goal.</figcaption>
+</div>
+
+**Who decides what?** The foundation model gets the request, interaction history and latest observation. It can look up a place, open a map or select a point in a perspective view. The fast system recovers a local 3D goal and plans over traversable terrain. The goal carries its provenance. New observations let the planner update the path around obstacles.
+
+**1. Separate the requested target from visited places.** A request may include a photograph. The system keeps it distinct from on-board observations. A daytime storefront supplied by the user describes the target and provides no evidence that the robot has already passed it.
+
+A single Insta360 X5 panorama yields four 90° perspective views, numbered 0–3 for front, right, back and left. All share a timestamp. Interpolated odometry attaches a position in metres and heading in radians. History can now identify both the frame containing the crossing and the side of the path on which it appeared.
+
+**2. Resolve the place, then approach it.** A text query returns candidate points of interest. Map Search shows the chosen destination, current position and pedestrian route from above. GPS error was about 5 m, enough to confuse adjacent doors. Use the map for street direction and visual evidence for the final entrance. The model decides whether a query is useful, including after entering a building.
+
+<div align="center">
+  <img src="/images/vln/OpenXNav-field.webp" width="100%" alt="Figure 2. Compare decisions based on current signs with those requiring the original reference across different trips." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Compare decisions based on current signs with those requiring the original reference across different trips.</figcaption>
+</div>
+
+**Read the request before looking at the route in Figure 2.** On the 657 m journey to the east gate of Shanghai Jiao Tong University, the user specified metro exit 7. That exit is the destination on station signs but an intermediate constraint for the user. The robot followed overhead signs, located an escalator, then continued above ground without further directions. A completion check tied only to the current waypoint would stop too soon.
+
+On a separate trip from an underground car park to the Student Center plaza, the user named only the destination. Sparse signs led the robot to a lift. Both trips change floors. One tests compliance with a specified intermediate constraint, the other discovery of an intermediate goal.
+
+**A replication diagnostic.** Log pending constraints, the four views, tool returns, the pose behind the pixel command and the achieved position. For a wrong entrance, inspect selection first. If the pixel is right but projection hits glass, check sensing and geometry. If the 3D goal is correct, inspect replanning around pedestrians. This is a proposed audit.
+
+**3. From pixel to reachable location.** In `Move(i,u,v)`, the index selects a view and the coordinates are normalized from the top left. For instance, `Move(1,0.5,0.75)` selects a point below centre in the right view at capture time. That pixel has no range. Infinitely many points lie on the same ray.
+
+For image width and height $W,H$, equations (4) and (5) convert a homogeneous pixel $q$ to a ray.
+
+$$q=((W-1)u,(H-1)v,1)^\top,\qquad r(\lambda)=c_i(t)+\lambda R_i(t)K_i^{-1}q,\quad \lambda>0.$$
+
+Inverting $K_i$ recovers the camera direction. The capture rotation $R_i(t)$ maps it into odometry coordinates and the ray starts at the old camera centre $c_i(t)$. Ray tracing through a Livox Mid-360 occupancy map supplies metric position. SCAN-Planner checks traversability and updates a local path as geometry arrives. The model chooses a patch of ground while sensors supply range.
+
+**4. Keep two clocks.** A request ID retrieves the corresponding frame. If the robot turns 90° while waiting for a goal at a door on its right, using the new orientation would rotate the ray by 90°. Locate the door with the capture pose and plan from the current pose. A new command can replace the active goal. Arriving before a reply still causes a wait.
+
+This handles stale coordinates. If the door closes during inference, the coordinates can be perfect while passage becomes impossible. In replication, separate synchronization errors from failures to replan or replace a goal after the scene changes.
+
+**5. Bound long-run latency.** A threshold below the context limit starts compression on a snapshot. Decisions continue in the foreground. Suppose a snapshot ends at turn 100 and compression finishes at turn 106. Combine the summary through turn 100 with raw turns 101–106. Replacing everything would lose the newest exit and map response. These turn numbers illustrate the merge.
+
+**Deployment.** Elevator-LIO localizes the wheeled quadruped across floors. A Jetson Orin NX coordinates sensing, model calls, tools and planning. Section 4.5 lists GPT-6.1 Terra, GPT-6.2 sol and GPT-6.3 Astra via Codex with low reasoning effort and typical delays of 2–5 s. Replication requires fixing the model and request configuration. The paper studies orchestration of existing models and supplies no new end-to-end navigation loss.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-59"}
+
+<div align="center">
+  <img src="/images/vln/OpenXNav-delivery.webp" width="100%" alt="Figure 3. On the 1.723 km delivery, the robot returns to an earlier crossing even though the entrance is visible." loading="lazy" decoding="async" />
+<figcaption>Figure 3. On the 1.723 km delivery, the robot returns to an earlier crossing even though the entrance is visible.</figcaption>
+</div>
+
+**Field evidence.** Section 2.1 covers 16 trips totalling 5.270 km. None required motion takeover. Three involved help with lifts, gates or loading food. The single-instruction delivery required gate access and loading. Returning to Building 17 was specified. Returning to the crossing was a decision made en route. Both resemble detours on a trace but test different abilities.
+
+<div align="center">
+  <img src="/images/vln/OpenXNav-ablation.webp" width="100%" alt="Figure 4. Panel B varies history, E and F vary interfaces, and G–I track waiting and context cost." loading="lazy" decoding="async" />
+<figcaption>Figure 4. Panel B varies history, E and F vary interfaces, and G–I track waiting and context cost.</figcaption>
+</div>
+
+**What is worth remembering?** In 38 paired simulations the agent must reach five targets in sequence. Reaching the fifth requires completing the earlier four, so repeated exploration early on can affect the whole chain.
+
+| History | SR5 |
+|---|---:|
+| Sliding window | 71.1% |
+| No historical images | 73.7% |
+| No historical poses | 86.8% |
+| Full history | 89.5% |
+
+Panel A illustrates why raw views matter. The sliding window covers 204.4 m in ten minutes for two goals. With history, the robot follows the central corridor to the flowers, laptop and air conditioner, finishing all five in 69 m and 4 min 12 s. An irrelevant detail on the first pass may be a later goal. These distances describe one example.
+
+**Action choice and task decomposition are separate experiments.** OpenNav-100 compares repeated discrete commands, goals in a bird's-eye frame and targets selected in the image. Panel E isolates this interface choice.
+
+| Action interface | SR | SPL |
+|---|---:|---:|
+| Discrete | 59% | 53.23% |
+| Bird's-eye goal | 77% | 67.40% |
+| Pixel goal | 91% | 77.69% |
+
+Panel F gives LightNav-0 verbal subtasks without joint training. SR drops from 59% on the original instruction to 57% on subtasks, with SPL falling from 55.72% to 50.18%. The two panels contain different systems at 59% SR. Shorter instructions can lose evidence about which door was intended.
+
+**Where does the time go?** Holding model, history and controller fixed over the same 100 routes reduces median cumulative waiting from 5.92 s to zero. Three routes still show brief waits. Average duration falls from 42.88 to 32.27 s, about 24.7% shorter. Motion overlaps inference.
+
+Across 350 decisions, uncompressed input grows from 1,087 to 185,167 tokens. Mean latency over the first and last 25 decisions rises from 1.74 to 6.01 s. Six context switches cap the compressed run at 33,924 tokens, with block means of 2.16–3.30 s. Measure both idle time and the cost of individual calls over a long journey.
+
+**One journey starts zero metres from its destination.** The user asks for exactly one circuit of a junction using marked crossings. A point-goal controller could stop immediately. Completion depends on which crossings were visited, their order and the completed loop. Similar first and last views demand different decisions because the intervening history differs.
+
+Another task supplies four daytime photographs to follow at night. The entrance, right turn, alley and final building form an ordered route. Retrieving the last building alone cannot demonstrate adherence to the requested path.
+
+A useful replication keeps endpoints fixed and varies required intermediate stops. Compare queries and goals, logging the first confirmation of each constraint. Endpoint error alone cannot reveal whether the route changed.
+
+**Why a five-interaction window?** In the Habitat-GS example both settings find the refrigerator and bathtub. Later, clear views of the bathtub can remain after a useful corridor disappears from the last five interactions. The cost of discarding evidence appears only when a later goal needs it.
+
+Panel B removes historical images to measure search performance. Panel I compresses history to track cost. To learn whether a summarized intersection remains recognizable on return, measure latency and revisit recall on the same routes.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-59"}
+
+The 16 journeys demonstrate feasibility under selected routes, assistance and model settings. Dividing 13 by 16 cannot estimate independent success on random routes. The latency experiment leaves an important recall test open. Can the agent recover a landmark seen just once before compression?
+
+---
+
 # References
 {: id="navigation-references"}
 
@@ -4095,6 +4468,9 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
 29. **TERN** (2026). Yuhan Xiao et al. *TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation*. [arXiv:2612.18284v2](https://arxiv.org/abs/2612.18284v2)
 30. **ATHENA** (2026). Zeyuan Yang et al. *ATHENA: A Task-agnostic Harness for Embodied Navigation Agents*. [arXiv:2612.27944v1](https://arxiv.org/abs/2612.27944v1)
 31. **Nav-RUA** (2026). Lei Zhang *Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks*. [arXiv:2612.20497v1](https://arxiv.org/abs/2612.20497v1)
+32. **Etak** (2026). Yuxuan Yan et al. *Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness*. [arXiv:2612.30218v2](https://arxiv.org/abs/2612.30218v2)
+33. **SCOPE** (2026). Zhaocheng Li et al. *Situating Memory for Embodied Navigation*. [arXiv:2612.37020v1](https://arxiv.org/abs/2612.37020v1)
+34. **OpenXNav** (2026). Han Zheng et al. *OpenXNav: A Generalist Physical Agent for Any Open-World Navigation*. [arXiv:2612.39195v1](https://arxiv.org/abs/2612.39195v1)
 
 <script>
 (function () {
@@ -4130,6 +4506,9 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
     { m: "TERN", t: ['Agentic', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
     { m: "ATHENA", t: ['Agentic', 'BEV', 'Zero-shot', 'Real-robot deployment'] },
     { m: "Nav-RUA", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments'] },
+    { m: "Etak", t: ['Agentic', 'Topological maps', 'Continuous environments'] },
+    { m: "SCOPE", t: ['Agentic', 'Real-robot deployment'] },
+    { m: "OpenXNav", t: ['Agentic', 'Dual systems', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
   ];
 
 
@@ -4146,6 +4525,8 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Real-robot deployment', 'Datasets', 'Continuous environments'] },
+    { n: "14. CoCo (2026)", a: "coco", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Continuous environments'] },
+    { n: "15. GRONav (2026)", a: "gronav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Topological maps', 'Real-robot deployment'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Discrete environments', 'Datasets'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Foundational work'] },
     { n: "3. DUET (2022)", a: "duet", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'End-to-end', 'Discrete environments'] },
@@ -4200,6 +4581,8 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
     { n: "52. FantasyVLN (2026)", a: "fantasyvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
     { n: "53. LookStep (2026)", a: "lookstep", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
     { n: "54. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'CoT'] },
+    { n: "55. Canvas-VLN (2026)", a: "canvas-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments'] },
+    { n: "56. NaviWAM (2026)", a: "naviwam", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments', 'World models', 'Data augmentation'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Zero-shot', 'Real-robot deployment'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Zero-shot', 'Real-robot deployment'] },

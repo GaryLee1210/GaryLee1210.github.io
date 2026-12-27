@@ -10,6 +10,41 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: Agentic-Navigation-Papers
+  date: "2026-12-27"
+  zh: OpenXNav 精读移入本篇，拆解异步选点与地图查询。Etak 和 SCOPE 补充跨任务记忆与走错门的诊断实验
+  en: "OpenXNav moves here with a closer look at asynchronous goals and maps. Etak and SCOPE explore memory across trips and wrong-door errors"
+
+- slug: VLN-Papers
+  date: "2026-12-27"
+  zh: 重写 Canvas-VLN 和 NaviWAM 精读，拆开选帧、轨迹标注和无航点视频监督的贡献
+  en: "Expanded Canvas-VLN and NaviWAM readings isolate frame selection, path overlays and video supervision without waypoints"
+
+- slug: VLN-Papers-Outdoor
+  date: "2026-12-27"
+  zh: 重写 CoCo 和 GRONav 精读，区分城市通行规则、地标检索与底层控制各自的失败原因
+  en: "Expanded CoCo and GRONav readings trace failures to street rules, landmark retrieval and local control"
+
+- slug: RUA-Survey
+  date: "2026-12-26"
+  zh: 新增机器人何时该遗忘的精读。牛奶盒已经滑落，机器人为什么还把空夹爪送向篮子？
+  en: "When should a robot forget? A new reading explains why a robot carries an empty gripper to the basket after the carton slips"
+
+- slug: VLN-Papers
+  date: "2026-12-26"
+  zh: 新增 Canvas-VLN 和 NaviWAM 精读，拆解历史关键帧选择和无航点视频训练各自带来的导航收益
+  en: "New readings on Canvas-VLN and NaviWAM examine how much navigation improves with selected keyframes and training videos without waypoints"
+
+- slug: Agentic-Navigation-Papers
+  date: "2026-12-26"
+  zh: 新增 Etak 和 SCOPE 精读，看看机器人怎样拼接两段旧路线，以及知道房间位置后为什么还会走错门
+  en: "Etak connects routes learned on separate trips. SCOPE investigates why a robot can know the room layout and still choose the wrong door"
+
+- slug: VLN-Papers-Outdoor
+  date: "2026-12-26"
+  zh: 新增 OpenXNav、CoCo 和 GRONav 精读，分别看真机出行需要哪些人工协助、城市交通中的安全到达率和长路线上的导航进度
+  en: "New readings on OpenXNav, CoCo and GRONav cover human assistance on real trips, safe arrival in traffic and progress on long routes"
+
 - slug: RUA-Survey
   date: "2026-12-25"
   zh: 新增 Datum 精读：用仿真脚本写示范，4B 模型只做监督微调就在 LIBERO 上追平 PEAR-27B，并对比两条路线的成本与适用范围

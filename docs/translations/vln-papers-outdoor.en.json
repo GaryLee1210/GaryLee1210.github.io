@@ -1,12 +1,12 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-Outdoor.md",
   "translation": "_translations/en/research/VLN-Papers-Outdoor.md",
-  "reviewed_on": "2026-12-21",
-  "source_revision_date": "2026-12-21",
+  "reviewed_on": "2026-12-27",
+  "source_revision_date": "2026-12-27",
   "sections": {
-    "metadata": "2035d6079465a10cf29ad128eee67fb342cf8627a1cc8e0206ceaadfdc4c3beb",
-    "introduction": "49694b261d5afcbbd02e9537489c80a6b5480a7088ead24d8e1bc6165ee74a55",
-    "户外导航评测记录": "eeaefd4dbe5b797186462b5e202c1a2880a33a2e3b222256476ae58a9d513202",
+    "metadata": "8b6d468553a10f679f04cc8119afdf5ecfabd3ec1e403fa1dcb4a43779aa4b67",
+    "introduction": "4cc995d65f3a5e3d64749b7a8cbf9809ed628e6dffc44cc3391f7bea7c83fc91",
+    "户外导航评测记录": "ad7fe14b1a8136668938df6e480561bf2631c299b7fd66f236604009b243666b",
     "户外导航论文精读": "321bfe9855fb9299ed1512bbce15ce15e0544ccb34f0f87eadd04a531200a84f",
     "paper:waytrace / 1. WayTrace (2026)": "3634ca214ea2bc4ee557c4a28f7ce91006f590bb62051b06fab65865b01f1482",
     "paper:waytrace / 精华": "414d8b8d6edd05a74da74ff5f10f3d6ea413866df2a17208f7d2fa5bba93212f",
@@ -86,8 +86,20 @@
     "paper:rac-nav / 2. 主要方法/创新点": "29c14bf99e8e1d8b0e354064a8d45ce4e2c27b90c39ac6b02716514a53f2523d",
     "paper:rac-nav / 3. 核心结果/发现": "192b40ab9eaad354d654f6e8fc6104d3f782477f3756d0768f78d9e58f0d45c9",
     "paper:rac-nav / 4. 局限性": "5d4fca8c3d9b4382c7292a10b069ca1c0627791de5a46b7752eb291743385f37",
+    "paper:coco / 14. CoCo (2026)": "2205dc050a123c61a84172e2a38e5906d141efc71148ca75bba2f769ff66fa58",
+    "paper:coco / 精华": "c42584fafbbfec82ac05bf57d3f9dcab4c5e8f745130f6a3ae7c1656db941ff2",
+    "paper:coco / 1. 研究背景/问题": "d5cb8c4644ec7b77f0564b2379fb5a918117d0cadc07287fa4131fd19f66981a",
+    "paper:coco / 2. 主要方法/创新点": "c9b0bba22361f824dc8d7597108fe60e2444c86ac0b8494aa1e6c7dc230e9bf9",
+    "paper:coco / 3. 核心结果/发现": "b880e412782235f10d663e3ce95b59974a172a6f0edf79a63882221bc6b6e990",
+    "paper:coco / 4. 局限性": "17d02d1f219213cc95d5f5dbe9beab1954a93d95b196276b9cbb1636a897c5ef",
+    "paper:gronav / 15. GRONav (2026)": "fc8c24b5949857703c90668c00924c2111be4dc91ff2aaecefd4f699673a29ab",
+    "paper:gronav / 精华": "de8999e547b4dc022de520568754df6806a2e242b0e89ee6a23b8c508a1dcfa3",
+    "paper:gronav / 1. 研究背景/问题": "e519838bc8728519284646b3734882e65c8b418bbfca7cabce0b04b88da25806",
+    "paper:gronav / 2. 主要方法/创新点": "9716f916dd075fc30e6aa71baee70480bb5df02023e45ed9d7ad57463b17cfa4",
+    "paper:gronav / 3. 核心结果/发现": "16654172a83a786923e7a2e680e2023872e4ad0b2ea4b15e0aaa437e4bec766c",
+    "paper:gronav / 4. 局限性": "8e099a8818e572a031038d6f816d85303ff5e7a0de0f101bf8d3ce727fb636e7",
     "相关工作与跨篇阅读": "d460c253804937fb2f10f6777bb236dcc6305935f8d261bb617d04a0bc0e826e",
     "参考资料": "9b02b96398a0ecec9519f4402648095347400e58028bcf57f57e2194eee8f5e6",
-    "论文引用": "d3b2e282f6e1fdf2e3d8142c8cf444cb228baee605e1b6658132c7c5386f3dbb"
+    "论文引用": "b37f4bc071468bc447f7a9dd6d6d2076336efec11e02b7642db9bf69b191146a"
   }
 }

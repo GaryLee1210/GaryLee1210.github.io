@@ -5,24 +5,24 @@ translation_id: vln-papers
 permalink: /en/VLN-Papers/
 source_path: _posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md
 source_url: /VLN-Papers/
-source_revision_date: 2026-12-22
-translation_updated: 2026-12-22
+source_revision_date: 2026-12-27
+translation_updated: 2026-12-27
 title: "VLN Papers: Instruction Following"
-date: 2026-12-22
+date: 2026-12-27
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "54 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
+excerpt: "56 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
 ---
 
 
 
 > This collection accompanies the [VLN survey](/en/VLN-Survey/) with detailed readings on instruction-following navigation and its supporting foundations.
 >
-> It covers 51 representative methods, benchmarks, and foundational works. Goal navigation, agentic navigation, and supporting work on locomotion and mobile manipulation appear in [Goal Navigation](/en/VLN-Papers-Extended/) and [Agentic Navigation](/en/Agentic-Navigation-Papers/). The collections are organized by research focus and reading sequence; publication status is not the sole criterion.
+> It covers 56 representative methods, benchmarks, and foundational works. Goal navigation, agentic navigation, and supporting work on locomotion and mobile manipulation appear in [Goal Navigation](/en/VLN-Papers-Extended/) and [Agentic Navigation](/en/Agentic-Navigation-Papers/). The collections are organized by research focus and reading sequence; publication status is not the sole criterion.
 
 > Instruction-following leaderboards and cross-method comparisons remain here. Readings focused on agent systems or goal navigation live in their respective collections; paper names in the tables link directly to those readings.
 
@@ -33,7 +33,7 @@ excerpt: "54 detailed readings on instruction-following VLN, with benchmark lead
 
 > 📊 **Only here for the numbers?** All leaderboards from this collection and the [goal-navigation collection](/en/VLN-Papers-Extended/#goal-nav-leaderboard) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
 
-> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE / SOON use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments; ⑩ VLN-PE runs R2R instructions in a physics simulation with a locomotion controller; ⑫ OpenUAV is aerial instruction navigation for UAVs. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
+> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE / SOON use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments; ⑩ VLN-PE runs R2R instructions in a physics simulation with a locomotion controller; ⑫ OpenUAV, ⑱ AerialVLN and ⑲ OpenFly evaluate flight. ⑭ R4R and ⑮ RxR use discrete graphs. ⑯ CVDN uses dialog history. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data, including navigation foundation models evaluated through cross-task zero-shot transfer. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as NavGPT-3's planner does, while using a large model only to build training data or for offline preprocessing does not count. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark. The filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
 
@@ -94,6 +94,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [GA-VLN (monocular)](#ga-vln) | 2026 | Trained | LLaVA-Video-7B | 61.0 | 55.2 | 4.80 | 67.6 | [Yes](https://github.com/jahhaoyang/GA-VLN) |
 | [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5.5 | 60.8 | 43.5 | 4.01 | 72.7 | No |
 | [JanusVLN (monocular)](#janusvln) | 2026 | Trained | Janus-Pro-7B | 60.5 | 56.8 | 4.78 | 65.2 | [Yes](https://github.com/MIV-XJTU/JanusVLN) |
+| [NaviWAM (monocular)](#naviwam) | 2026 | Trained | Qwen3-VL-4B | 59.8 | 54.7 | 5.01 | 67.4 | No |
 | [RynnBrain-Nav (monocular)](#rynnbrain) | 2026 | Trained | – | 58.6 | 49.6 | 4.92 | 71.6 | [Yes](https://github.com/alibaba-damo-academy/RynnBrain) |
 | [DGNav (panoramic)](#dgnav) | 2026 | Trained | – | 58.56 | 50.08 | 4.66 | 64.82 | [Yes](https://github.com/shannanshouyin/DGNav) |
 | [MemVLN-8B (monocular)](#memvln) | 2026 | Trained | Qwen3-VL-8B | 58.4 | 51.2 | 4.98 | 65.3 | No |
@@ -102,6 +103,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [DecoVLN (monocular)](#decovln) | 2026 | Trained | LLaVA-Video-7B | 56.3 | 50.5 | 5.01 | 63.5 | No |
 | [AgenticNav (panoramic)](/en/Agentic-Navigation-Papers/#agenticnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-5.5 | 55.0 | 48.41 | 5.19 | 65.0 | No |
 | [Goal2Pixel (monocular)](#goal2pixel) | 2025 | Trained | LLaVA-1.5-7B | 54.1 | 52.5 | 4.85 | 59.9 | No |
+| [Canvas-VLN (two views)](#canvas-vln) | 2026 | Trained | Qwen3-VL-8B | 53.83 | 48.03 | 5.45 | 61.2 | [Yes](https://github.com/Haidarshow/Canvas-VLN) |
 | [HSGM (monocular)](#hsgm) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 47.9 | 32.8 | 5.42 | 58.7 | [Yes](https://github.com/Teacher-Tom/HSGM_public) |
 | [SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 42.8 | 35.2 | 5.96 | 53.4 | No |
 | [MapNav (monocular)](#mapnav) | 2025 | Trained | LLaVA-Onevision-7B | 39.7 | 37.2 | 5.43 | 53.0 | [Yes](https://github.com/linglingxiansen/MapNav) |
@@ -127,6 +129,8 @@ These rows are placed in the table by SR and are not bolded. They are for refere
 Supplement: the two NavGPT-3 rows are the full system (a GPT-6 Astra Planner + 8B VLA) and the standalone NavGPT VLA 8B; both use four views and the full Val-Unseen split. Their VLA is trained on navigation data, so both rows are classified as "Trained"; the Planner having no navigation fine-tuning does not make the system training-free. 81.51 is the full system's SR, while its SPL of 70.42 is still below Robostral Navigate's 74.2. The released code covers VLA inference, the Harness, and simulation evaluation; the real-robot deployment runtime is still to be released separately.
 
 The two ScoutNav rows are likewise single runs on R2R-CE-100: a local Qwen3.8-27B gathers evidence and the API model selects actions; the Astra row uses GPT-6-Astra at maximum reasoning effort and the Gemini row uses Gemini-3.8-Flash. The authors state that the SR gap to the API-only baseline with the same model (82.0 / 77.0) is not significant; the main contribution is cutting API cost roughly in half.
+
+Training data and views. Canvas-VLN uses only official demonstrations from both tasks, with horizontal RGB and RGB-D pitched down 35°. NaviWAM uses monocular input and additional videos for next-frame feature supervision.
 
 <!-- /leaderboard:r2r-ce -->
 
@@ -169,9 +173,11 @@ Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-un
 | [TAMP-Nav (multi-view)](#tamp-nav) | 2026 | Trained | Qwen2.5-VL-7B | 65.7 | 56.9 | 4.32 | – | [Yes](https://github.com/ZJU-OmniAI/Embodied-Omni) |
 | [NavFoM (multi-view)](#navfom) | 2025 | Trained | Qwen2-7B | 64.4 | 56.2 | 4.74 | – | No |
 | [SEDualVLN (monocular)](#sedualvln) | 2026 | Trained | LLaVA-Video-7B | 63.9 | 52.4 | 4.12 | – | No |
+| [NaviWAM (monocular)](#naviwam) | 2026 | Trained | Qwen3-VL-4B | 63.6 | 52.5 | 5.35 | – | No |
 | [Talk2Escape + GTA (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">260-episode subset</span> | 2026 | Training-free | Gemini 3.1 Pro | 62.9 | 34.2 | 5.89 | – | No |
 | [Dual-Anchoring (monocular)](#dual-anchoring) | 2026 | Trained | LLaVA-Video-7B | 61.7 | 53.3 | – | – | No |
 | [DualVLN (monocular)](#dualvln) | 2025 | Trained | Qwen2.5-VL-7B | 61.4 | 51.8 | 4.58 | – | [Yes](https://github.com/InternRobotics/InternNav) |
+| [Canvas-VLN (two views)](#canvas-vln) | 2026 | Trained | Qwen3-VL-8B | 60.56 | 49.77 | 5.16 | – | [Yes](https://github.com/Haidarshow/Canvas-VLN) |
 | [SeekVLN (monocular, three views on demand)](#seekvln) | 2026 | Trained | Aux-Think / NVILA-lite-8B | 59.7 | 50.3 | 4.9 | – | No |
 | [JanusVLN (monocular)](#janusvln) | 2026 | Trained | Janus-Pro-7B | 56.2 | 47.5 | 6.06 | – | [Yes](https://github.com/MIV-XJTU/JanusVLN) |
 | [RynnBrain-Nav (monocular)](#rynnbrain) | 2026 | Trained | – | 56.1 | 49.6 | 6.20 | – | [Yes](https://github.com/alibaba-damo-academy/RynnBrain) |
@@ -193,6 +199,8 @@ Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-un
 Note: StreamVLN uses the arXiv v2 numbers (v1 is 52.9 / 46.0); the comparison between Dual-Anchoring and the StreamVLN baseline (52.9%) comes from the original Dual-Anchoring paper. Both Qwen-RobotNav rows are 8B (the 8B monocular result of 73.4 is higher than the 4B result of 71.3).
 
 Supplement: the nDTW of the NavGPT-3 full system and the standalone VLA 8B is 78.47 and 74.85; the paper does not report RxR-CE OSR for these rows, so they are marked –. Its [public evaluation code](https://github.com/metacognitionai/NavGPT-3) selects English guide instructions by default. A benchmark that supports multiple languages does not mean every row aggregates all three, so cross-paper comparisons should check the language and instruction split. The English human followers the paper compares against (SR 90.4 / nDTW 77.7) used a discrete environment, while the system runs in a continuous environment; approaching that historical baseline is not a human comparison under the same real-robot control protocol.
+
+Training data and views. Canvas-VLN uses only official demonstrations from both tasks, with horizontal RGB and RGB-D pitched down 35°. NaviWAM uses monocular input and additional videos for next-frame feature supervision. Both papers report RxR-CE nDTW in Table 1 and omit OSR.
 
 <!-- /leaderboard:rxr-ce -->
 
@@ -340,6 +348,107 @@ A UAV flies to a target object described in language in UE4 / AirSim urban and n
 Note: each row uses the numbers reported in its own paper; CMA is the baseline that the TravelUAV paper modified to output trajectories. Humans score SR 94.51 / SPL 77.84 / NE 14.15 on the Test Seen Full subset, an upper reference. Table 2 of the TravelUAV paper gives SPL 14.30, while its Table 4 and appendix give 39.66; this table follows Table 2. Test Unseen (UO + UM) pools the 1,587 trajectories of both unseen splits. LongFly introduced it and pooled the TravelUAV, NavFoM and CMA numbers from their original results; ProtoVis-Nav reports on the same basis. [AerialVLA](https://arxiv.org/abs/2603.14363) (listed as AeroVLA in FreqNav's comparison table) does not use the L1 assistant's ground-truth hints; it only receives coarse directional prompts derived from the onboard IMU (such as “straight ahead” or “to your right”) and stacks the front and downward views into one image. Its protocol differs from the other rows, so it is shown in gray; the stricter setting does not make it a weaker result. [No Training, Better Flights](https://arxiv.org/abs/2607.19288) applies test-time scaling to TravelUAV (Test Seen SR 24.96) but compares against the authors' own TravelUAV replication (SR 22.94, above the original 16.10), so it is not merged here. Camera setups differ: TravelUAV and the other baselines use several cameras including a downward view, NavFoM uses four views without the downward camera, and LongFly uses five (front, back, left, right, down).
 
 <!-- /leaderboard:openuav -->
+
+## ⑭ R4R · Val Unseen
+{: id="r4r"}
+
+<!-- leaderboard:r4r generated from _data/leaderboards/r4r.json by scripts/leaderboards.py; do not edit -->
+
+Follow long instructions on discrete graphs in unseen environments. SR measures arrival, CLS rewards route coverage and length fidelity, nDTW measures ordered path alignment, and SDTW scores only successful runs.
+
+| Model | Paradigm | SR ↑ | CLS ↑ | nDTW ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | Trained | **44.6** | **57.7** | **50.3** | 31.8 | **6.09** |
+| [RecBERT](https://arxiv.org/pdf/2110.13309) | Trained | 43.6 | 51.4 | 45.1 | 29.9 | 6.67 |
+| [RelGraph](https://arxiv.org/pdf/2110.13309) | Trained | 36 | 41 | 47 | **34** | 7.43 |
+| [EGP](https://arxiv.org/pdf/2110.13309) | Trained | 30.2 | 44.4 | 37.4 | 17.5 | 8.0 |
+| [RCM](https://arxiv.org/pdf/2110.13309) | Trained | 29 | 35 | 30 | 13 | – |
+| [PTA](https://arxiv.org/pdf/2110.13309) | Trained | 24 | 37 | 32 | 10 | 8.25 |
+| [SF](https://arxiv.org/pdf/2110.13309) | Trained | 24 | 30 | – | – | 8.47 |
+
+[Source, Table 6](https://arxiv.org/pdf/2110.13309). NE is in meters. Other metrics use a 0–100 scale. The HAMT authors reran RecBERT. RelGraph trails RecBERT on SR but leads it on SDTW.
+
+<!-- /leaderboard:r4r -->
+
+## ⑮ RxR · Test
+{: id="rxr"}
+
+<!-- leaderboard:rxr generated from _data/leaderboards/rxr.json by scripts/leaderboards.py; do not edit -->
+
+RxR covers English, Hindi and Telugu. This table evaluates route choices on a discrete graph. See [② RxR-CE](/en/VLN-Leaderboard/#rxr-ce) for continuous actions.
+
+| Model | Paradigm | SR ↑ | SPL ↑ | nDTW ↑ | SDTW ↑ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [Multilingual HAMT](https://arxiv.org/pdf/2110.13309) | Trained | **53.12** | **46.62** | **59.94** | **45.19** |
+| [CLEAR-CLIP](https://arxiv.org/pdf/2110.13309) | Trained | 40.29 | 36.57 | 53.69 | 34.86 |
+| [CLIP-ViL](https://arxiv.org/pdf/2110.13309) | Trained | 38.34 | 35.17 | 51.10 | 32.42 |
+| [Monolingual Baseline](https://arxiv.org/pdf/2110.13309) | Trained | 25.40 | 22.59 | 41.05 | 20.59 |
+| [Multilingual Baseline](https://arxiv.org/pdf/2110.13309) | Trained | 20.98 | 18.55 | 41.05 | 20.59 |
+
+[Source, Table 12](https://arxiv.org/pdf/2110.13309). These are aggregate test scores on a 0–100 scale. Compare SR with nDTW to distinguish reaching the goal from following the specified route.
+
+<!-- /leaderboard:rxr -->
+
+## ⑯ CVDN · Test Unseen
+{: id="cvdn"}
+
+<!-- leaderboard:cvdn generated from _data/leaderboards/cvdn.json by scripts/leaderboards.py; do not edit -->
+
+The agent follows dialog history to find the goal. Goal Progress (GP) is the initial distance to the goal minus the remaining distance at the end, in meters. Higher is better.
+
+| Model | Paradigm | GP ↑ |
+|:-----|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | Trained | **5.58** |
+| [MT-RCM+EnvAg](https://arxiv.org/pdf/2110.13309) | Trained | 3.91 |
+| [VISITRON](https://arxiv.org/pdf/2110.13309) | Trained | 3.11 |
+| [PREVALENT](https://arxiv.org/pdf/2110.13309) | Trained | 2.44 |
+
+[Source, Table 8](https://arxiv.org/pdf/2110.13309). Only the unseen test split is shown. Mean progress cannot be converted to a success rate.
+
+<!-- /leaderboard:cvdn -->
+
+## ⑱ AerialVLN / AerialVLN-S · Test Unseen
+{: id="aerialvln"}
+
+<!-- leaderboard:aerialvln generated from _data/leaderboards/aerialvln.json by scripts/leaderboards.py; do not edit -->
+
+A drone follows flight instructions. The standard benchmark has 25 scenes. AerialVLN-S has 17 smaller scenes and shorter routes on average. Each group is ranked separately.
+
+| Model | Benchmark | Paradigm | SR ↑ | OSR ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN | Trained | **1.6** | 4.1 | **0.5** | **358.6** |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN | Trained | 1.0 | **4.9** | 0.3 | 558.8 |
+| [LAG](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | **4.5** | 11.6 | 1.3 | 128.3 |
+| [CMA-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 4.3 | **14.8** | 1.2 | **125.4** |
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 3.9 | 13.1 | **1.4** | 178.5 |
+| [Seq2Seq-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 3.5 | 9.5 | 0.6 | 140.2 |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 2.2 | 9.4 | 0.7 | 214.6 |
+| [LingUNet](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 0.1 | 3.1 | 0.1 | 399.8 |
+
+[Source, Table 4](https://arxiv.org/pdf/2308.06735). Both groups use Test Unseen. NE is in meters and SR, OSR and SDTW are percentages. The paper reports LAG only on the small-scene variant.
+
+<!-- /leaderboard:aerialvln -->
+
+## ⑲ OpenFly · Test Unseen
+{: id="openfly"}
+
+<!-- leaderboard:openfly generated from _data/leaderboards/openfly.json by scripts/leaderboards.py; do not edit -->
+
+This split measures generalization to unseen flight scenes. OSR credits entering the success region at any point, while SR requires stopping there.
+
+| Model | Paradigm | SR ↑ | SPL ↑ | OSR ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [OpenFly-Agent](https://arxiv.org/pdf/2502.18041) | Trained | **22.6** | **19.1** | **56.2** | **154** |
+| [NaVILA](https://arxiv.org/pdf/2502.18041) | Trained | 14.7 | 9.6 | 42.1 | 202 |
+| [NaVid](https://arxiv.org/pdf/2502.18041) | Trained | 10.8 | 5.0 | 27.2 | 210 |
+| [See-Point-Fly](https://arxiv.org/pdf/2502.18041) | Trained | 8.2 | 6.3 | 12.7 | 191 |
+| [AerialVLN](https://arxiv.org/pdf/2502.18041) | Trained | 7.3 | 4.4 | 28.1 | 214 |
+| [CMA](https://arxiv.org/pdf/2502.18041) | Trained | 4.6 | 2.1 | 24.4 | 217 |
+| [Seq2Seq](https://arxiv.org/pdf/2502.18041) | Trained | 2.1 | 1.1 | 20.6 | 229 |
+
+[Source, Table 2](https://arxiv.org/pdf/2502.18041). The OpenFly authors retrained the models on their dataset. NE is in meters and other scores are percentages. AerialVLN here names a method.
+
+<!-- /leaderboard:openfly -->
 
 > **Note**: The following papers are excluded from the rankings in this article and its extended companion because they are evaluated on real-world or self-built benchmarks or on non-standard benchmarks (such as Open-Nav, SparseVideoNav, CausalNav, and VL-Nav), because they address non-navigation metrics such as motion control, manipulation, or generation (Skill-Nav, RoboClaw, ABot-Claw, etc.), or because they are foundational work. See the respective sections for details.
 
@@ -8118,6 +8227,241 @@ Hybrid rollout process for online post-training.
 
 ---
 
+## 55. Canvas-VLN (2026)
+{: id="canvas-vln"}
+———Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation
+
+📄 **Paper**: [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1) · [Code](https://github.com/Haidarshow/Canvas-VLN)
+
+### Takeaways
+{: id="精华-55"}
+
+A chair blocks a planned right turn through a door. The useful evidence is a trace that ends before the doorway. Canvas-VLN draws plans and executed motion on views from different times, using turns to decide when to change views. Selecting those views accounts for much of the gain.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-54"}
+
+**Three records can diverge.** The instruction calls for a right turn, a policy draws an arc and the base advances only half a metre. Replaying the answer can confuse intention with execution. A recent-frame buffer can also spend most of its slots on rotations, losing the landmark outside the door.
+
+Drawing everything on the first photograph would put a path through a wall after a corner. The paper records motion only while one view can explain it, then describes heading changes between local views.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-52"}
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-memory.webp" width="100%" alt="Figure 2. Motion updates past canvases. The current canvas is for prediction. Gates determine which points share a view." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Motion updates past canvases. The current canvas is for prediction. Gates determine which points share a view.</figcaption>
+</div>
+
+**Inputs.** Each call gets the instruction, execution memory, recent turns and two current views. Horizontal RGB keeps distant landmarks. Only the canvas from the 35° downward view accepts coordinates. Geometry uses depth for supervision and execution. The language model sees colour images.
+
+**Four exclusive outputs.** Decode an ordered trajectory of one to eight points, a left or right turn count, or STOP. A rotation primitive is 15°. If the next corridor is out of view, `TURN_RIGHT 6` turns 90° without asking for an invisible waypoint.
+
+**Execution.** Undo the canvas mapping, recover pixels in the tilted image, back-project them with depth and validate local feasibility. Execute only a prefix. Every environment action contributes its resulting pose and tilted observation. Predicting eight points does not commit the eighth to memory.
+
+**Writing a position back to an old view.** Each active anchor stores RGB, depth and a world-to-camera transform. Sample actual positions about every 0.5 m of accumulated translation. Equation (1) first expresses the world point $x$ as $(X,Y,Z)$ in the old camera frame and then projects it.
+
+$$(X,Y,Z)^\top=R_a x+t_a,\qquad (u,v)=(f_x X/Z+c_x,\ f_y Y/Z+c_y).$$
+
+Intrinsics belong to the anchor because the trace appears on that image. A point needs positive depth, valid image coordinates and agreement with stored depth. Table 6 gives an 8-pixel margin and 0.35 m tolerance. A candidate at 4 m behind a wall at 2 m fails despite falling inside the image.
+
+**When to close the canvas.** Gated Execution-Trajectory Memory (GETM) uses three deterministic conditions. Commit the old view and initialize the next from the post-action observation. No separate selector is trained.
+
+| Check | Condition | Purpose |
+|---|---|---|
+| Rotation chunk ends | Same-direction turn reaches 75° | View no longer faces travel |
+| Translation sample | Budget of 8 points reached | Crowded trace |
+| Translation sample | Visibility fails | Drawing through an occluder |
+
+A turn description links consecutive anchors. The line shows progress within a frame and the text explains the next orientation. Keep eight memory images, evicting the oldest committed segment. A separate trace holds up to six rotations and resets on translation, helping the model track recent in-place adjustments.
+
+**Doorway walkthrough.** A predicted path continues into the right corridor. If the robot only reaches the sill, the trace ends there. Six right turns trigger a new frame. The old trace, turn text and new view inform the next move. Each prompt is rebuilt from state, without carrying forward assistant answers.
+
+**Supervision.** Only official R2R-CE and RxR-CE training splits contribute 30,815 episodes and 1,247,361 decision samples. Sample start, end, rotation boundaries and every four forward actions. Project future expert positions into the current view and filter to eight targets. Replay past expert motion for memory. Future positions supply answers only.
+
+For input $X$ and response token $y_j$ at position $j$, autoregressive cross-entropy supervises coordinates, turn counts and stopping in the same model.
+
+$$L=-\sum_j\log p_\theta(y_j\mid X,y_{\lt j}).$$
+
+Qwen3-VL-8B-Instruct freezes the vision encoder for one epoch with global batch size 128. Greedy inference generates at most 128 new tokens. The four-step sampling stride in training differs from the deployment execution budget.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-53"}
+
+**Separate selection from annotation.** Tables 3–4 compare frame selection in the first two rows and hold gating fixed in the last four. Cells show Val-Unseen SR / SPL in percent.
+
+| Input | R2R-CE | RxR-CE |
+|---|---:|---:|
+| Recent eight | 41.98 / 36.46 | 51.62 / 41.80 |
+| Raw anchors | 52.09 / 45.99 | 58.95 / 48.28 |
+| Overlay only | 54.00 / 47.99 | 56.34 / 46.60 |
+| Turn text only | 54.75 / 47.36 | 59.30 / 48.76 |
+| Both | 53.83 / 48.03 | 60.56 / 49.77 |
+
+Raw anchors add 10.11 and 7.33 success points. Overlay alone costs 2.61 points on RxR-CE. Adding transition text to it recovers 4.22. Text alone leads R2R-CE SR while the combined design leads SPL. Keep frame selection fixed when estimating the effect of drawing.
+
+Table 5 groups reachable RxR-CE episodes by length. Gains over raw anchors are +2.24, −1.23, +4.26 and +1.34 points. The 13.75–20.04 m group gains most. Control for turns as well as length.
+
+In Table 7, increasing the budget from two to four forward actions reduces calls from 37.05 to 20.63 on R2R-CE and SR from 53.83% to 50.68%. RxR-CE calls fall from 59.93 to 32.93 and SR from 62.24% to 56.61%. The latter uses 3,570 reachable episodes, excluding 99 disconnected cases. Keep 60.56% on the full leaderboard.
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-drift.webp" width="100%" alt="Figure 4. Separate pose and depth perturbations. Compare success with local waypoint rejection." loading="lazy" decoding="async" />
+<figcaption>Figure 4. Separate pose and depth perturbations. Compare success with local waypoint rejection.</figcaption>
+</div>
+
+High drift on matched 300-episode subsets costs 25.44 and 33.33 success points and raises waypoint rejection to 10.11% and 15.34%. Drift can damage both memory and execution. These data cannot apportion the loss.
+
+**Depth and pose errors differ.** The strongest independent pixel-depth perturbation changes success by +1.56 and −2.22 points. This test misses correlated failures on glass or persistent miscalibration. Prioritize drift under these tested conditions only.
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-deployment.webp" width="100%" alt="Figure 3. Two D455 cameras cover landmarks and ground. An on-board RTX 5090 runs the policy." loading="lazy" decoding="async" />
+<figcaption>Figure 3. Two D455 cameras cover landmarks and ground. An on-board RTX 5090 runs the policy.</figcaption>
+</div>
+
+<div align="center">
+  <img src="/images/vln/Canvas-VLN-failures.webp" width="100%" alt="Figure 7. A mistimed turn can miss the goal even as the local controller continues to execute valid moves." loading="lazy" decoding="async" />
+<figcaption>Figure 7. A mistimed turn can miss the goal even as the local controller continues to execute valid moves.</figcaption>
+</div>
+
+**Can one view be removed?** Without horizontal RGB, Table 4 reports SR of 52.26% and 56.66%, down 1.57 and 3.90 points. Ground views can express paths but miss distant landmarks. Match camera inputs before attributing gains to memory.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-53"}
+
+Across 16 real routes repeated three times, SR is 64.6%. Hardware and stopping rules vary across papers. A trace exposes missed motion but cannot by itself disambiguate repeated landmarks.
+
+---
+
+## 56. NaviWAM (2026)
+{: id="naviwam"}
+———NaviWAM: Coupled World–Action Prediction for Embodied Navigation
+
+📄 **Paper**: [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1) · 🏛️ **ICLR 2027**
+
+### Takeaways
+{: id="精华-56"}
+
+A first-person clip shows stairs moving from the right edge to the centre after a turn through a door. It records no metric displacement. NaviWAM trains future-feature and trajectory prediction in the same network. How can gradients from an unlabelled route reach the network that will eventually predict waypoints?
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-55"}
+
+Simulation supplies local trajectories in a known frame but limited scene diversity. Tour videos offer new rooms, lighting and camera heights without consistent robot actions. Camera motion, cuts and uncertain scale complicate converting such footage to expert labels.
+
+One question asks where to move and needs a trajectory. Another asks what comes into view along the instructed route and needs a later frame. The video must still correspond to the task. Pairing an unrelated corridor with a bedroom request supplies the wrong supervision.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-53"}
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-system.webp" width="100%" alt="Figure 2. Follow the shared task context and check which target receives noise and which input is replaced on each path." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Follow the shared task context and check which target receives noise and which input is replaced on each path.</figcaption>
+</div>
+
+**1. Context and local detail.** Qwen3-VL-4B-Instruct encodes the request and selected views. Its entire final hidden sequence conditions cross-attention, so the predictor can revisit the instruction order. Token embeddings and the vision encoder are frozen. Language blocks and the multimodal projector receive gradients from both tasks.
+
+Frozen DINOv2-S supplies a spatial patch grid. Pooling a door frame on the left with open space on the right loses location information. Features of the next reference image also serve as supervision without reconstructing its RGB texture.
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-history.webp" width="100%" alt="Figure 6. Recent views preserve progress while visually distinct samples recall earlier junctions." loading="lazy" decoding="async" />
+<figcaption>Figure 6. Recent views preserve progress while visually distinct samples recall earlier junctions.</figcaption>
+</div>
+
+**2. A budget of 32 views.** TDHS reserves slots for both temporal sampling and visual diversity, including the current frame. Mean-pool spatial features, normalize, apply a fixed 256-dimensional random projection and normalize again. Starting at the current frame, farthest-point sampling uses cosine distance to the chosen set.
+
+Ten recent frames show a white wall. An earlier frame contains stairs. Recency can lose the stairs, and diversity can discard two similar doors just passed. Global pooling for deduplication serves a different purpose from preserving the current grid for control.
+
+**3. Two questions for one predictor.** A dual-stream MMDiT applies separate transformations to visual and action tokens, mixes them through joint self-attention and lets both attend to task history. Adaptive layer normalization injects task identity and flow time.
+
+| Call | Visual stream | Action stream | Supervision |
+|---|---|---|---|
+| Policy | Current features and learned future placeholder | Noisy expert trajectory | Local trajectory |
+| NF | Current and noisy next features | Learned action queries | Future features |
+
+Both calls keep current features clean. Policy never sees the true next frame or needs an NF call at deployment. Learned action queries do not label a video as stationary. Regressing to a zero trajectory for missing actions would teach stopping.
+
+**4. Flow matching.** Let $Y$ be either the waypoint sequence or next feature grid. Draw matching Gaussian noise $N$. The interpolation in equations (5) and (11) and its velocity regression can be written as
+
+$$Y_\tau=(1-\tau)N+\tau Y,\qquad L_q=\mathbb E\left[\lVert F_\theta(Y_\tau,\tau,q,H,V)-(Y-N)\rVert^2\right].$$
+
+$H$ is task history, $V$ current vision and $q$ the task. With scalar noise 2 and target 6, the quarter-way input is 3 and velocity is 4. Flow time measures interpolation, not physical motion. Each head supervises the same backbone. A video-only batch contributes only NF gradients.
+
+Training uses 1,000 time buckets and four noise draws per sample. At deployment integrate the policy velocity in eight explicit Euler steps of size 1/8, denormalize and pass the result to the controller. These are integration steps inside one prediction.
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-video.webp" width="100%" alt="Figure 7. Sample clear endpoints, refine a route, vary cameras during rendering and generate instructions from the views." loading="lazy" decoding="async" />
+<figcaption>Figure 7. Sample clear endpoints, refine a route, vary cameras during rendering and generate instructions from the views.</figcaption>
+</div>
+
+**5. Data.** Habitat supplies both action and visual targets. RoomTour3D and Sekai add appearance diversity. Isaac adds simulated layouts. Figure 7 varies camera height and orientation along planned paths. Using the resulting video only for NF keeps the source of action supervision fixed.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-54"}
+
+**Matched comparison.** Policy alone scores 58.9 / 47.9 on RxR-CE unseen. Equal-ratio NF under a matched Habitat and optimization budget reaches 60.4 / 50.1. The final mix uses Policy to NF of 1 to 1.6 and more videos, so subsequent gains include sampling changes.
+
+<div align="center">
+  <img src="/images/vln/NaviWAM-mixture.webp" width="100%" alt="Figure 3. Video ratio on the left and target-domain share on the right are different interventions." loading="lazy" decoding="async" />
+<figcaption>Figure 3. Video ratio on the left and target-domain share on the right are different interventions.</figcaption>
+</div>
+
+| Table 8, NF sources | RxR-CE SR / SPL | VLNVerse-Fine SR / SPL |
+|---|---:|---:|
+| Habitat | 60.4 / 50.1 | 60.1 / 48.5 |
+| Habitat + RoomTour3D + Sekai | 62.6 / 51.3 | 61.8 / 48.9 |
+| Habitat + Isaac | 62.0 / 50.8 | 66.2 / 58.4 |
+| All | 63.6 / 52.5 | 67.0 / 60.4 |
+
+Isaac alone adds 9.9 SPL points on VLNVerse-Fine versus 0.4 from the other two sources. Volumes differ, so this cannot establish per-hour data value. Table 1 also reports R2R-CE SR 59.8% and SPL 54.7%.
+
+**Sharing.** With patch inputs and targets, separate predictors score 59.0 / 48.3 and shared ones 63.6 / 52.5 on RxR-CE. Pooling only the future retains 63.8 / 52.6. Pooling both falls to 61.8 / 51.2. The evidence for keeping current detail is stronger.
+
+**Forward dynamics.** Adding trajectory-conditioned dynamics raises RxR-CE to 64.9 / 54.6 but lowers VLNVerse-Fine from 67.0 / 60.42 to 54.5 / 46.6. Requiring actions may favour domains with action labels. Matched sources would test that interpretation.
+
+**Sampling matters.** Diversity alone, temporal sampling alone and TDHS yield 56.9%, 60.6% and 63.6% SR in Table 7. Hold history fixed when changing objectives and report target-domain adaptation separately.
+
+**Volume.** Table 11 counts roughly 2.3 million processed navigation samples, about 300,000 clips from each of RoomTour3D and Sekai, and a million Isaac video–instruction pairs. These units do not count distinct routes. Table 12 holds policy data and policy updates fixed.
+
+| Policy to NF | Extra NF samples | RxR-CE SR | SPL |
+|---|---:|---:|---:|
+| 1:1 | 0 | 60.4 | 50.1 |
+| 1:1.2 | 460,000 | 60.6 | 51.3 |
+| 1:1.4 | 920,000 | 63.2 | 53.0 |
+| 1:1.6 | 1,380,000 | 63.6 | 52.5 |
+
+From 1:1.4 to 1:1.6, SR gains 0.4 points while SPL loses 0.5. More video need not minimize detours. Four ratios do not establish a universal optimum.
+
+**Pseudo-actions.** Holding the NF mix fixed, Table 13 adds RoomTour3D pseudo-actions. RxR-CE goes from 63.6 / 52.5 to 63.9 / 52.6 and VLNVerse-Fine from 67.0 / 60.4 to 67.8 / 60.6. This is the marginal gain after NF already sees the videos.
+
+**What does 40% mean?** Stage II starts from the same Habitat checkpoint with matched replay and update counts. Isaac accounts for 40% of all NF data including replay, not 40% of actions. Fine SR / SPL moves from 60.1 / 48.5 to 67.0 / 60.4 and coarse from 35.1 / 30.3 to 42.2 / 36.4. Other video sources change too.
+
+**Compare like data regimes.** Appendix Table 15 separates FutureNav-8B trained only on navigation demonstrations (53.3 / 45.4 on RxR-CE) from its full version (63.9 / 54.8). NaviWAM scores 63.6 / 52.5 with 1.38 million extra NF samples. Counting units differ, so sample ratios do not measure efficiency.
+
+**Hardware boundary.** The appendix streams RGB to a remote RTX 4090 and returns waypoints to an on-board controller. The interface works on hardware, but connectivity and latency require separate timing of upload, encoding, integration, return and control. Omitting NF does not eliminate those costs.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-54"}
+
+The observed next frame cannot answer a counterfactual turn. Table 4 improves success from 58.33% to 64.33% across 600 episodes in reconstructed 3D Gaussian scenes, which does not establish hardware performance.
+
+---
+
 # References
 {: id="参考资料"}
 
@@ -8129,7 +8473,7 @@ The following table organizes papers with publication information tagged by conf
 | Conference/Journal | Paper |
 |---|---|
 | **CVPR** | [VLN-Imagine](#vln-imagine) (2025)、[Slow4fast-VLN](#slow4fast-vln) (2026)、[AwareVLN](#awarevln) (2026)、[GA-VLN](#ga-vln) (2026)、[HSGM](#hsgm) (2026)、[DecoVLN](#decovln) (2026)、[R2R](#r2r) (2018, Spotlight)、[DUET](#duet) (2022) |
-| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026) |
+| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026)、[NaviWAM](#naviwam) (2027)、[SCOPE](/en/Agentic-Navigation-Papers/#scope) (2027)、[GRONav](/en/VLN-Papers-Outdoor/#gronav) (2027) |
 | **ICRA** | [NoMaD](/en/VLN-Papers-Extended/#nomad) (2024)、[VLFM](/en/VLN-Papers-Extended/#vlfm) (2024)、[Open-Nav](/en/Agentic-Navigation-Papers/#open-nav) (2025)、[NavDP](/en/VLN-Papers-Extended/#navdp) (2026)、[StreamVLN](#streamvln) (2026) |
 | **ECCV** | [VLN-CE](#vln-ce) (2020)、[NavGPT-2](#navgpt-2) (2024)、[AgentVLN](/en/Agentic-Navigation-Papers/#agentvln) (2026)、[Route2Step](#route2step) (2026) |
 | **AAAI** | [ODYSSEY](/en/Agentic-Navigation-Papers/#odyssey) (2026)、[CorrectNav](#correctnav) (2026)、[R³](#r3) (2026)、[PanoNav](/en/Agentic-Navigation-Papers/#panonav) (2026, Poster) |
@@ -8198,6 +8542,8 @@ The following table organizes papers with publication information tagged by conf
 52. **FantasyVLN** (2026). Unified multimodal Chain-of-Thought inference for vision-language navigation. arXiv: [2601.13976](https://arxiv.org/abs/2601.13976)
 53. **LookStep** (2026). Efficient end-to-end vision-language navigation based on language look-ahead deduction and event-driven memory. arXiv: [2609.02350](https://arxiv.org/abs/2609.02350)
 54. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
+55. **Canvas-VLN** (2026). Hansheng Liang et al. *Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation*. [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1)
+56. **NaviWAM** (2026). Lu Yue et al. *NaviWAM: Coupled World–Action Prediction for Embodied Navigation*. [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1)
 {: .paper-references}
 
 
@@ -8272,6 +8618,8 @@ The following table organizes papers with publication information tagged by conf
     { m: "FantasyVLN", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
     { m: "LookStep", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
     { m: "VLingNav", t: ['Dual systems', 'Continuous environments', 'CoT'] },
+    { m: "Canvas-VLN", t: ['Continuous environments'] },
+    { m: "NaviWAM", t: ['Continuous environments', 'World models', 'Data augmentation'] },
   ];
 
 
@@ -8289,6 +8637,8 @@ The following table organizes papers with publication information tagged by conf
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Real-robot deployment', 'Datasets', 'Continuous environments'] },
+    { n: "14. CoCo (2026)", a: "coco", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Continuous environments'] },
+    { n: "15. GRONav (2026)", a: "gronav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Topological maps', 'Real-robot deployment'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Zero-shot', 'Real-robot deployment'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Zero-shot', 'Real-robot deployment'] },
@@ -8343,6 +8693,9 @@ The following table organizes papers with publication information tagged by conf
     { n: "29. TERN (2026)", a: "tern", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
     { n: "30. ATHENA (2026)", a: "athena", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'BEV', 'Zero-shot', 'Real-robot deployment'] },
     { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments'] },
+    { n: "32. Etak (2026)", a: "etak", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Continuous environments'] },
+    { n: "33. SCOPE (2026)", a: "scope", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment'] },
+    { n: "34. OpenXNav (2026)", a: "openxnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Dual systems', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-papers-extended
 permalink: /VLN-Papers-Extended/
 title: "VLN 论文精读：目标导航"
-date: 2026-12-21
+date: 2026-12-27
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -29,7 +29,7 @@ excerpt: "22 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 
 > 📊 **只想看榜单？** 本篇与[指令跟随篇](/VLN-Papers/#性能排行榜)的全部排行榜已汇总到 [具身导航排行榜](/VLN-Leaderboard/)，那里还有各榜速览和同一模型的跨基准对照。下面的表格与汇总页出自同一份数据，内容始终一致。
 
-> ⚠️ **不同基准不可直接混比**：目标导航只给目标（物体类别、目标图像或坐标），不给路线描述，与主篇的指令跟随 VLN 是两类任务，指令跟随的排行榜见主篇 [性能排行榜](/VLN-Papers/)。本篇按目标形式分表，编号接主篇指令跟随的 ①–③：④ 封闭类别物体目标、⑤ 开放词汇物体目标、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，另附跟随移动行人的 ⑪ 具身视觉追踪与避让行人的 ⑬ 社交导航（⑨⑩⑫ 在主篇）。表内再按基准分组，组间以粗线分隔，各组的场景、类别与成功判定不同（HM3D v1 与 v2 也不同），SR 只在组内比较；ObjectNav 类基准不定义 NE / OSR。
+> ⚠️ **不同基准不可直接混比**：目标导航只给目标（物体类别、目标图像或坐标），不给路线描述，与主篇的指令跟随 VLN 是两类任务，指令跟随的排行榜见主篇 [性能排行榜](/VLN-Papers/)。本篇按目标形式分表，编号接主篇指令跟随的 ①–③：④ 封闭类别物体目标、⑤ 开放词汇物体目标、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，另附跟随移动行人的 ⑪ 具身视觉追踪与避让行人的 ⑬ 社交导航，以及从需求推断目标的 ⑰ DDN 和多模态终身导航 [⑳ GOAT-Bench](#goat-bench)。表内再按基准分组，组间以粗线分隔，各组的场景、类别与成功判定不同（HM3D v1 与 v2 也不同），SR 只在组内比较；ObjectNav 类基准不定义 NE / OSR。
 >
 > **读表**：「范式」列中，**训练**指在导航数据上训练或微调过模型；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成（调用现成的点目标低层控制器不影响归类）。**闭源 API** 角标标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 SuperNav-Learned），只在构造训练数据或离线预处理时用到大模型的不算（如 AECNav 用 DeepSeek 离线生成干扰类别）；图视图中条的颜色按是否调用闭源 API 区分。灰色行是非标准口径（如只评测了验证集子集），不参与加粗；加粗为同一基准内非灰色行的最优值，只有一行的基准不加粗。筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行。
 
@@ -102,6 +102,7 @@ excerpt: "22 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 | 模型 | 年份 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集、特权向导</span> | 2026 | 免训练 | GPT-6 Astra (ultra) | 100 | 71.4 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">清洗版 300 条子集，0.25 m</span> | 2026 | 免训练 | Gemini 4 Carbon/LightNav-0 | 82.7 | 50.8 | – |
 | [SuperNav-1.5 (四视角)](/Agentic-Navigation-Papers/#supernav-1-5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，1 m，3600 s</span> | 2026 | 免训练 | GPT-5.6-terra (high) | 80.00 | 43.17 | – |
 | [SuperNav-Geo-Astra (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，1 m</span> | 2026 | 免训练 | GPT-6 Astra (medium) | 79.17 | 49.74 | – |
 | [SuperNav-1.5 (四视角)](/Agentic-Navigation-Papers/#supernav-1-5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，1 m，500 步</span> | 2026 | 免训练 | GPT-5.6-terra (high) | 78.33 | 43.54 | – |
@@ -174,16 +175,10 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 
 <!-- leaderboard:multimodal-goal generated from _data/leaderboards/multimodal-goal.json by scripts/leaderboards.py; do not edit -->
 
-多模态长程目标（GOAT-Bench）、交互实例与连续多阶段任务，以及目前只有一篇论文报告的自建基准
+交互实例、连续多阶段任务与自建基准。多模态终身导航成绩见 [⑳ GOAT-Bench](#goat-bench)。
 
 | 模型 | 年份 | 基准 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">50 条序列、特权向导</span> | 2026 | GOAT-Bench | 免训练 | GPT-6 Astra (ultra) | 99.3 | 81.9 | – |
-| [LoopNav](#loopnav) <span class="lb-flag">论文评测划分</span> | 2026 | GOAT-Bench | 免训练 | Qwen3-8B | 83.0 | 45.7 | – |
-| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">278 个子任务</span> | 2026 | GOAT-Bench | 免训练 | GPT-6-Astra | 73.0 | 54.4 | – |
-| [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | GOAT-Bench | 免训练 | GPT-4o | **71.2** | **50.3** | 否 |
-| [GSMem (单目)](/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2025 | GOAT-Bench | 免训练 | GPT-4o | 67.2 | 46.9 | 否 |
-| [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | GOAT-Bench | 免训练 | Qwen-8B | 59.6 | 38.9 | 否 |
 | [X-NavDP (单目)](#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | 训练 | – | 84.28 | 77.19 | [是](https://github.com/InternRobotics/NavDP) |
 | [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Indoor) | 训练 | Qwen-3.5-4B + 2B | 95.4 | 93.7 | 否 |
 | [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Outdoor) | 训练 | Qwen-3.5-4B + 2B | 92.9 | 91.4 | 否 |
@@ -203,8 +198,11 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集、特权向导</span> | 2026 | CoIN | 免训练 | GPT-6 Astra (ultra) | 100 | 73.5 | – |
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">50 条序列、特权向导</span> | 2026 | LHPR-VLN | 免训练 | GPT-6 Astra (ultra) | 98 | – | – |
 | [AgenticJevNav (单目)](/Agentic-Navigation-Papers/#agenticjevnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | AgenticJevNav（六任务模拟） | 免训练 | GPT-6 Astra (low) | 73.33 | 59.1 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Image) | 免训练 | Gemini 4 Carbon/LightNav-0 | 93.4 | 63.8 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Text) | 免训练 | Gemini 4 Carbon/LightNav-0 | 87.5 | 57.8 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Human) | 免训练 | Gemini 4 Carbon/LightNav-0 | 87.6 | 60.2 | – |
 
-注：GOAT-Bench 为 val-unseen，一个 episode 内依次给出类别、文字描述或图像形式的多个目标。IsaacLab 40-Scenes 为 X-NavDP 的点目标评测；ABotN-PointBench、Short-Horizon OVON 与 ABotN-POIBench 为 ABot-N1 的自建设定，PointBench 室内用零碰撞成功率（SR<1col），室外用三次碰撞内成功率（SR<3col），两者判定不同；POIBench 以到达入口 2 m 内为成功。HM3D (Point-Goal, 先验探索帧) 为 VNT-PA 的设定：规划器只读取一段先验探索轨迹的深度帧与位姿，不看当前视图，以停在目标 0.2 m 内为成功。仅有一行的基准不加粗；自建基准的结果不宜与其他表的数字比较。
+注：IsaacLab 40-Scenes 为 X-NavDP 的点目标评测；ABotN-PointBench、Short-Horizon OVON 与 ABotN-POIBench 为 ABot-N1 的自建设定，PointBench 室内用零碰撞成功率（SR<1col），室外用三次碰撞内成功率（SR<3col），两者判定不同；POIBench 以到达入口 2 m 内为成功。HM3D (Point-Goal, 先验探索帧) 为 VNT-PA 的设定：规划器只读取一段先验探索轨迹的深度帧与位姿，不看当前视图，以停在目标 0.2 m 内为成功。仅有一行的基准不加粗；自建基准的结果不宜与其他表的数字比较。
 
 SuperNav 的 InteriorGS (Single-Object) 与 InteriorGS (Ordered Multi-Object) 是 Habitat-GS 中各 150 项的自建实例导航任务；多目标包含 2–5 个目标，要求按序到达批准视点的可导航距离 1 m 内并显式 STOP。Demand-Bench (Ordered Navigation) 使用 200 项需求驱动任务的改编协议，要求按序进入相关物体水平包围盒的 2 m 范围、不重复使用物体并显式 STOP，没有额外可见性检查；其数字不能直接与 DemandAgent 原协议比较，也不代表完成搬运或整理活动。同组两行比较 SuperNav 的几何与学习式后端，底层几何资源不同。
 
@@ -298,10 +296,74 @@ Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图�
 
 <!-- /leaderboard:social-nav -->
 
+## ⑰ DDN · Unseen Scene / Unseen Ins.
+{: id="ddn"}
+
+<!-- leaderboard:ddn generated from _data/leaderboards/ddn.json by scripts/leaderboards.py; do not edit -->
+
+智能体要从需求推断合适的物体，再走近并选中它。NSR 为导航成功率，NSPL 按路径长度加权，SSR 为选物成功率。
+
+| 模型 | 范式 | NSR ↑ | NSPL ↑ | SSR ↑ |
+|:-----|:----:|:----:|:----:|:----:|
+| [Find What You Want](https://arxiv.org/pdf/2309.08138) | 训练 | **16.1** | **8.4** | **6.0** |
+| [VTN-CLIP-demand](https://arxiv.org/pdf/2309.08138) | 训练 | 9.3 | 3.9 | 4.0 |
+| [VTN-demand](https://arxiv.org/pdf/2309.08138) | 训练 | 6.6 | 4.0 | 3.3 |
+
+[来源：论文表 1](https://arxiv.org/pdf/2309.08138)。取 ProcTHOR 未见场景、未见指令一列的均值（%）。Find What You Want 对应原表 Ours，标准差见原文。
+
+<!-- /leaderboard:ddn -->
+
+## ⑳ GOAT-Bench · 多模态终身导航
+{: id="goat-bench"}
+
+<!-- leaderboard:goat-bench generated from _data/leaderboards/goat-bench.json by scripts/leaderboards.py; do not edit -->
+
+每个回合依次给出 5–10 个目标，提示可以是物体类别、文字描述或参考图像。子任务之间场景不重置，智能体可以复用之前探索过的路线。每个子任务最多 500 步，在目标 1 米内停下算成功。SR 是子任务成功率，SPL 再按路径长度加权，两列均为百分比。
+
+| 模型 | 年份 | 评测设置 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [GSMem (单目)](/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | Val Unseen | 免训练 | GPT-4o | **67.2** | **46.9** | 否 |
+| [3D-Mem](https://arxiv.org/html/2411.17735v5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2025 | Val Unseen | 免训练 | GPT-4o | 62.9 | 44.7 | [是](https://github.com/UMass-Embodied-AGI/3D-Mem) |
+| [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | Val Unseen | 免训练 | Qwen3-VL-8B | 59.6 | 38.9 | 否 |
+| [GOAT-GTSem](https://arxiv.org/html/2404.06609v1) <span class="lb-flag">真实语义标注</span> | 2024 | Val Unseen | 免训练 | – | 54.3 | 41.0 | – |
+| [MTU3D](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7) | 2025 | Val Unseen | 训练 | – | 47.2 | 27.7 | [是](https://github.com/MTU3D/MTU3D) |
+| [SenseAct-NN Skill Chain](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 训练 | – | 29.5 | 11.3 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular GOAT](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 免训练 | – | 24.9 | 17.2 | – |
+| [Modular CLIP on Wheels](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 免训练 | – | 16.1 | 10.4 | – |
+| [SenseAct-NN Monolithic](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 训练 | – | 12.3 | 6.8 | [是](https://github.com/Ram81/goat-bench) |
+| [GOAT-GTSem](https://arxiv.org/html/2404.06609v1) <span class="lb-flag">真实语义标注</span> | 2024 | Val Seen | 免训练 | – | 56.7 | 40.3 | – |
+| [MTU3D](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7) | 2025 | Val Seen | 训练 | – | **52.2** | **30.5** | [是](https://github.com/MTU3D/MTU3D) |
+| [SenseAct-NN Skill Chain](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 训练 | – | 29.2 | 12.8 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular GOAT](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 免训练 | – | 26.3 | 17.5 | – |
+| [SenseAct-NN Monolithic](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 训练 | – | 16.8 | 9.4 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular CLIP on Wheels](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 免训练 | – | 14.8 | 8.71 | – |
+| [GOAT-GTSem](https://arxiv.org/html/2404.06609v1) <span class="lb-flag">真实语义标注</span> | 2024 | Val Seen Synonyms | 免训练 | – | 58.4 | 43.5 | – |
+| [MTU3D](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7) | 2025 | Val Seen Synonyms | 训练 | – | **48.4** | **30.3** | [是](https://github.com/MTU3D/MTU3D) |
+| [SenseAct-NN Skill Chain](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 训练 | – | 38.2 | 15.2 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular GOAT](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 免训练 | – | 33.8 | 24.4 | – |
+| [Modular CLIP on Wheels](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 免训练 | – | 18.5 | 11.5 | – |
+| [SenseAct-NN Monolithic](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 训练 | – | 18.5 | 10.1 | [是](https://github.com/Ram81/goat-bench) |
+| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">抽样</span> | 2026 | Val Unseen · 278 个子任务 | 免训练 | GPT-6-Astra | 73.0 | 54.4 | – |
+| [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">抽样</span> | 2026 | Val Unseen · 278 个子任务 | 免训练 | GPT-4o | 71.2 | 50.3 | 否 |
+| [3D-Mem](https://arxiv.org/html/2411.17735v5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">抽样</span> | 2025 | Val Unseen · 278 个子任务 | 免训练 | GPT-4o | 69.1 | 48.9 | [是](https://github.com/UMass-Embodied-AGI/3D-Mem) |
+| [CGFM-Nav](/Agentic-Navigation-Papers/#cgfm-nav) <span class="lb-flag">抽样</span> | 2026 | Val Unseen · 278 个子任务 | 免训练 | Qwen3-VL-8B | 63.0 | 39.6 | – |
+| [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">50 条序列、特权向导</span> | 2026 | 其他协议 | 免训练 | GPT-6 Astra (ultra) | 99.3 | 81.9 | – |
+| [LoopNav](#loopnav) <span class="lb-flag">论文评测划分</span> | 2026 | 其他协议 | 免训练 | Qwen3-8B | 83.0 | 45.7 | – |
+
+速览只取 **Val Unseen 全量**（36 个场景，每个场景 10 个回合）。三个验证划分按目标类别区分，Val Seen 使用已见类别，Val Seen Synonyms 使用已见类别的同义词，Val Unseen 使用未见类别。灰色行只供参考，含使用真实语义标注的 GOAT-GTSem、每个场景只测 1 个回合的 278 子任务子集，以及其他单独协议。
+
+[3D-Mem 附录](https://arxiv.org/html/2411.17735v5) 同时报出全量与子集成绩，子集 SR 比全量高 6.2 个百分点。[HSGNav §4.1.1](https://arxiv.org/pdf/2611.10547) 也只测了 278 个子任务。各论文抽到的回合未必一致。ATHENA 的 73.0% 是子任务成功率，完整回合成功率为 25.0%。
+
+三个验证划分的基线见 [GOAT-Bench 表 2](https://arxiv.org/html/2404.06609v1) 和 [MTU3D 表 5](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7)。全量结果另见 [GSMem 表 2](https://arxiv.org/pdf/2603.19137) 与 [EvoMemNav 表 1](https://arxiv.org/pdf/2606.03509)。
+
+<!-- /leaderboard:goat-bench -->
+
 # 目标导航论文精读
 {: id="goal-navigation-readings"}
 
 **延伸阅读** <span id="navcon"></span><span id="精华"></span><span id="1-研究背景问题"></span><span id="2-主要方法创新点"></span><span id="-整体框架概述"></span><span id="-逐模块讲解"></span><span id="-训练目标与分类器"></span><span id="3-核心结果发现"></span><span id="4-局限性"></span>[NAVCON](/VLN-Papers/#navcon) · <span id="condvln"></span><span id="精华-6"></span><span id="1-研究背景问题-6"></span><span id="2-主要方法创新点-6"></span><span id="模块一多源环境统一与分层-3d-场景图构建scene-hierarchy--spatial-semantic-graph"></span><span id="模块二程序化条件指令合成与对象采样programmatic-conditional-instruction-synthesis"></span><span id="模块三复杂度分类与-vln-ce-仿真适配complexity-taxonomy--episode-realization"></span><span id="模块四条件推理诊断指标bsa--csr"></span><span id="模块五神经符号-oracle-诊断探针neurosymbolic-branch-selection-oracle-model"></span><span id="3-核心结果发现-6"></span><span id="4-局限性-6"></span>[CONDVLN](/VLN-Papers/#condvln) · <span id="fantasyvln"></span>[FantasyVLN](/VLN-Papers/#fantasyvln) · <span id="lookstep"></span><span id="精华-13"></span><span id="1-研究背景问题-13"></span><span id="2-主要方法创新点-13"></span><span id="-整体框架概述-5"></span><span id="-逐模块讲解-5"></span><span id="-读者视角单步推理与记忆流转自制流程图卡点降维装置-b"></span><span id="-机制对比lookstep-vs-主流连续环境-vln-方案卡点降维装置-c"></span><span id="-训练与推理细节"></span><span id="3-核心结果发现-13"></span><span id="4-局限性-13"></span>[LookStep](/VLN-Papers/#lookstep) · <span id="vlingnav"></span>[VLingNav](/VLN-Papers/#vlingnav) · <span id="worldvln"></span><span id="精华-3"></span><span id="1-研究背景问题-3"></span><span id="2-主要方法创新点-3"></span><span id="3-核心结果发现-3"></span><span id="4-局限性-3"></span>[WorldVLN](/VLN-Papers-Outdoor/#worldvln) · <span id="qwen-drive"></span><span id="精华-10"></span><span id="1-研究背景问题-10"></span><span id="2-主要方法创新点-10"></span><span id="21-整体框架概述"></span><span id="22-外挂双流-bev-感知探针与自制架构解析"></span><span id="23-基于流匹配flow-matching的规划专家"></span><span id="24-连续流匹配的策略梯度强化学习flow-matching-rl"></span><span id="25-四阶段递进式训练配方"></span><span id="qwen-drive-3-核心结果发现-10"></span><span id="31-3d-感知性能探测"></span><span id="32-通用视觉理解零遗忘与驾驶场景问答登顶"></span><span id="33-运动规划全场景领先开环伪闭环与仿真闭环"></span><span id="qwen-drive-4-局限性-10"></span>[Qwen-Drive](/VLA-Papers/#qwen-drive)
+
+**连续寻物中的视觉缓存。** [LociNav](https://arxiv.org/abs/2612.30051v1) 按地标与观察方向保存已编码的视觉特征。找完沙发再找台灯时，可以从旧视角中挑出最相关的画面，把它们放在输入前缀以复用键值缓存。论文在设备上报告超过 3 Hz 的推理速度。比较时应按目标在序列中的位置分组，同时记录是否使用全景和位姿，首个目标没有前序探索可利用。
 
 ## 1. VLFM (2023)
 {: id="vlfm"}
@@ -3079,6 +3141,8 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['世界模型', '强化学习', '端到端', '实机部署'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['实机部署', '数据集', '连续环境'] },
+    { n: "14. CoCo (2026)", a: "coco", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '连续环境'] },
+    { n: "15. GRONav (2026)", a: "gronav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['拓扑图', '实机部署'] },
     { n: "2. CausalNav (2026)", a: "causalnav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '拓扑图'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/VLN-Papers/", label: "指令跟随篇", t: ['离散环境', '数据集'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '连续环境', '基础工作'] },
@@ -3134,6 +3198,8 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
     { n: "52. FantasyVLN (2026)", a: "fantasyvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['世界模型', '数据增强', '连续环境', 'CoT'] },
     { n: "53. LookStep (2026)", a: "lookstep", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '加速优化', '实机部署'] },
     { n: "54. VLingNav (2026)", a: "vlingnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '连续环境', 'CoT'] },
+    { n: "55. Canvas-VLN (2026)", a: "canvas-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['连续环境'] },
+    { n: "56. NaviWAM (2026)", a: "naviwam", url: "/VLN-Papers/", label: "指令跟随篇", t: ['连续环境', '世界模型', '数据增强'] },
     { n: "1. PanoNav (2025)", a: "panonav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '离散环境'] },
     { n: "2. Agentic Embodied Control (2026)", a: "agentic-embodied-control", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
     { n: "3. ReMEmbR (2024)", a: "remembr", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署', '数据集', '连续环境'] },
@@ -3165,6 +3231,9 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
     { n: "29. TERN (2026)", a: "tern", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署', '零样本'] },
     { n: "30. ATHENA (2026)", a: "athena", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', 'BEV', '零样本', '实机部署'] },
     { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本', '连续环境'] },
+    { n: "32. Etak (2026)", a: "etak", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '连续环境'] },
+    { n: "33. SCOPE (2026)", a: "scope", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署'] },
+    { n: "34. OpenXNav (2026)", a: "openxnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '双系统', '连续环境', '实机部署', '加速优化'] },
   ];
 
   var ALL_TAGS = ['双系统', '端到端', 'Agentic', 'CoT', '扩散模型', '拓扑图', 'SLAM', '高斯表示',
